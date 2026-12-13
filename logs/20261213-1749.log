@@ -1,0 +1,178 @@
+[DataProvider] Using local Prisma/SQLite (explicit DATA_PROVIDER=prisma)
+[Hooks] Registered: balance-check (PreDecision, priority 10)
+[Hooks] Registered: position-limit (PreDecision, priority 20)
+[Hooks] Registered: confidence-threshold (PreDecision, priority 30)
+[Hooks] Registered: global-drawdown-limit (PreDecision, priority 5)
+[Hooks] Registered: domain-drawdown-limit (PreDecision, priority 6)
+[Hooks] Registered: human-approval (PreDecision, priority 100)
+[Hooks] Registered: decision-logger (PostDecision, priority 10)
+[Hooks] Registered: session-start-logger (SessionStart, priority 10)
+[Hooks] Registered: session-end-logger (SessionEnd, priority 10)
+[Hooks] Registered: error-logger (OnError, priority 10)
+[DB] Initializing database...
+[DB] Connected to database
+[DB] Created default agent configuration
+🚀 Starting Ralph Loop (Agent SDK Mode)
+   Domains: perps (PARALLEL)
+   Mode: PAPER
+   Cycle interval: 120 minutes
+   Hooks: 10 registered
+   Data provider: PRISMA
+
+📡 Starting background monitors...
+[PositionMonitor] Starting position monitor...
+[PositionMonitor] Monitoring every 5 minutes
+[PerpsMonitor] Starting perps liquidation monitor...
+[PerpsMonitor] Checking every 120 seconds
+[Idempotency] Starting cleanup job (interval: 3600000ms)
+
+============================================================
+📍 New cycle started at 2026-12-13T12:09:27.984Z
+============================================================
+  📦 Archived expired skill: warning-perps-1767917147919.md
+  📦 Archived expired skill: warning-perps-1767919047844.md
+
+🧹 Skill expiration check: archived 2/2 expired skills
+   Archived 2 expired skills
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 7
+
+🎯 Portfolio Coordinator analyzing...
+[Cache] Using in-memory cache (no REDIS_URL configured)
+   Portfolio value: $200.00
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: undefined
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: undefined
+
+📥 Building contexts for all domains...
+   [perps] Balance: $50.00, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] Error: TypeError: Cannot read properties of undefined (reading 'map')
+    at formatDirectiveForPrompt (/home/runner/work/_temp/claudefi/src/subagents/portfolio-coordinator.ts:508:40)
+    at buildUserPrompt (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:310:36)
+    at async executeSubagent (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:428:22)
+    at async <anonymous> (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:630:26)
+    at async Promise.all (index 0)
+    at async executeAllSubagentsParallel (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:620:19)
+    at async runRalphLoop (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:505:23)
+    at async main (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:769:5)
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped 
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-13T14:09:36.109Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 7
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $200.00
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: undefined
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: undefined
+
+📥 Building contexts for all domains...
+   [perps] Balance: $50.00, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] Error: TypeError: Cannot read properties of undefined (reading 'map')
+    at formatDirectiveForPrompt (/home/runner/work/_temp/claudefi/src/subagents/portfolio-coordinator.ts:508:40)
+    at buildUserPrompt (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:310:36)
+    at async executeSubagent (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:428:22)
+    at async <anonymous> (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:630:26)
+    at async Promise.all (index 0)
+    at async executeAllSubagentsParallel (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:620:19)
+    at async runRalphLoop (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:505:23)
+    at async main (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:769:5)
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped 
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-13T16:09:58.209Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 7
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $200.00
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: undefined
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: undefined
+
+📥 Building contexts for all domains...
+   [perps] Balance: $50.00, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] Error: TypeError: Cannot read properties of undefined (reading 'map')
+    at formatDirectiveForPrompt (/home/runner/work/_temp/claudefi/src/subagents/portfolio-coordinator.ts:508:40)
+    at buildUserPrompt (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:310:36)
+    at async executeSubagent (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:428:22)
+    at async <anonymous> (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:630:26)
+    at async Promise.all (index 0)
+    at async executeAllSubagentsParallel (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:620:19)
+    at async runRalphLoop (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:505:23)
+    at async main (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:769:5)
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped 
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+
+🛑 Shutting down...
+[PositionMonitor] Stopped
+[PerpsMonitor] Stopped
+[Idempotency] Stopped cleanup job
+[DB] Disconnected from database
