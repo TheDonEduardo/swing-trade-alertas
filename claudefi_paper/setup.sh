@@ -9,6 +9,7 @@
 set -euo pipefail
 
 DEST="${1:-claudefi}"
+PATCH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/patches"
 CLAUDEFI_COMMIT="e86dea3d3c5777d1145137c935de8e5487bcf0bf"
 START_BALANCE="${START_BALANCE:-50}"
 LLM_MODEL="${LLM_MODEL:-}"
@@ -19,6 +20,11 @@ fi
 cd "$DEST"
 git fetch --quiet --depth 1 origin "$CLAUDEFI_COMMIT" 2>/dev/null || true
 git checkout --quiet --force "$CLAUDEFI_COMMIT"
+
+# 0) Parches propios (robustez con modelos que no son Claude)
+for p in "$PATCH_DIR"/*.patch; do
+  [ -e "$p" ] && git apply "$p"
+done
 
 # 1) Saldo inicial: claudefi trae 2500 por mercado escrito a mano en varios sitios.
 sed -i "s/@default(2500)/@default(${START_BALANCE})/" prisma/schema.prisma
