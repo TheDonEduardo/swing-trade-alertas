@@ -2,7 +2,8 @@ name: claudefi paper trading (perps, 50€)
 
 # Bloques de ~5h45m cada 6 horas. El estado (base de datos SQLite + memoria del
 # agente) se guarda entre bloques en la rama "claudefi-state".
-# Para encender/apagar: variable de repositorio CLAUDEFI_ENABLED = true / false.
+# Arranca en cuanto exista el secret OPENROUTER_API_KEY.
+# Para pararlo: variable de repositorio CLAUDEFI_ENABLED = false (o desactivar el workflow).
 on:
   schedule:
     - cron: '0 */6 * * *'
@@ -25,10 +26,19 @@ env:
 
 jobs:
   paper:
-    if: vars.CLAUDEFI_ENABLED == 'true'
+    if: vars.CLAUDEFI_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
+      - name: Comprobar clave de OpenRouter
+        env:
+          KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::Falta el secret OPENROUTER_API_KEY (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4

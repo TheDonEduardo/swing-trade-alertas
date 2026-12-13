@@ -12,12 +12,11 @@ solo en el mercado **perps (Hyperliquid)**, en modo simulado y con **50** de cap
 1. Crea una clave gratis en https://openrouter.ai/keys.
 2. En GitHub: *Settings → Secrets and variables → Actions*:
    - Secret `OPENROUTER_API_KEY` = tu clave.
-   - Variable `CLAUDEFI_ENABLED` = `true`.
    - (Opcional) Variable `CLAUDEFI_MODEL`: otro modelo de OpenRouter. Por defecto se usa `nvidia/nemotron-3-ultra-550b-a55b:free`.
    - (Opcional) Variable `CLAUDEFI_CYCLE_MIN`: minutos entre ciclos. Por defecto son 120.
 3. El workflow tiene que estar en la rama por defecto (`main`) para que funcione el cron.
    Lánzalo a mano la primera vez desde *Actions → claudefi paper trading → Run workflow*.
-4. Para pararlo, pon `CLAUDEFI_ENABLED` = `false`. Para empezar de cero, borra la rama `claudefi-state`.
+4. Para pararlo, crea la variable `CLAUDEFI_ENABLED` = `false` o desactiva el workflow en *Actions*. Para empezar de cero, borra la rama `claudefi-state`.
 
 ## Notas
 
