@@ -1,0 +1,106 @@
+name: claudefi paper trading (perps, 50€)
+
+# Bloques de ~5h45m cada 6 horas. El estado (base de datos SQLite + memoria del
+# agente) se guarda entre bloques en la rama "claudefi-state".
+# Para encender/apagar: variable de repositorio CLAUDEFI_ENABLED = true / false.
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: claudefi-paper
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  START_BALANCE: '50'
+  STATE_BRANCH: claudefi-state
+  # Modelo vía OpenRouter (endpoint compatible con la API de Anthropic).
+  LLM_MODEL: ${{ vars.CLAUDEFI_MODEL || 'nvidia/nemotron-3-ultra-550b-a55b:free' }}
+  CYCLE_MIN: ${{ vars.CLAUDEFI_CYCLE_MIN || '120' }}
+  RUN_MIN: '340'
+
+jobs:
+  paper:
+    if: vars.CLAUDEFI_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Descargar y adaptar claudefi
+        run: |
+          bash claudefi_paper/setup.sh "$RUNNER_TEMP/claudefi"
+          cd "$RUNNER_TEMP/claudefi"
+          npm ci --no-audit --no-fund
+          pip install requests
+
+      - name: Recuperar estado anterior
+        working-directory: ${{ runner.temp }}/claudefi
+        run: |
+          if git -C "$GITHUB_WORKSPACE" fetch --quiet origin "$STATE_BRANCH"; then
+            git -C "$GITHUB_WORKSPACE" worktree add --quiet "$RUNNER_TEMP/state" FETCH_HEAD
+            mkdir -p .claude skills
+            [ -f "$RUNNER_TEMP/state/claudefi.db" ] && cp "$RUNNER_TEMP/state/claudefi.db" prisma/claudefi.db
+            [ -d "$RUNNER_TEMP/state/memory" ] && cp -r "$RUNNER_TEMP/state/memory" .claude/memory
+            [ -d "$RUNNER_TEMP/state/skills" ] && cp -r "$RUNNER_TEMP/state/skills/." skills/
+            echo "Estado recuperado"
+          else
+            echo "Primera ejecución: empezando con ${START_BALANCE} €"
+          fi
+          DATABASE_URL="file:./claudefi.db" npx prisma db push --skip-generate
+          npx prisma generate
+
+      - name: Ejecutar claudefi (~5h45m)
+        working-directory: ${{ runner.temp }}/claudefi
+        env:
+          DATABASE_URL: 'file:./claudefi.db'
+          DATA_PROVIDER: prisma
+          PAPER_TRADING: 'true'
+          ACTIVE_DOMAINS: perps
+          ANTHROPIC_BASE_URL: https://openrouter.ai/api
+          ANTHROPIC_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ANTHROPIC_AUTH_TOKEN: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          export CYCLE_INTERVAL_MS=$(( CYCLE_MIN * 60 * 1000 ))
+          timeout --kill-after=60 "${RUN_MIN}m" npx tsx src/orchestrator/ralph-loop.ts 2>&1 | tee "$RUNNER_TEMP/claudefi.log" || true
+
+      - name: Informe (resumen del job + Telegram)
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python claudefi_paper/report.py "$RUNNER_TEMP/claudefi/prisma/claudefi.db" "$RUNNER_TEMP/claudefi.log"
+
+      - name: Guardar estado en la rama ${{ env.STATE_BRANCH }}
+        if: always()
+        run: |
+          SRC="$RUNNER_TEMP/claudefi"
+          [ -f "$SRC/prisma/claudefi.db" ] || { echo "Sin base de datos que guardar"; exit 0; }
+          if [ ! -d "$RUNNER_TEMP/state" ]; then
+            git worktree add --quiet --detach "$RUNNER_TEMP/state"
+            git -C "$RUNNER_TEMP/state" checkout --quiet --orphan "$STATE_BRANCH"
+            git -C "$RUNNER_TEMP/state" rm -rfq . || true
+          fi
+          cd "$RUNNER_TEMP/state"
+          cp "$SRC/prisma/claudefi.db" claudefi.db
+          rm -rf memory skills
+          [ -d "$SRC/.claude/memory" ] && cp -r "$SRC/.claude/memory" memory
+          [ -d "$SRC/skills" ] && cp -r "$SRC/skills" skills
+          mkdir -p logs
+          tail -c 900000 "$RUNNER_TEMP/claudefi.log" > "logs/$(date -u +%Y%m%d-%H%M).log" 2>/dev/null || true
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit -qm "claudefi estado $(date -u +%F' '%H:%M) UTC" || exit 0
+          git push -q origin "HEAD:refs/heads/$STATE_BRANCH"
