@@ -1,0 +1,18 @@
+diff --git a/src/subagents/portfolio-coordinator.ts b/src/subagents/portfolio-coordinator.ts
+index c6ef360..5e77119 100644
+--- a/src/subagents/portfolio-coordinator.ts
++++ b/src/subagents/portfolio-coordinator.ts
+@@ -348,8 +348,12 @@ Respond in JSON format only:
+     // Parse JSON from response
+     const jsonMatch = text.match(/\{[\s\S]*\}/);
+     if (jsonMatch) {
+-      return JSON.parse(jsonMatch[0]);
++      const parsed = JSON.parse(jsonMatch[0]);
++      if (parsed && typeof parsed.overall === 'string' && Array.isArray(parsed.keyFactors)) {
++        return { overall: parsed.overall, summary: String(parsed.summary ?? ''), keyFactors: parsed.keyFactors.map(String) };
++      }
+     }
++    console.warn('Market sentiment: respuesta del modelo no válida, uso reglas simples:', text.slice(0, 300));
+   } catch (error) {
+     console.warn('Failed to analyze market sentiment:', error);
+   }
