@@ -1,0 +1,122 @@
+diff --git a/src/orchestrator/ralph-loop.ts b/src/orchestrator/ralph-loop.ts
+index 50fd288..5b85e51 100644
+--- a/src/orchestrator/ralph-loop.ts
++++ b/src/orchestrator/ralph-loop.ts
+@@ -46,6 +46,7 @@ import {
+ } from '../subagents/portfolio-coordinator.js';
+ import {
+   positionMonitor,
++  markPerpsToMarket,
+   perpsLiquidationMonitor,
+ } from '../services/position-monitor.js';
+ import type { Domain, AgentDecision, DomainContext, Market } from '../types/index.js';
+@@ -316,12 +317,35 @@ async function executeDecision(
+       const balance = await getDomainBalance(domain);
+       await updateDomainBalance(domain, balance - decision.amountUsd);
+ 
++      // Paper perps: guardar precio de entrada, lado y apalancamiento para poder valorar la posición
++      let perpsFields: { side?: string; size?: number; entryPrice?: number; metadata?: Record<string, unknown> } = {};
++      if (domain === 'perps' && (decision.action === 'open_long' || decision.action === 'open_short')) {
++        const symbol = String((decision.metadata as Record<string, unknown> | undefined)?.symbol || decision.target || '').toUpperCase();
++        const leverage = Number((decision.metadata as Record<string, unknown> | undefined)?.leverage) || 1;
++        const side = decision.action === 'open_long' ? 'LONG' : 'SHORT';
++        let entryPrice = 0;
++        try {
++          entryPrice = parseFloat((await hyperliquidClient.getAllMids())[symbol] || '0');
++        } catch (error) {
++          console.warn(`   ⚠️ No se pudo obtener el precio de ${symbol} en Hyperliquid:`, error);
++        }
++        const sizeUsd = decision.amountUsd * leverage;
++        perpsFields = {
++          side,
++          entryPrice: entryPrice || undefined,
++          size: entryPrice > 0 ? sizeUsd / entryPrice : undefined,
++          metadata: { ...(decision.metadata as Record<string, unknown> | undefined), symbol, side, leverage, entry_price: entryPrice, size_usd: sizeUsd, margin_usd: decision.amountUsd },
++        };
++        console.log(`   ${side} ${symbol} x${leverage} @ ${entryPrice} (margen $${decision.amountUsd}, nocional $${sizeUsd.toFixed(2)})`);
++      }
++
+       // Create position record
+       await createPosition(domain, {
+         target: decision.target || 'unknown',
+         targetName: decision.target,
+         entryValueUsd: decision.amountUsd,
+         metadata: decision.metadata,
++        ...perpsFields,
+       });
+     }
+ 
+@@ -487,6 +511,9 @@ export async function runRalphLoop(
+     }
+ 
+     // 1. BUILD CONTEXTS - Fetch context for all domains
++    // Revalorizar posiciones perps antes de decidir (paper trading)
++    await markPerpsToMarket();
++
+     console.log('\n📥 Building contexts for all domains...');
+     const contexts = new Map<Domain, DomainContext>();
+ 
+diff --git a/src/services/position-monitor.ts b/src/services/position-monitor.ts
+index 009a2f3..3a98948 100644
+--- a/src/services/position-monitor.ts
++++ b/src/services/position-monitor.ts
+@@ -100,6 +100,7 @@ export class PositionMonitor {
+     this.isRunning = true;
+ 
+     // Run immediately
++    markPerpsToMarket().catch(() => {});
+     this.checkAllExits().catch(err =>
+       console.error('[PositionMonitor] Initial check failed:', err)
+     );
+@@ -107,6 +108,7 @@ export class PositionMonitor {
+     // Set up interval
+     this.checkInterval = setInterval(async () => {
+       try {
++        await markPerpsToMarket();
+         await this.checkAllExits();
+       } catch (error) {
+         console.error('[PositionMonitor] Check failed:', error);
+@@ -424,6 +426,33 @@ export class PositionMonitor {
+  */
+ export const positionMonitor = new PositionMonitor();
+ 
++/**
++ * Paper perps: revalorizar las posiciones abiertas con el precio de Hyperliquid y guardarlo.
++ * Valor = margen + P&L sobre el nocional (apalancado). Nunca baja de 0.
++ */
++export async function markPerpsToMarket(): Promise<void> {
++  try {
++    const positions = await getOpenPositions('perps');
++    if (positions.length === 0) return;
++    const mids = await hyperliquidClient.getAllMids();
++    for (const position of positions) {
++      const meta = (position.metadata || {}) as Record<string, unknown>;
++      const entry = Number(meta.entry_price) || 0;
++      const symbol = String(meta.symbol || position.target).toUpperCase();
++      const price = parseFloat(mids[symbol] || '0');
++      if (!entry || !price) continue;
++      const leverage = Number(meta.leverage) || 1;
++      const size = Number(meta.size_usd) || position.entryValueUsd * leverage;
++      const dir = meta.side === 'SHORT' ? -1 : 1;
++      const pnl = (dir * size * (price - entry)) / entry;
++      const value = Math.max(0, size / leverage + pnl);
++      await updatePositionValue(position.id, value, price);
++    }
++  } catch (error) {
++    console.warn('[MarkToMarket] No se pudieron revalorizar las posiciones perps:', error);
++  }
++}
++
+ /**
+  * Get current prices for all open positions using real APIs
+  */
+@@ -471,7 +500,8 @@ async function getCurrentPrices(): Promise<Map<string, PriceData>> {
+                 }
+               }
+ 
+-              currentPrice = size + pnl;
++              // Valor = margen + P&L del nocional (antes sumaba el nocional entero)
++              currentPrice = size / leverage + pnl;
+ 
+               // Estimate margin ratio (simplified)
+               // marginRatio = equity / margin = (size + pnl) / (size / leverage)
