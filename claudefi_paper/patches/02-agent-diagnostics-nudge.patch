@@ -1,0 +1,53 @@
+diff --git a/src/subagents/executor.ts b/src/subagents/executor.ts
+index 4173bac..988da7f 100644
+--- a/src/subagents/executor.ts
++++ b/src/subagents/executor.ts
+@@ -446,8 +446,9 @@ Even if you decide to HOLD, call submit_decision with action: "hold".`;
+     { role: 'user', content: userPrompt }
+   ];
+ 
+-  const maxTurns = 5;
++  const maxTurns = 6;
+   let turn = 0;
++  let nudged = false;
+ 
+   while (turn < maxTurns) {
+     turn++;
+@@ -483,6 +484,13 @@ Even if you decide to HOLD, call submit_decision with action: "hold".`;
+         },
+       });
+ 
++      // Diagnóstico: qué ha devuelto el modelo en este turno
++      {
++        const kinds = response.content.map(b => b.type === 'tool_use' ? `tool_use:${b.name}` : b.type).join(', ');
++        const txt = response.content.filter(b => b.type === 'text').map(b => (b as Anthropic.TextBlock).text).join(' ').replace(/\s+/g, ' ').slice(0, 300);
++        console.log(`  [${domain}] turno ${turn}: stop=${response.stop_reason} bloques=[${kinds}]${txt ? ` texto="${txt}"` : ''}`);
++      }
++
+       // Check if we need to handle tool calls
+       if (response.stop_reason === 'tool_use') {
+         // Find tool use blocks
+@@ -533,7 +541,22 @@ Even if you decide to HOLD, call submit_decision with action: "hold".`;
+       }
+ 
+       // End of conversation - check for decision
+-      if (response.stop_reason === 'end_turn') {
++      if (response.stop_reason === 'end_turn' || response.stop_reason === 'max_tokens') {
++        // Modelos que no son Claude a veces terminan sin llamar a submit_decision: insistir una vez
++        if (!runtime.decision && !nudged && turn < maxTurns) {
++          nudged = true;
++          const assistantContent = response.content.filter(b => b.type === 'text' || b.type === 'tool_use');
++          messages.push({
++            role: 'assistant',
++            content: assistantContent.length > 0 ? assistantContent : [{ type: 'text', text: '(sin respuesta)' }],
++          });
++          messages.push({
++            role: 'user',
++            content: 'You have not submitted a decision yet. You MUST now call the submit_decision tool exactly once (use action "hold" if there is no good trade). Do not answer with plain text.',
++          });
++          console.log(`  [${domain}] sin decisión: se pide al modelo que llame a submit_decision`);
++          continue;
++        }
+         break;
+       }
+ 

@@ -1,8 +1,21 @@
 diff --git a/src/subagents/portfolio-coordinator.ts b/src/subagents/portfolio-coordinator.ts
-index c6ef360..5e77119 100644
+index c6ef360..e34f17a 100644
 --- a/src/subagents/portfolio-coordinator.ts
 +++ b/src/subagents/portfolio-coordinator.ts
-@@ -348,8 +348,12 @@ Respond in JSON format only:
+@@ -339,17 +339,23 @@ Respond in JSON format only:
+   try {
+     const response = await anthropic.messages.create({
+       model: 'claude-opus-4-5-20251101', // Always use Opus 4.5 for best quality
+-      max_tokens: 300,
++      max_tokens: 2000,
+       messages: [{ role: 'user', content: prompt }],
+     });
+ 
+-    const text = response.content[0].type === 'text' ? response.content[0].text : '{}';
++    // Los modelos razonadores devuelven primero un bloque de "thinking": buscar el de texto
++    const textBlock = response.content.find(b => b.type === 'text');
++    const text = textBlock && textBlock.type === 'text' ? textBlock.text : '{}';
+ 
      // Parse JSON from response
      const jsonMatch = text.match(/\{[\s\S]*\}/);
      if (jsonMatch) {
