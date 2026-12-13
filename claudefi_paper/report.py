@@ -29,6 +29,51 @@ def ts(v):
         return str(v)[:16]
 
 
+def stats(con, closed, equity):
+    """Estadísticas de las operaciones cerradas y caída máxima de la cuenta."""
+    pnls = [p["realizedPnl"] or 0 for p in closed]
+    wins = [x for x in pnls if x > 0]
+    losses = [x for x in pnls if x < 0]
+    lines = ["\n*Estadísticas*"]
+    if pnls:
+        n = len(pnls)
+        avg_win = sum(wins) / len(wins) if wins else 0
+        avg_loss = sum(losses) / len(losses) if losses else 0
+        lines.append(f"Aciertos: {len(wins)}/{n} ({len(wins) / n * 100:.0f}%)")
+        lines.append(f"Ganancia media: {fmt(avg_win)} € · Pérdida media: {fmt(avg_loss)} €")
+        if losses:
+            lines.append(f"Profit factor: {sum(wins) / abs(sum(losses)):.2f} (>1 gana más de lo que pierde)")
+        else:
+            lines.append("Profit factor: sin pérdidas todavía")
+        lines.append(f"Esperanza por operación: {fmt(sum(pnls) / n)} €")
+        lines.append(f"Mejor: {fmt(max(pnls))} € · Peor: {fmt(min(pnls))} €")
+        durations = [
+            (int(p["closedAt"]) - int(p["openedAt"])) / 3_600_000
+            for p in closed
+            if p["closedAt"] and p["openedAt"]
+        ]
+        if durations:
+            lines.append(f"Duración media: {sum(durations) / len(durations):.1f} h")
+    else:
+        lines.append("Aún no hay operaciones cerradas.")
+
+    # Caída máxima sobre la curva de valor (fotos de cada ciclo + valor actual)
+    curve = [START] + [
+        r[0] for r in con.execute(
+            "SELECT totalValueUsd FROM PerformanceSnapshot WHERE domain=? ORDER BY timestamp", (DOMAIN,)
+        )
+    ] + [equity]
+    peak, max_dd = curve[0], 0.0
+    for v in curve:
+        peak = max(peak, v)
+        if peak > 0:
+            max_dd = max(max_dd, (peak - v) / peak)
+    lines.append(f"Caída máxima: -{max_dd * 100:.1f}% · Máximo de la cuenta: {max(curve):.2f} €")
+    if len(pnls) < 30:
+        lines.append(f"_Con {len(pnls)} operaciones cerradas aún no es significativo (mínimo ~30)._")
+    return lines
+
+
 def build(db_path):
     con = sqlite3.connect(db_path)
     con.row_factory = sqlite3.Row
@@ -59,6 +104,7 @@ def build(db_path):
         f"Cerradas: {len(closed)} ({wins} ganadoras) · P&L realizado: {fmt(realized)} €",
         f"Decisiones tomadas: {n_decisions}",
     ]
+    lines += stats(con, closed, equity)
     if open_pos:
         lines.append("\n*Posiciones abiertas*")
         for p in open_pos:
