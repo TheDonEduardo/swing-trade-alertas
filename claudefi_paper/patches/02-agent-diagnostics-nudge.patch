@@ -1,8 +1,16 @@
 diff --git a/src/subagents/executor.ts b/src/subagents/executor.ts
-index 4173bac..223f9eb 100644
+index 4173bac..2fcd58a 100644
 --- a/src/subagents/executor.ts
 +++ b/src/subagents/executor.ts
-@@ -220,15 +220,77 @@ function getToolDefinitions(domain: Domain): Anthropic.Tool[] {
+@@ -10,6 +10,7 @@ import type { Domain, AgentDecision, DomainContext } from '../types/index.js';
+ import { getSubagent } from './index.js';
+ import { sessionStore } from './session-store.js';
+ import { hookRegistry } from '../hooks/index.js';
++import { getDomainBalance } from '../db/index.js';
+ import { SELF_AWARENESS_CONTEXT } from '../skills/reflection-creator.js';
+ import { synthesizeInsights, evaluateDecision } from '../learning/judge-feedback.js';
+ import {
+@@ -220,15 +221,77 @@ function getToolDefinitions(domain: Domain): Anthropic.Tool[] {
        return [];
    }
  
@@ -89,19 +97,37 @@ index 4173bac..223f9eb 100644
  }
  
  /**
-@@ -254,6 +316,11 @@ async function executeToolCall(
+@@ -254,6 +317,29 @@ async function executeToolCall(
  
    let result: { content: Array<{ type: 'text'; text: string }> };
  
 +  if (toolName === 'submit_decision') {
 +    toolInput = normalizeDecisionInput(toolInput);
++    // Perps: la herramienta define amountUsd como tamaño nocional (margen = amountUsd / leverage),
++    // pero claudefi descuenta y valida amountUsd como margen. Convertir a margen y limitarlo al 20% del saldo.
++    const inp = toolInput as Record<string, unknown>;
++    if (domain === 'perps' && (inp.action === 'open_long' || inp.action === 'open_short') && typeof inp.amountUsd === 'number') {
++      const leverage = typeof inp.leverage === 'number' && inp.leverage >= 1 ? inp.leverage : 1;
++      let margin = inp.amountUsd / leverage;
++      try {
++        const maxMargin = Math.floor((await getDomainBalance(domain)) * 0.2 * 100) / 100;
++        if (margin > maxMargin) {
++          console.log(`  [${domain}] margen ${margin.toFixed(2)} > máximo ${maxMargin} (20% del saldo): se reduce`);
++          margin = maxMargin;
++        }
++      } catch (error) {
++        console.warn(`  [${domain}] no se pudo leer el saldo para limitar el margen:`, error);
++      }
++      inp.amountUsd = Math.round(margin * 100) / 100;
++      inp.leverage = leverage;
++    }
 +    console.log(`  [${domain}] submit_decision: ${JSON.stringify(toolInput).slice(0, 400)}`);
 +  }
 +
    switch (domain) {
      case 'dlmm':
        result = await executeDlmmTool(toolName, toolInput, runtime as DlmmRuntime);
-@@ -272,6 +339,9 @@ async function executeToolCall(
+@@ -272,6 +358,9 @@ async function executeToolCall(
    }
  
    const output = result.content[0]?.text || '';
@@ -111,7 +137,7 @@ index 4173bac..223f9eb 100644
  
    // Run PostToolUse hooks
    await hookRegistry.run('PostToolUse', {
-@@ -446,8 +516,9 @@ Even if you decide to HOLD, call submit_decision with action: "hold".`;
+@@ -446,8 +535,9 @@ Even if you decide to HOLD, call submit_decision with action: "hold".`;
      { role: 'user', content: userPrompt }
    ];
  
@@ -122,7 +148,7 @@ index 4173bac..223f9eb 100644
  
    while (turn < maxTurns) {
      turn++;
-@@ -483,6 +554,13 @@ Even if you decide to HOLD, call submit_decision with action: "hold".`;
+@@ -483,6 +573,13 @@ Even if you decide to HOLD, call submit_decision with action: "hold".`;
          },
        });
  
@@ -136,7 +162,7 @@ index 4173bac..223f9eb 100644
        // Check if we need to handle tool calls
        if (response.stop_reason === 'tool_use') {
          // Find tool use blocks
-@@ -533,7 +611,22 @@ Even if you decide to HOLD, call submit_decision with action: "hold".`;
+@@ -533,7 +630,22 @@ Even if you decide to HOLD, call submit_decision with action: "hold".`;
        }
  
        // End of conversation - check for decision
