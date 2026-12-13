@@ -39,22 +39,24 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
+
+      - name: Dependencias del informe
+        run: pip install requests
 
       - name: Descargar y adaptar claudefi
         run: |
           bash claudefi_paper/setup.sh "$RUNNER_TEMP/claudefi"
           cd "$RUNNER_TEMP/claudefi"
-          npm ci --no-audit --no-fund
-          pip install requests
+          npm install --no-audit --no-fund
 
       - name: Recuperar estado anterior
         working-directory: ${{ runner.temp }}/claudefi
@@ -91,7 +93,12 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
-        run: python claudefi_paper/report.py "$RUNNER_TEMP/claudefi/prisma/claudefi.db" "$RUNNER_TEMP/claudefi.log"
+        run: |
+          if [ ! -f "$RUNNER_TEMP/claudefi/prisma/claudefi.db" ]; then
+            echo "::warning::No hay base de datos: claudefi no llegó a arrancar (ver pasos anteriores)"
+            exit 0
+          fi
+          python claudefi_paper/report.py "$RUNNER_TEMP/claudefi/prisma/claudefi.db" "$RUNNER_TEMP/claudefi.log"
 
       - name: Guardar estado en la rama ${{ env.STATE_BRANCH }}
         if: always()
