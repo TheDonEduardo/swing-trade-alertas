@@ -16,7 +16,7 @@ solo en el mercado **perps (Hyperliquid)**, en modo simulado y con **50** de cap
    - (Opcional) Variable `CLAUDEFI_CYCLE_MIN`: minutos entre ciclos. Por defecto son 120.
 3. El workflow tiene que estar en la rama por defecto (`main`) para que funcione el cron.
    Lánzalo a mano la primera vez desde *Actions → claudefi paper trading → Run workflow*.
-4. Para pararlo, crea la variable `CLAUDEFI_ENABLED` = `false` o desactiva el workflow en *Actions*. Para empezar de cero, borra la rama `claudefi-state`.
+4. Cada bloque lanza el siguiente al terminar (el cron de GitHub no es fiable). Para pararlo, cancela la ejecución en curso, desactiva el workflow en *Actions* o crea la variable `CLAUDEFI_ENABLED` = `false`. Para empezar de cero, borra la rama `claudefi-state`.
 
 ## Notas
 
