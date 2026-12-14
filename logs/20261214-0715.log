@@ -1,0 +1,169 @@
+[DataProvider] Using local Prisma/SQLite (explicit DATA_PROVIDER=prisma)
+[Hooks] Registered: balance-check (PreDecision, priority 10)
+[Hooks] Registered: position-limit (PreDecision, priority 20)
+[Hooks] Registered: confidence-threshold (PreDecision, priority 30)
+[Hooks] Registered: global-drawdown-limit (PreDecision, priority 5)
+[Hooks] Registered: domain-drawdown-limit (PreDecision, priority 6)
+[Hooks] Registered: human-approval (PreDecision, priority 100)
+[Hooks] Registered: decision-logger (PostDecision, priority 10)
+[Hooks] Registered: session-start-logger (SessionStart, priority 10)
+[Hooks] Registered: session-end-logger (SessionEnd, priority 10)
+[Hooks] Registered: error-logger (OnError, priority 10)
+[DB] Initializing database...
+[DB] Connected to database
+🚀 Starting Ralph Loop (Agent SDK Mode)
+   Domains: perps (PARALLEL)
+   Mode: PAPER
+   Cycle interval: 120 minutes
+   Hooks: 10 registered
+   Data provider: PRISMA
+
+📡 Starting background monitors...
+[PositionMonitor] Starting position monitor...
+[PositionMonitor] Monitoring every 5 minutes
+[PerpsMonitor] Starting perps liquidation monitor...
+[PerpsMonitor] Checking every 120 seconds
+[Idempotency] Starting cleanup job (interval: 3600000ms)
+
+============================================================
+📍 New cycle started at 2026-12-14T01:35:49.818Z
+============================================================
+  📦 Archived expired skill: warning-perps-1767917147919.md
+  📦 Archived expired skill: warning-perps-1767919047844.md
+
+🧹 Skill expiration check: archived 2/2 expired skills
+   Archived 2 expired skills
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 6
+
+🎯 Portfolio Coordinator analyzing...
+[Cache] Using in-memory cache (no REDIS_URL configured)
+   Portfolio value: $200.02
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: uncertain
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: uncertain
+
+📥 Building contexts for all domains...
+   [perps] Balance: $40.00, Positions: 1
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:fetch_markets]
+  [perps] turno 2: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","reasoning":"Holding current AAVE long position. Position is slightly profitable (+$0.0256, +0.26%) with favorable conditions: RSI improved from 29.2 to 58.6 (oversold to neutral/bullish), momentum turned bullish, price at EMA20 ($90.31 vs $90.24), and negative funding (-0.0005%) means shorts pay longs. Portfolio coordinator guidance: conservative mode, max 3x leverage, let winner
+  [perps] turno 3: stop=end_turn bloques=[thinking, text] texto="Decision submitted: **HOLD** on current AAVE long position. The AAVE position is working well - up 0.26% with bullish momentum, price at EMA20, and favorable negative funding (shorts paying longs). Given conservative portfolio guidance and no clear oversold setups in the broader market (all major as"
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-14T03:36:42.906Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 6
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $200.06
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: bearish
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: bearish
+
+📥 Building contexts for all domains...
+   [perps] Balance: $40.00, Positions: 1
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:fetch_markets]
+  [perps] turno 2: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"AAVE","amountUsd":1,"reasoning":"Holding current AAVE long position. Position is slightly profitable (+0.5%) with bullish momentum (price $90.38 > EMA20 $90.26), RSI 53.4 neutral, and negative funding rate (-0.0019%) earning funding as longs. Overall market bearish (Fear & Greed 6, BTC/ETH bearish momentum) so conservative approach warranted. No oversold opportunities (R
+  [perps] turno 3: stop=end_turn bloques=[thinking, text] texto="Decision submitted: **HOLD** on current AAVE long position. **Reasoning:** - AAVE position is slightly profitable (+0.5%) with bullish momentum (price above EMA20) - Negative funding rate (-0.0019%) means we're earning funding as longs - RSI at 53.4 is neutral - not overbought - Overall market beari"
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-14T05:37:09.374Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 6
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $200.28
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: bearish
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: bearish
+
+📥 Building contexts for all domains...
+   [perps] Balance: $40.00, Positions: 1
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:fetch_markets]
+  [perps] turno 2: stop=tool_use bloques=[thinking, tool_use:get_market_details]
+  [perps] turno 3: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","amountUsd":1,"reasoning":"Holding current AAVE long position which is up 2.56% with strong technicals: RSI recovered from 29.2 to 56.5 (neutral), bullish trend (EMA20 > EMA50), positive momentum, and earning negative funding (-0.0008% = shorts pay longs). Overall market is bearish (Fear & Greed: 6, BTC/ETH bearish momentum) so staying conservative per portfolio directive. Not ope
+  [perps] turno 4: stop=end_turn bloques=[thinking, text] texto="Decision submitted: **HOLD** - Maintaining the profitable AAVE long position (up 2.56%) with strong technicals and positive funding, while staying conservative in the bearish market environment."
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+
+🛑 Shutting down...
+[PositionMonitor] Stopped
+[PerpsMonitor] Stopped
+[Idempotency] Stopped cleanup job
+[DB] Disconnected from database
