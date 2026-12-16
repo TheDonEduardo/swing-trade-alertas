@@ -1,0 +1,275 @@
+[DataProvider] Using local Prisma/SQLite (explicit DATA_PROVIDER=prisma)
+[Hooks] Registered: balance-check (PreDecision, priority 10)
+[Hooks] Registered: position-limit (PreDecision, priority 20)
+[Hooks] Registered: confidence-threshold (PreDecision, priority 30)
+[Hooks] Registered: global-drawdown-limit (PreDecision, priority 5)
+[Hooks] Registered: domain-drawdown-limit (PreDecision, priority 6)
+[Hooks] Registered: human-approval (PreDecision, priority 100)
+[Hooks] Registered: decision-logger (PostDecision, priority 10)
+[Hooks] Registered: session-start-logger (SessionStart, priority 10)
+[Hooks] Registered: session-end-logger (SessionEnd, priority 10)
+[Hooks] Registered: error-logger (OnError, priority 10)
+[DB] Initializing database...
+[DB] Connected to database
+🚀 Starting Ralph Loop (Agent SDK Mode)
+   Domains: perps (PARALLEL)
+   Mode: PAPER
+   Cycle interval: 120 minutes
+   Hooks: 10 registered
+   Data provider: PRISMA
+
+📡 Starting background monitors...
+[PositionMonitor] Starting position monitor...
+[PositionMonitor] Monitoring every 5 minutes
+[PerpsMonitor] Starting perps liquidation monitor...
+[PerpsMonitor] Checking every 120 seconds
+[Idempotency] Starting cleanup job (interval: 3600000ms)
+
+============================================================
+📍 New cycle started at 2026-12-15T23:00:52.305Z
+============================================================
+  📦 Archived expired skill: warning-perps-1767917147919.md
+  📦 Archived expired skill: warning-perps-1767919047844.md
+
+🧹 Skill expiration check: archived 2/2 expired skills
+   Archived 2 expired skills
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 5
+
+🎯 Portfolio Coordinator analyzing...
+[Cache] Using in-memory cache (no REDIS_URL configured)
+   Portfolio value: $199.02
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+Failed to analyze market sentiment: RateLimitError: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","error_type":"rate_limit_exceeded"},"request_id":"gen-1797375654-Rdq7WajwhJiHZB2hLLVr","metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1797379200000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}}
+    at Function.generate (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/core/error.ts:87:14)
+    at Anthropic.makeStatusError (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:443:28)
+    at Anthropic.makeRequest (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:678:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async analyzeMarketSentiment (/home/runner/work/_temp/claudefi/src/subagents/portfolio-coordinator.ts:340:22)
+    at async getPortfolioDirective (/home/runner/work/_temp/claudefi/src/subagents/portfolio-coordinator.ts:458:27)
+    at async runRalphLoop (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:503:28)
+    at async main (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:796:5) {
+  status: 429,
+  headers: Headers {
+    date: 'Tue, 15 Dec 2026 23:00:54 GMT',
+    'content-type': 'application/json',
+    'transfer-encoding': 'chunked',
+    connection: 'keep-alive',
+    'access-control-allow-origin': '*',
+    'access-control-expose-headers': 'WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray,Accept-Ranges,Content-Range',
+    'x-generation-id': 'gen-1797375654-Rdq7WajwhJiHZB2hLLVr',
+    'x-ratelimit-limit': '50',
+    'x-ratelimit-remaining': '0',
+    'x-ratelimit-reset': '1797379200000',
+    'request-id': 'gen-1797375654-Rdq7WajwhJiHZB2hLLVr',
+    'x-openrouter-error-origin': 'client',
+    'x-openrouter-release': 'api;250eae2f-00ce-4249-a5ee-dfec02a1f698',
+    'set-cookie': '__cf_bm=PeCG.ZxglxlbMg.jSIzdIPFLc.jU1ZhGM822EJpE12I-1797375654.070181-1.0.1.1-9qhNypc799AtUSYwtzkicc7.fhyRWHHL8QP264mlkObYqzoZgEoy_2MDp4s3uZs9xOibaZM6wCgC.hWeo4NDUuUXgaX0_PAYX3Kh9ADsaZVcbBoc9g1S_sqEUnWFX60Y; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Tue, 15 Dec 2026 23:30:54 GMT',
+    'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+    'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+    'x-content-type-options': 'nosniff',
+    'strict-transport-security': 'max-age=63072000; includeSubDomains',
+    server: 'cloudflare',
+    'cf-ray': 'a6a9112deaf1b12d-SEA',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'gen-1797375654-Rdq7WajwhJiHZB2hLLVr',
+  error: {
+    type: 'error',
+    error: {
+      type: 'rate_limit_error',
+      message: 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit',
+      error_type: 'rate_limit_exceeded'
+    },
+    request_id: 'gen-1797375654-Rdq7WajwhJiHZB2hLLVr',
+    metadata: {
+      headers: [Object],
+      limit_source: 'openrouter_free_tier_daily',
+      remedy_hint: 'Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.',
+      provider_name: null
+    }
+  }
+}
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $49.02, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+[perps] API error: RateLimitError: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","error_type":"rate_limit_exceeded"},"request_id":"gen-1797375655-kukPyG9F9bxQWtGCdim0","metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1797379200000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}}
+    at Function.generate (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/core/error.ts:87:14)
+    at Anthropic.makeStatusError (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:443:28)
+    at Anthropic.makeRequest (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:678:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async executeSubagent (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:556:24)
+    at async <anonymous> (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:742:26)
+    at async Promise.all (index 0)
+    at async executeAllSubagentsParallel (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:732:19)
+    at async runRalphLoop (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:532:23)
+    at async main (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:796:5) {
+  status: 429,
+  headers: Headers {
+    date: 'Tue, 15 Dec 2026 23:00:56 GMT',
+    'content-type': 'application/json',
+    'transfer-encoding': 'chunked',
+    connection: 'keep-alive',
+    'access-control-allow-origin': '*',
+    'access-control-expose-headers': 'WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray,Accept-Ranges,Content-Range',
+    'x-generation-id': 'gen-1797375655-kukPyG9F9bxQWtGCdim0',
+    'x-ratelimit-limit': '50',
+    'x-ratelimit-remaining': '0',
+    'x-ratelimit-reset': '1797379200000',
+    'request-id': 'gen-1797375655-kukPyG9F9bxQWtGCdim0',
+    'x-openrouter-error-origin': 'client',
+    'x-openrouter-release': 'api;250eae2f-00ce-4249-a5ee-dfec02a1f698',
+    'set-cookie': '__cf_bm=7x8s9I2uBsx_t9tKofQ2if5OBpkw2MwmSbYv8wZn2R4-1797375655.9669237-1.0.1.1-aDTzUH_02kP07gYfTT68Ia5vGosZQ_vaRHtCPPTLpJQu637Gumdjf623LE5NkGCXp3oR1t8OYHWfVNF26tM45xy41LiiOOj2dCG_jrgZnmiEtLaL0M93XtAhF.2h2cxd; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Tue, 15 Dec 2026 23:30:56 GMT',
+    'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+    'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+    'x-content-type-options': 'nosniff',
+    'strict-transport-security': 'max-age=63072000; includeSubDomains',
+    server: 'cloudflare',
+    'cf-ray': 'a6a91139c88ee9ec-SEA',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'gen-1797375655-kukPyG9F9bxQWtGCdim0',
+  error: {
+    type: 'error',
+    error: {
+      type: 'rate_limit_error',
+      message: 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit',
+      error_type: 'rate_limit_exceeded'
+    },
+    request_id: 'gen-1797375655-kukPyG9F9bxQWtGCdim0',
+    metadata: {
+      headers: [Object],
+      limit_source: 'openrouter_free_tier_daily',
+      remedy_hint: 'Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.',
+      provider_name: null
+    }
+  }
+}
+❌ [PERPS] Error: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","error_type":"rate_limit_exceeded"},"request_id":"gen-1797375655-kukPyG9F9bxQWtGCdim0","metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1797379200000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}}
+✅ [PERPS] Agent session completed
+  [perps] no decision
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped 
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+[Idempotency] Cleaned up 1 expired entries
+
+============================================================
+📍 New cycle started at 2026-12-16T01:00:56.417Z
+============================================================
+[TranscriptStore] Compressed transcript: 2026-12-15-k8n808i4.jsonl
+   Transcripts: 1 gzipped, 0 deleted
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 6
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $199.02
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: bearish
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: bearish
+
+📥 Building contexts for all domains...
+   [perps] Balance: $49.02, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:fetch_markets]
+  [perps] turno 2: stop=tool_use bloques=[thinking, tool_use:get_balance]
+  [perps] turno 3: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"BTC","amountUsd":1,"reasoning":"HOLD - No high-conviction setups meeting conservative criteria. Market structure remains bearish across majors (BTC, ETH, SOL all below EMA20 with bearish momentum). Judge feedback explicitly warns: counter-trend trades below 75% confidence are negative EV; need structure confirmation (EMA20 reclaim, bullish divergence, volume surge) befor
+  [perps] turno 4: stop=end_turn bloques=[thinking, text] texto="Decision submitted: **HOLD** with 80% confidence. **Summary**: No trade meets the conservative criteria. The market structure is bearish across BTC, ETH, SOL (all below EMA20 with bearish momentum). Judge feedback is clear - counter-trend trades below 75% confidence are negative EV. Oversold reading"
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+[Idempotency] Cleaned up 1 expired entries
+
+============================================================
+📍 New cycle started at 2026-12-16T03:02:28.459Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 6
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $199.02
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: uncertain
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: uncertain
+
+📥 Building contexts for all domains...
+   [perps] Balance: $49.02, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:fetch_markets]
+  [perps] turno 2: stop=tool_use bloques=[thinking, tool_use:get_market_details]
+  [perps] turno 3: stop=tool_use bloques=[thinking, tool_use:get_market_details]
+  [perps] turno 4: stop=tool_use bloques=[thinking, tool_use:get_market_details]
+  [perps] turno 5: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"ETH","amountUsd":1,"reasoning":"Holding - no high-confidence setup meeting conservative criteria. Market analysis: All majors (BTC, ETH, SOL) in medium-term downtrends (EMA20 < EMA50). BTC RSI 33.9 approaching oversold but momentum negative - counter-trend long would violate judge guidance (counter-trend <75% confidence = negative EV). ETH/SOL reclaimed EMA20 slightly wi
+  [perps] turno 6: stop=end_turn bloques=[thinking, text] texto="Decision submitted: **HOLD** with 80% confidence. **Summary**: All major markets (BTC, ETH, SOL) remain in medium-term downtrends (EMA20 < EMA50). While ETH and SOL have slightly reclaimed EMA20 with positive short-term momentum, they lack: - Volume confirmation on the EMA20 reclaim - Bullish diverg"
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+
+🛑 Shutting down...
+[PositionMonitor] Stopped
+[PerpsMonitor] Stopped
+[Idempotency] Stopped cleanup job
+[DB] Disconnected from database
