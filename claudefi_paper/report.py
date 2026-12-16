@@ -4,6 +4,7 @@ Uso: python claudefi_paper/report.py <ruta/claudefi.db> [ruta_log]
 Imprime el resumen en Markdown, lo añade al resumen del job de GitHub Actions
 (GITHUB_STEP_SUMMARY) y lo envía a Telegram si hay TELEGRAM_TOKEN y CHAT_ID.
 """
+import json
 import os
 import sqlite3
 import sys
@@ -27,6 +28,14 @@ def ts(v):
         return datetime.fromtimestamp(int(v) / 1000, tz=timezone.utc).strftime("%d/%m %H:%M")
     except (TypeError, ValueError):
         return str(v)[:16]
+
+
+def exit_tag(p):
+    try:
+        how = json.loads(p["metadata"] or "{}").get("closedBy")
+    except (ValueError, TypeError):
+        how = None
+    return {"stop_loss": " (stop)", "take_profit": " (take-profit)"}.get(how, "")
 
 
 def stats(con, closed, equity):
@@ -104,6 +113,10 @@ def build(db_path):
         f"Cerradas: {len(closed)} ({wins} ganadoras) · P&L realizado: {fmt(realized)} €",
         f"Decisiones tomadas: {n_decisions}",
     ]
+    longs = sum(1 for p in closed if (p["side"] or "").upper() == "LONG")
+    shorts = sum(1 for p in closed if (p["side"] or "").upper() == "SHORT")
+    if closed:
+        lines.append(f"Lado: {longs} long · {shorts} short")
     lines += stats(con, closed, equity)
     if open_pos:
         lines.append("\n*Posiciones abiertas*")
@@ -119,7 +132,7 @@ def build(db_path):
         for p in closed[-5:]:
             lines.append(
                 f"• {ts(p['closedAt'])} {p['targetName'] or p['target']} {(p['side'] or '').upper()} "
-                f"P&L {fmt(p['realizedPnl'])} €"
+                f"P&L {fmt(p['realizedPnl'])} €{exit_tag(p)}"
             )
     if decisions:
         lines.append("\n*Últimas decisiones*")
@@ -142,6 +155,12 @@ def main():
         errors = log.count("API error") + log.count("Failed to analyze")
         if errors:
             text += f"\n\n⚠️ {errors} errores de la API del modelo en este bloque (ver log del job)."
+            if "free-models-per-day" in log:
+                text += " Causa: límite diario gratis de OpenRouter agotado (50/día; 1000/día con 10 $ de crédito)."
+        stops = log.count("[stop_loss]")
+        takes = log.count("[take_profit]")
+        if stops or takes:
+            text += f"\nCierres automáticos en este bloque: {stops} stop-loss · {takes} take-profit."
     print(text)
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

@@ -13,7 +13,12 @@ solo en el mercado **perps (Hyperliquid)**, en modo simulado y con **50** de cap
 2. En GitHub: *Settings → Secrets and variables → Actions*:
    - Secret `OPENROUTER_API_KEY` = tu clave.
    - (Opcional) Variable `CLAUDEFI_MODEL`: otro modelo de OpenRouter. Por defecto se usa `nvidia/nemotron-3-ultra-550b-a55b:free`.
-   - (Opcional) Variable `CLAUDEFI_CYCLE_MIN`: minutos entre ciclos. Por defecto son 120.
+   - (Opcional) Variable `CLAUDEFI_CYCLE_MIN`: minutos entre ciclos. Por defecto son 180.
+   - (Opcional) Variables `CLAUDEFI_STOP_LOSS_PCT` y `CLAUDEFI_TAKE_PROFIT_PCT`: cierre automático cuando la
+     posición pierde o gana ese % de su margen. Por defecto, 25 y 50 (con 3x equivale a un movimiento del
+     precio de ~8 % y ~17 %). `0` los desactiva.
+   - (Opcional) Variable `CLAUDEFI_SENTIMENT_LLM` = `true` para que el sentimiento de mercado lo calcule el
+     modelo. Por defecto se calcula con reglas, para ahorrar peticiones.
 3. El workflow tiene que estar en la rama por defecto (`main`) para que funcione el cron.
    Lánzalo a mano la primera vez desde *Actions → claudefi paper trading → Run workflow*.
 4. Cada bloque lanza el siguiente al terminar (el cron de GitHub no es fiable). Para pararlo, cancela la ejecución en curso, desactiva el workflow en *Actions* o crea la variable `CLAUDEFI_ENABLED` = `false`. Para empezar de cero, borra la rama `claudefi-state`.
@@ -25,7 +30,10 @@ solo en el mercado **perps (Hyperliquid)**, en modo simulado y con **50** de cap
   con 50 cada uno sin tocar (si se pusieran a 0, su límite de drawdown global bloquearía las operaciones).
   El informe solo cuenta perps.
 - Sin crédito comprado, OpenRouter limita los modelos `:free` a unas 50 peticiones al día. Cada ciclo hace
-  entre 3 y 7 peticiones, de ahí el ciclo de 120 min. Con 10 $ de crédito el límite sube a 1000 al día y
+  entre 3 y 7 peticiones, de ahí el ciclo de 180 min. Con 10 $ de crédito el límite sube a 1000 al día y
   puedes bajarlo a 30.
 - Hay entre 0 y 15 min muertos entre bloques. El monitor de posiciones (stop loss / take profit)
   solo funciona mientras hay un bloque en marcha.
+- Dirección: el agente mira primero el régimen de mercado (tendencia de BTC en velas de 4h, EMA20 frente a
+  EMA50) y la tendencia de cada símbolo (1h). En régimen bajista busca cortos; en alcista, largos; en lateral
+  suele esperar. Un RSI sobrevendido o un funding negativo ya no son motivo para ir en largo contra la tendencia.

@@ -22,7 +22,13 @@ env:
   STATE_BRANCH: claudefi-state
   # Modelo vía OpenRouter (endpoint compatible con la API de Anthropic).
   LLM_MODEL: ${{ vars.CLAUDEFI_MODEL || 'nvidia/nemotron-3-ultra-550b-a55b:free' }}
-  CYCLE_MIN: ${{ vars.CLAUDEFI_CYCLE_MIN || '120' }}
+  # 180 min = 8 ciclos/día: cabe en las 50 peticiones diarias gratis de OpenRouter
+  CYCLE_MIN: ${{ vars.CLAUDEFI_CYCLE_MIN || '180' }}
+  # Stop-loss / take-profit automáticos, en % del margen de cada posición (0 = desactivado)
+  PERPS_STOP_LOSS_PCT: ${{ vars.CLAUDEFI_STOP_LOSS_PCT || '25' }}
+  PERPS_TAKE_PROFIT_PCT: ${{ vars.CLAUDEFI_TAKE_PROFIT_PCT || '50' }}
+  # Sentimiento con reglas (sin IA) para ahorrar peticiones; 'true' para usar el modelo
+  SENTIMENT_LLM: ${{ vars.CLAUDEFI_SENTIMENT_LLM || 'false' }}
   RUN_MIN: '340'
 
 jobs:
