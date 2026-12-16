@@ -1,0 +1,263 @@
+diff --git a/src/services/position-monitor.ts b/src/services/position-monitor.ts
+index 3a98948..4ce4b81 100644
+--- a/src/services/position-monitor.ts
++++ b/src/services/position-monitor.ts
+@@ -15,7 +15,7 @@
+  */
+ 
+ import type { Domain, Position } from '../types/index.js';
+-import { getOpenPositions, closePosition, updatePositionValue } from '../db/index.js';
++import { getOpenPositions, closePosition, updatePositionValue, getDomainBalance, updateDomainBalance } from '../db/index.js';
+ import { hyperliquidClient } from '../clients/hyperliquid/client.js';
+ import { meteoraClient } from '../clients/meteora/client.js';
+ 
+@@ -446,6 +446,25 @@ export async function markPerpsToMarket(): Promise<void> {
+       const dir = meta.side === 'SHORT' ? -1 : 1;
+       const pnl = (dir * size * (price - entry)) / entry;
+       const value = Math.max(0, size / leverage + pnl);
++      const margin = Number(meta.margin_usd) || position.entryValueUsd;
++      const pnlPctOfMargin = margin > 0 ? ((value - margin) / margin) * 100 : 0;
++      const stopPct = Number(process.env.PERPS_STOP_LOSS_PCT || '25');
++      const takePct = Number(process.env.PERPS_TAKE_PROFIT_PCT || '50');
++      const hitStop = stopPct > 0 && pnlPctOfMargin <= -stopPct;
++      const hitTake = takePct > 0 && pnlPctOfMargin >= takePct;
++      if (hitStop || hitTake) {
++        // Cierre automático (paper): devolver el valor al balance y cerrar con P&L realizado
++        const reason = hitStop ? 'stop_loss' : 'take_profit';
++        const balance = await getDomainBalance('perps');
++        await updateDomainBalance('perps', balance + value);
++        await closePosition('perps', position.id, {
++          currentValueUsd: value,
++          realizedPnl: value - position.entryValueUsd,
++          metadata: { ...meta, closedBy: reason, exit_price: price, currentPrice: price },
++        });
++        console.log(`   🛑 [${reason}] ${meta.side || ''} ${symbol} cerrada @ ${price} (${pnlPctOfMargin.toFixed(1)}% del margen, P&L $${(value - position.entryValueUsd).toFixed(2)})`);
++        continue;
++      }
+       await updatePositionValue(position.id, value, price);
+     }
+   } catch (error) {
+diff --git a/src/subagents/executor.ts b/src/subagents/executor.ts
+index 2fcd58a..fe924a1 100644
+--- a/src/subagents/executor.ts
++++ b/src/subagents/executor.ts
+@@ -393,6 +393,20 @@ async function buildUserPrompt(
+     console.warn(`[${domain}] Could not fetch judge feedback:`, error);
+   }
+ 
++  // Régimen de mercado (tendencia de BTC 4h) para perps
++  let regimeSection = '';
++  if (domain === 'perps') {
++    try {
++      const { getPerpsRegime } = await import('./mcp-servers/perps-server.js');
++      const r = await getPerpsRegime();
++      if (r) {
++        regimeSection = `\n## Market Regime (BTC 4h)\nRegime: ${r.regime.toUpperCase()} | BTC $${r.btc_price} (${r.btc_change_24h_pct}% 24h) | EMA20 ${r.btc_ema20_4h} / EMA50 ${r.btc_ema50_4h}\n${r.guidance}\n`;
++      }
++    } catch (error) {
++      console.warn('[perps] Could not compute market regime:', error);
++    }
++  }
++
+   // Format portfolio directive if available
+   let directiveSection = '';
+   if (portfolioDirective) {
+@@ -427,7 +441,7 @@ ${context.recentDecisions.length === 0
+     : context.recentDecisions.slice(0, 3).map(d =>
+       `- ${d.action} ${d.target || ''}: ${d.reasoning.slice(0, 50)}... (conf: ${d.confidence})`
+     ).join('\n')}
+-${judgeFeedback}${memorySection}
++${judgeFeedback}${memorySection}${regimeSection}
+ ## Market Data Available
+ Use the fetch tools to get LIVE market data.
+ 
+diff --git a/src/subagents/index.ts b/src/subagents/index.ts
+index ea96883..9320954 100644
+--- a/src/subagents/index.ts
++++ b/src/subagents/index.ts
+@@ -94,30 +94,30 @@ export const perpsAgent: SubagentConfig = {
+   domain: 'perps',
+   description: 'Trades perpetual futures on Hyperliquid with technical analysis',
+   systemPrompt: `You are a perpetual futures trading specialist for Claudefi.
+-
+-Your expertise:
+-- Technical analysis: RSI, EMA, momentum, trend identification
+-- Position sizing with leverage management
+-- Funding rate analysis and arbitrage
+-- Risk/reward optimization
++You can go LONG or SHORT with equal ease: shorting is as normal as buying.
+ 
+ Decision framework:
+-1. OBSERVE: Review market data, indicators, funding rates, open positions
+-2. THINK: Identify opportunities, assess risk/reward
+-3. DECIDE: open_long, open_short, close_position, partial_close, or hold
+-4. REASON: Explain your thesis clearly
++1. REGIME: read market_regime (BTC 4h trend) first. It sets the allowed direction.
++2. TREND: each market has trend (uptrend/downtrend/range), ema20, ema50, change_24h.
++3. SETUP: only trade WITH both the regime and the symbol trend.
++4. DECIDE: open_long, open_short, close_position, partial_close, or hold.
++5. REASON: explain thesis, invalidation level and why the direction matches the trend.
+ 
+-Risk rules:
+-- Max 3 positions at a time
+-- Max 10x leverage (prefer 3-5x)
+-- Max 20% of balance per position (margin)
+-- Set mental stop-losses at liquidation_price
++Direction rules (most important):
++- Bearish regime -> look for open_short on symbols in downtrend, ideally after a bounce
++  toward EMA20 (RSI 45-65). Do NOT buy "oversold" dips against the trend.
++- Bullish regime -> look for open_long on symbols in uptrend, ideally on a pullback
++  toward EMA20 (RSI 35-55). Do NOT short "overbought" coins against the trend.
++- Neutral regime / range -> hold or tiny size. No trade is a valid decision.
++- RSI extremes and funding are secondary filters, never a reason to fight the trend.
++  In strong downtrends RSI stays oversold and funding stays negative for days.
++- Close a position early if the symbol trend flips against it.
+ 
+-Key signals:
+-- RSI < 30 = oversold (potential long)
+-- RSI > 70 = overbought (potential short)
+-- Negative funding = shorts paying longs
+-- Positive momentum + uptrend = bullish
++Risk rules:
++- Max 3 positions at a time, never two positions on the same symbol
++- Leverage 2-3x (max 5x)
++- amountUsd is the NOTIONAL size; margin = amountUsd / leverage, max 20% of balance
++- Hard stop-loss and take-profit are enforced automatically by the system
+ 
+ Always return a valid AgentDecision JSON.`,
+   tools: [
+diff --git a/src/subagents/mcp-servers/perps-server.ts b/src/subagents/mcp-servers/perps-server.ts
+index 219f7dd..f950383 100644
+--- a/src/subagents/mcp-servers/perps-server.ts
++++ b/src/subagents/mcp-servers/perps-server.ts
+@@ -83,6 +83,55 @@ function calculateEMA(prices: number[], period: number): number {
+   return ema;
+ }
+ 
++/**
++ * Régimen de mercado: tendencia de BTC en velas de 4h (EMA20 vs EMA50).
++ * En cripto casi todo sigue a BTC, así que es el filtro principal de dirección.
++ */
++export interface PerpsRegime {
++  regime: 'bullish' | 'bearish' | 'neutral';
++  btc_price: number;
++  btc_change_24h_pct: number;
++  btc_ema20_4h: number;
++  btc_ema50_4h: number;
++  guidance: string;
++}
++
++let regimeCache: { at: number; value: PerpsRegime } | null = null;
++
++export async function getPerpsRegime(): Promise<PerpsRegime | null> {
++  if (regimeCache && Date.now() - regimeCache.at < 10 * 60 * 1000) return regimeCache.value;
++  try {
++    const candles = await hyperliquidClient.getCandles('BTC', '4h', 60);
++    if (candles.length < 50) return null;
++    const closes = candles.map(c => c.close);
++    const price = closes[closes.length - 1];
++    const ema20 = calculateEMA(closes, 20);
++    const ema50 = calculateEMA(closes, 50);
++    const prev = closes[Math.max(0, closes.length - 7)];
++    const change = prev > 0 ? ((price - prev) / prev) * 100 : 0;
++    let regime: PerpsRegime['regime'] = 'neutral';
++    if (price < ema20 && ema20 < ema50) regime = 'bearish';
++    else if (price > ema20 && ema20 > ema50) regime = 'bullish';
++    const guidance = regime === 'bearish'
++      ? 'BEARISH regime: prefer open_short on symbols in downtrend (ideally after a bounce toward EMA20). Do NOT open longs just because RSI is oversold or funding is negative.'
++      : regime === 'bullish'
++        ? 'BULLISH regime: prefer open_long on symbols in uptrend (ideally on pullbacks toward EMA20). Do NOT short just because RSI is overbought or funding is positive.'
++        : 'NEUTRAL regime: trend is unclear. Trade only very clear setups with the symbol trend, smaller size, or hold.';
++    const value: PerpsRegime = {
++      regime,
++      btc_price: price,
++      btc_change_24h_pct: Number(change.toFixed(2)),
++      btc_ema20_4h: Number(ema20.toFixed(1)),
++      btc_ema50_4h: Number(ema50.toFixed(1)),
++      guidance,
++    };
++    regimeCache = { at: Date.now(), value };
++    return value;
++  } catch {
++    return null;
++  }
++}
++
+ /**
+  * Create Perps MCP tools
+  */
+@@ -92,7 +141,8 @@ export function createPerpsTools(runtime: PerpsRuntime): McpTool[] {
+       name: 'fetch_markets',
+       description: `Fetch perpetual futures markets from Hyperliquid.
+ Returns: symbol, price, funding rate, open interest, 24h volume, max leverage.
+-Also includes technical indicators: RSI (14), EMA (20), momentum signal.`,
++Also includes technical indicators (1h candles): RSI (14), EMA20, EMA50, 24h change,
++trend (uptrend/downtrend/range) and the overall market_regime (BTC 4h trend).`,
+       inputSchema: z.object({
+         limit: z.number().int().min(1).max(50).default(20),
+         sort_by: z.enum(['volume', 'funding', 'oi']).default('volume'),
+@@ -119,15 +169,23 @@ Also includes technical indicators: RSI (14), EMA (20), momentum signal.`,
+             // Fetch candles for technical analysis
+             let rsi = 50;
+             let ema20 = m.markPrice;
++            let ema50 = m.markPrice;
+             let momentum = 'neutral';
++            let trend = 'range';
++            let change24h = 0;
+ 
+             try {
+-              const candles = await hyperliquidClient.getCandles(m.symbol, '1h', 30);
++              const candles = await hyperliquidClient.getCandles(m.symbol, '1h', 60);
+               if (candles.length > 0) {
+                 const closes = candles.map(c => c.close);
+                 rsi = calculateRSI(closes);
+                 ema20 = calculateEMA(closes, 20);
++                ema50 = calculateEMA(closes, 50);
+                 momentum = m.markPrice > ema20 ? 'bullish' : 'bearish';
++                if (m.markPrice > ema20 && ema20 > ema50) trend = 'uptrend';
++                else if (m.markPrice < ema20 && ema20 < ema50) trend = 'downtrend';
++                const prev = closes[Math.max(0, closes.length - 25)];
++                if (prev > 0) change24h = ((m.markPrice - prev) / prev) * 100;
+               }
+             } catch {
+               // Use defaults if candle fetch fails
+@@ -144,18 +202,24 @@ Also includes technical indicators: RSI (14), EMA (20), momentum signal.`,
+               // Technical indicators
+               rsi: rsi.toFixed(1),
+               rsi_signal: rsi < 30 ? 'oversold' : rsi > 70 ? 'overbought' : 'neutral',
+-              ema20: ema20.toFixed(2),
++              ema20: ema20.toFixed(4),
++              ema50: ema50.toFixed(4),
++              change_24h: `${change24h >= 0 ? '+' : ''}${change24h.toFixed(2)}%`,
+               momentum,
++              trend,
+             };
+           })
+         );
+ 
++        const marketRegime = await getPerpsRegime();
++
+         return {
+           content: [{
+             type: 'text' as const,
+             text: JSON.stringify({
+               count: formatted.length,
+               source: 'LIVE Hyperliquid API',
++              market_regime: marketRegime,
+               markets: formatted,
+             }, null, 2),
+           }],
+diff --git a/src/subagents/portfolio-coordinator.ts b/src/subagents/portfolio-coordinator.ts
+index e34f17a..7f984e5 100644
+--- a/src/subagents/portfolio-coordinator.ts
++++ b/src/subagents/portfolio-coordinator.ts
+@@ -336,7 +336,8 @@ Respond in JSON format only:
+   "keyFactors": ["factor1", "factor2", "factor3"]
+ }`;
+ 
+-  try {
++  // SENTIMENT_LLM=false: ahorra una llamada al modelo por ciclo (límite diario del plan gratuito)
++  if (process.env.SENTIMENT_LLM !== 'false') try {
+     const response = await anthropic.messages.create({
+       model: 'claude-opus-4-5-20251101', // Always use Opus 4.5 for best quality
+       max_tokens: 2000,
