@@ -1,0 +1,159 @@
+[DataProvider] Using local Prisma/SQLite (explicit DATA_PROVIDER=prisma)
+[Hooks] Registered: balance-check (PreDecision, priority 10)
+[Hooks] Registered: position-limit (PreDecision, priority 20)
+[Hooks] Registered: confidence-threshold (PreDecision, priority 30)
+[Hooks] Registered: global-drawdown-limit (PreDecision, priority 5)
+[Hooks] Registered: domain-drawdown-limit (PreDecision, priority 6)
+[Hooks] Registered: human-approval (PreDecision, priority 100)
+[Hooks] Registered: decision-logger (PostDecision, priority 10)
+[Hooks] Registered: session-start-logger (SessionStart, priority 10)
+[Hooks] Registered: session-end-logger (SessionEnd, priority 10)
+[Hooks] Registered: error-logger (OnError, priority 10)
+[DB] Initializing database...
+[DB] Connected to database
+🚀 Starting Ralph Loop (Agent SDK Mode)
+   Domains: perps (PARALLEL)
+   Mode: PAPER
+   Cycle interval: 120 minutes
+   Hooks: 10 registered
+   Data provider: PRISMA
+
+📡 Starting background monitors...
+[PositionMonitor] Starting position monitor...
+[PositionMonitor] Monitoring every 5 minutes
+[PerpsMonitor] Starting perps liquidation monitor...
+[PerpsMonitor] Checking every 120 seconds
+[Idempotency] Starting cleanup job (interval: 3600000ms)
+
+============================================================
+📍 New cycle started at 2026-12-17T14:45:43.976Z
+============================================================
+[Idempotency] Cleaned up 1 expired entries
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 8
+
+🎯 Portfolio Coordinator analyzing...
+[Cache] Using in-memory cache (no REDIS_URL configured)
+   Portfolio value: $198.36
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $42.13, Positions: 1
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"VVV","amountUsd":1,"reasoning":"Holding VVV LONG position (+24.5% profit). Market regime is NEUTRAL (BTC 4h), so conservative approach warranted. VVV remains in uptrend (price $25.86 > EMA20 $25.50 > EMA50 $24.24, RSI 63.9 healthy). Most other majors are extremely overbought (ETH RSI 90.5, SOL RSI 89.4, WLD RSI 99.2) - no clear pullback setups. Portfolio guidance: let wi
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+[Idempotency] Cleaned up 1 expired entries
+
+============================================================
+📍 New cycle started at 2026-12-17T16:46:11.979Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 8
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $198.51
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $42.13, Positions: 1
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"VVV","amountUsd":1,"reasoning":"Holding VVV LONG position (+27.7% P&L). Market regime is NEUTRAL (BTC EMA20 < EMA50), so no new positions warranted. VVV remains in uptrend (price $26.12 > EMA20 $25.62 > EMA50 $24.39), RSI 67.7 has room before extreme overbought. Broad market shows many assets extremely overbought (WLD RSI 100, ETH 84.7, SOL 79.5) suggesting caution on ne
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-17T18:46:53.015Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 8
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $198.56
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $42.13, Positions: 1
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"VVV","amountUsd":1,"reasoning":"Holding VVV LONG position (+28.6% on margin, +9.5% notional). Market regime is NEUTRAL (BTC 4h: EMA20 < EMA50) but most assets show strong uptrend momentum. VVV remains in uptrend (price $26.18 > EMA20 $25.70 > EMA50 $24.53), RSI 67 is healthy not overbought. Guidance: \"let winners run - don't exit profitable positions early.\" No new ent
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+
+🛑 Shutting down...
+[PositionMonitor] Stopped
+[PerpsMonitor] Stopped
+[Idempotency] Stopped cleanup job
+[DB] Disconnected from database
