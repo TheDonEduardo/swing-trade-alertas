@@ -15,7 +15,12 @@ START_BALANCE="${START_BALANCE:-50}"
 LLM_MODEL="${LLM_MODEL:-}"
 
 if [ ! -d "$DEST/.git" ]; then
-  git clone --quiet https://github.com/claudefi/claudefi "$DEST"
+  # GitHub a veces responde 403/5xx un momento: reintentar
+  for i in 1 2 3 4; do
+    git clone --quiet https://github.com/claudefi/claudefi "$DEST" && break
+    rm -rf "$DEST"; echo "clone falló, reintento $i"; sleep $((i * 15))
+  done
+  [ -d "$DEST/.git" ] || { echo "No se pudo clonar claudefi"; exit 1; }
 fi
 cd "$DEST"
 git fetch --quiet --depth 1 origin "$CLAUDEFI_COMMIT" 2>/dev/null || true

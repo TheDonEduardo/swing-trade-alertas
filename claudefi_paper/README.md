@@ -15,8 +15,8 @@ solo en el mercado **perps (Hyperliquid)**, en modo simulado y con **50** de cap
    - (Opcional) Variable `CLAUDEFI_MODEL`: otro modelo de OpenRouter. Por defecto se usa `nvidia/nemotron-3-ultra-550b-a55b:free`.
    - (Opcional) Variable `CLAUDEFI_CYCLE_MIN`: minutos entre ciclos. Por defecto son 120.
    - (Opcional) Variables `CLAUDEFI_STOP_LOSS_PCT` y `CLAUDEFI_TAKE_PROFIT_PCT`: cierre automático cuando la
-     posición pierde o gana ese % de su margen. Por defecto, 25 y 50 (con 3x equivale a un movimiento del
-     precio de ~8 % y ~17 %). `0` los desactiva.
+     posición pierde o gana ese % de su margen. Por defecto, 25 y 0 (stop a ~8 % de movimiento del precio con 3x;
+     sin take-profit). `0` los desactiva.
    - (Opcional) Variable `CLAUDEFI_SENTIMENT_LLM` = `true` para que el sentimiento de mercado lo calcule el
      modelo. Por defecto se calcula con reglas, para ahorrar peticiones.
 3. El workflow tiene que estar en la rama por defecto (`main`) para que funcione el cron.
@@ -39,3 +39,7 @@ solo en el mercado **perps (Hyperliquid)**, en modo simulado y con **50** de cap
   suele esperar. Un RSI sobrevendido o un funding negativo ya no son motivo para ir en largo contra la tendencia.
 - Una sola decisión por ciclo: si el modelo manda varias, se ejecuta la primera y las demás se rechazan
   (antes se quedaba con la última y se perdían cierres).
+- Backtest de las reglas: `python3 claudefi_paper/backtest_fetch.py BTC,ETH,SOL,...` descarga ~7 meses de velas de
+  Hyperliquid en `candles.json` y `python3 claudefi_paper/backtest.py` compara variantes (con comisiones; sin funding
+  ni límite de posiciones simultáneas). Resultado del 19/12: el filtro de régimen es imprescindible (sin él, o operando
+  en régimen neutral, se pierde) y conviene entrar sin esperar retroceso y no poner take-profit.

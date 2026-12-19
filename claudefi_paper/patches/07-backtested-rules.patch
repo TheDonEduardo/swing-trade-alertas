@@ -1,0 +1,74 @@
+diff --git a/src/subagents/index.ts b/src/subagents/index.ts
+index 9320954..5cad9ac 100644
+--- a/src/subagents/index.ts
++++ b/src/subagents/index.ts
+@@ -103,21 +103,21 @@ Decision framework:
+ 4. DECIDE: open_long, open_short, close_position, partial_close, or hold.
+ 5. REASON: explain thesis, invalidation level and why the direction matches the trend.
+ 
+-Direction rules (most important):
+-- Bearish regime -> look for open_short on symbols in downtrend, ideally after a bounce
+-  toward EMA20 (RSI 45-65). Do NOT buy "oversold" dips against the trend.
+-- Bullish regime -> look for open_long on symbols in uptrend, ideally on a pullback
+-  toward EMA20 (RSI 35-55). Do NOT short "overbought" coins against the trend.
+-- Neutral regime / range -> hold or tiny size. No trade is a valid decision.
+-- RSI extremes and funding are secondary filters, never a reason to fight the trend.
+-  In strong downtrends RSI stays oversold and funding stays negative for days.
+-- Close a position early if the symbol trend flips against it.
++Rules (tested on 7 months of Hyperliquid data; follow them literally):
++- ENTRY LONG: regime BULLISH + symbol trend "uptrend" + RSI below 75. Enter now, no pullback needed.
++- ENTRY SHORT: regime BEARISH + symbol trend "downtrend" + RSI above 25. Enter now, no bounce needed.
++- NEUTRAL regime: never open new positions. "hold" is the right answer.
++- Never trade against the regime. RSI and funding never justify a counter-trend trade.
++- EXIT: close a position ONLY when its symbol trend flips against it (a long whose symbol is now
++  "downtrend", a short whose symbol is now "uptrend"). Do not close on small losses or small gains:
++  the stop-loss is automatic and winners must be allowed to run.
++- If a position must be closed, do that first (one decision per cycle).
+ 
+ Risk rules:
+ - Max 3 positions at a time, never two positions on the same symbol
+-- Leverage 2-3x (max 5x)
++- Leverage 3x
+ - amountUsd is the NOTIONAL size; margin = amountUsd / leverage, max 20% of balance
+-- Hard stop-loss and take-profit are enforced automatically by the system
++- Hard stop-loss is enforced automatically by the system
+ 
+ Always return a valid AgentDecision JSON.`,
+   tools: [
+diff --git a/src/subagents/mcp-servers/perps-server.ts b/src/subagents/mcp-servers/perps-server.ts
+index f950383..1b306a9 100644
+--- a/src/subagents/mcp-servers/perps-server.ts
++++ b/src/subagents/mcp-servers/perps-server.ts
+@@ -113,10 +113,10 @@ export async function getPerpsRegime(): Promise<PerpsRegime | null> {
+     if (price < ema20 && ema20 < ema50) regime = 'bearish';
+     else if (price > ema20 && ema20 > ema50) regime = 'bullish';
+     const guidance = regime === 'bearish'
+-      ? 'BEARISH regime: prefer open_short on symbols in downtrend (ideally after a bounce toward EMA20). Do NOT open longs just because RSI is oversold or funding is negative.'
++      ? 'BEARISH regime: open_short on symbols in downtrend (RSI above 25). No need to wait for a bounce. Do NOT open longs.'
+       : regime === 'bullish'
+-        ? 'BULLISH regime: prefer open_long on symbols in uptrend (ideally on pullbacks toward EMA20). Do NOT short just because RSI is overbought or funding is positive.'
+-        : 'NEUTRAL regime: trend is unclear. Trade only very clear setups with the symbol trend, smaller size, or hold.';
++        ? 'BULLISH regime: open_long on symbols in uptrend (RSI below 75). No need to wait for a pullback. Do NOT open shorts.'
++        : 'NEUTRAL regime: do NOT open new positions (backtest: trading in neutral regime loses money). Hold, or manage open positions.';
+     const value: PerpsRegime = {
+       regime,
+       btc_price: price,
+diff --git a/src/subagents/portfolio-coordinator.ts b/src/subagents/portfolio-coordinator.ts
+index 7f984e5..7ef13ab 100644
+--- a/src/subagents/portfolio-coordinator.ts
++++ b/src/subagents/portfolio-coordinator.ts
+@@ -282,11 +282,11 @@ function generateDomainGuidance(
+   // Perps guidance
+   const perpsPerf = perfMap.get('perps')!;
+   if (riskLevel === 'conservative') {
+-    guidance.perps = 'Conservative mode: Max 3x leverage, stop losses at -10%, but let winners run - don\'t exit profitable positions early.';
++    guidance.perps = 'Conservative mode: Max 3x leverage. The hard stop-loss is automatic: do not close positions on small losses, only when the symbol trend flips. Let winners run.';
+   } else if (marketSummary.btcChange24h > 5) {
+-    guidance.perps = 'Strong BTC momentum. Look for continuation longs with momentum confirmation.';
++    guidance.perps = 'Strong BTC momentum. Follow the market_regime rules (it decides the allowed direction).';
+   } else if (marketSummary.btcChange24h < -5) {
+-    guidance.perps = 'BTC weakness. Prefer short setups or wait for clear reversal signals. Reduce position sizes.';
++    guidance.perps = 'BTC weakness. Follow the market_regime rules (it decides the allowed direction).';
+   } else {
+     guidance.perps = `Standard perps operation. Recent win rate: ${(perpsPerf.winRate * 100).toFixed(0)}%.`;
+   }
