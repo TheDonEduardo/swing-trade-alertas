@@ -1,0 +1,97 @@
+name: Bot de reglas sin IA (perps, 50€)
+
+# Paper trading con reglas fijas (rules_bot/strategy.py), sin modelo de IA ni claves.
+# Bloques de ~5h40m que se encadenan; el estado se guarda en la rama "rules-bot-state".
+# Para pararlo: variable de repositorio RULES_BOT_ENABLED = false (o desactivar el workflow).
+on:
+  schedule:
+    - cron: '30 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: rules-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  START_BALANCE: '50'
+  STATE_BRANCH: rules-bot-state
+  RUN_MIN: '340'
+
+jobs:
+  bot:
+    if: vars.RULES_BOT_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Inicio
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Dependencias
+        run: pip install requests
+
+      - name: Recuperar estado anterior
+        run: |
+          mkdir -p "$RUNNER_TEMP/bot"
+          if git fetch --quiet origin "$STATE_BRANCH"; then
+            git worktree add --quiet "$RUNNER_TEMP/state" FETCH_HEAD
+            [ -f "$RUNNER_TEMP/state/state.json" ] && cp "$RUNNER_TEMP/state/state.json" "$RUNNER_TEMP/bot/state.json"
+            echo "Estado recuperado"
+          else
+            echo "Primera ejecución: empezando con ${START_BALANCE} €"
+          fi
+
+      - name: Ejecutar el bot (~5h40m)
+        run: |
+          timeout --kill-after=60 "$(( RUN_MIN + 5 ))m" \
+            python rules_bot/bot.py loop --state "$RUNNER_TEMP/bot/state.json" --minutes "$RUN_MIN" \
+            2>&1 | tee "$RUNNER_TEMP/bot/bot.log" || true
+
+      - name: Informe (resumen del job + Telegram)
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: |
+          [ -f "$RUNNER_TEMP/bot/state.json" ] || { echo "Sin estado"; exit 0; }
+          python rules_bot/bot.py report --state "$RUNNER_TEMP/bot/state.json" --log "$RUNNER_TEMP/bot/bot.log"
+
+      - name: Guardar estado en la rama ${{ env.STATE_BRANCH }}
+        if: always()
+        run: |
+          [ -f "$RUNNER_TEMP/bot/state.json" ] || { echo "Sin estado que guardar"; exit 0; }
+          if [ ! -d "$RUNNER_TEMP/state" ]; then
+            git worktree add --quiet --detach "$RUNNER_TEMP/state"
+            git -C "$RUNNER_TEMP/state" checkout --quiet --orphan "$STATE_BRANCH"
+            git -C "$RUNNER_TEMP/state" rm -rfq . || true
+          fi
+          cd "$RUNNER_TEMP/state"
+          cp "$RUNNER_TEMP/bot/state.json" state.json
+          mkdir -p logs
+          tail -c 500000 "$RUNNER_TEMP/bot/bot.log" > "logs/$(date -u +%Y%m%d-%H%M).log" 2>/dev/null || true
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit -qm "bot de reglas $(date -u +%F' '%H:%M) UTC" || exit 0
+          git push -q origin "HEAD:refs/heads/$STATE_BRANCH"
+
+      # El cron de GitHub no es fiable: cada bloque lanza el siguiente al terminar.
+      - name: Encadenar el siguiente bloque
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ELAPSED=$(( $(date +%s) - ${JOB_START:-$(date +%s)} ))
+          if [ "$ELAPSED" -lt 3600 ]; then
+            echo "::warning::El bloque solo ha durado ${ELAPSED}s: no se encadena otro"
+            exit 0
+          fi
+          gh workflow run rules_bot.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
