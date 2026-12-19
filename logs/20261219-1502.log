@@ -1,0 +1,198 @@
+[DataProvider] Using local Prisma/SQLite (explicit DATA_PROVIDER=prisma)
+[Hooks] Registered: balance-check (PreDecision, priority 10)
+[Hooks] Registered: position-limit (PreDecision, priority 20)
+[Hooks] Registered: confidence-threshold (PreDecision, priority 30)
+[Hooks] Registered: global-drawdown-limit (PreDecision, priority 5)
+[Hooks] Registered: domain-drawdown-limit (PreDecision, priority 6)
+[Hooks] Registered: human-approval (PreDecision, priority 100)
+[Hooks] Registered: decision-logger (PostDecision, priority 10)
+[Hooks] Registered: session-start-logger (SessionStart, priority 10)
+[Hooks] Registered: session-end-logger (SessionEnd, priority 10)
+[Hooks] Registered: error-logger (OnError, priority 10)
+[DB] Initializing database...
+[DB] Connected to database
+🚀 Starting Ralph Loop (Agent SDK Mode)
+   Domains: perps (PARALLEL)
+   Mode: PAPER
+   Cycle interval: 120 minutes
+   Hooks: 10 registered
+   Data provider: PRISMA
+
+📡 Starting background monitors...
+[PositionMonitor] Starting position monitor...
+[PositionMonitor] Monitoring every 5 minutes
+[PerpsMonitor] Starting perps liquidation monitor...
+[PerpsMonitor] Checking every 120 seconds
+[Idempotency] Starting cleanup job (interval: 3600000ms)
+
+============================================================
+📍 New cycle started at 2026-12-19T09:22:07.075Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 12
+
+🎯 Portfolio Coordinator analyzing...
+[Cache] Using in-memory cache (no REDIS_URL configured)
+   Portfolio value: $199.07
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $49.07, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","amountUsd":1,"reasoning":"NEUTRAL regime (BTC 4h unclear) with nearly all symbols in uptrend but overbought (RSI 55-95). No confirmed downtrends for shorts. Best pullback candidates (AAVE RSI 55.9, LIT RSI 58.0, HYPE RSI 57.5) are near EMA20 but regime doesn't support aggressive longs. Conservative budget ($19.39) and guidance favor waiting for clearer regime alignment. No trade 
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+[PositionMonitor] Failed to fetch Hyperliquid prices for liquidation check: ResilientFetchError: Request failed after 4 attempt(s): HTTP 502: Bad Gateway
+    at resilientFetch (/home/runner/work/_temp/claudefi/src/infra/resilient-fetch.ts:280:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async HyperliquidClient.getAllMids (/home/runner/work/_temp/claudefi/src/clients/hyperliquid/client.ts:108:12)
+    at async checkAllPerpsLiquidationRisk (/home/runner/work/_temp/claudefi/src/services/position-monitor.ts:860:23)
+    at async PerpsLiquidationMonitor.check (/home/runner/work/_temp/claudefi/src/services/position-monitor.ts:1002:21)
+    at async Timeout._onTimeout (/home/runner/work/_temp/claudefi/src/services/position-monitor.ts:983:9) {
+  url: 'https://api.hyperliquid.xyz/info',
+  attempts: 4,
+  lastError: Error: HTTP 502: Bad Gateway
+      at resilientFetch (/home/runner/work/_temp/claudefi/src/infra/resilient-fetch.ts:270:19)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async HyperliquidClient.getAllMids (/home/runner/work/_temp/claudefi/src/clients/hyperliquid/client.ts:108:12)
+      at async checkAllPerpsLiquidationRisk (/home/runner/work/_temp/claudefi/src/services/position-monitor.ts:860:23)
+      at async PerpsLiquidationMonitor.check (/home/runner/work/_temp/claudefi/src/services/position-monitor.ts:1002:21)
+      at async Timeout._onTimeout (/home/runner/work/_temp/claudefi/src/services/position-monitor.ts:983:9),
+  lastResponse: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'content-type': 'text/html',
+      'content-length': '157',
+      connection: 'keep-alive',
+      server: 'nginx/1.30.6',
+      date: 'Sat, 19 Dec 2026 09:34:10 GMT',
+      'x-cache': 'Error from cloudfront',
+      via: '1.1 14847e023d286caf455e644f5003780e.cloudfront.net (CloudFront)',
+      'x-amz-cf-pop': 'ORD56-P14',
+      'x-amz-cf-id': 'S6MzU0T5T9HueyOC1t7OWIZpGcrmI4zRGBl_Jry5JD3NxWAcmkaatA=='
+    },
+    body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+    bodyUsed: false,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://api.hyperliquid.xyz/info'
+  },
+  isRetryable: true,
+  statusCode: 502
+}
+[Idempotency] Cleaned up 1 expired entries
+
+============================================================
+📍 New cycle started at 2026-12-19T11:22:30.461Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 12
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $199.07
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $49.07, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"BTC","amountUsd":1,"reasoning":"NEUTRAL regime (BTC 4h unclear) with ALL symbols in uptrend but most overbought (RSI 70+ on BTC/ETH/SOL/XRP/kPEPE/TAO/WLD/PUMP). Conservative mode + small budget ($19.39) + no positions = wait for quality pullback setup. Best candidates for trend-continuation longs on EMA20 retest: HYPE (RSI 54.3, price ~EMA20), ZEC (RSI 53.1, price ~EMA20
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-19T13:23:04.924Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 12
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $199.07
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $49.07, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"BTC","amountUsd":1,"reasoning":"NEUTRAL regime (BTC 4h unclear) with most assets overbought (BTC RSI 80, ETH 75, SOL 77, XRP 80, TAO 87). No clean pullback setups: AAVE (uptrend, RSI 48) barely above EMA20 but not a clear retest; LIT (RSI 56) similar. Conservative mode + small budget ($19.39) + judge feedback emphasizing trend confirmation and not forcing trades in neutr
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+
+🛑 Shutting down...
+[PositionMonitor] Stopped
+[PerpsMonitor] Stopped
+[Idempotency] Stopped cleanup job
+[DB] Disconnected from database
