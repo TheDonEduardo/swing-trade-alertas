@@ -1,0 +1,298 @@
+[DataProvider] Using local Prisma/SQLite (explicit DATA_PROVIDER=prisma)
+[Hooks] Registered: balance-check (PreDecision, priority 10)
+[Hooks] Registered: position-limit (PreDecision, priority 20)
+[Hooks] Registered: confidence-threshold (PreDecision, priority 30)
+[Hooks] Registered: global-drawdown-limit (PreDecision, priority 5)
+[Hooks] Registered: domain-drawdown-limit (PreDecision, priority 6)
+[Hooks] Registered: human-approval (PreDecision, priority 100)
+[Hooks] Registered: decision-logger (PostDecision, priority 10)
+[Hooks] Registered: session-start-logger (SessionStart, priority 10)
+[Hooks] Registered: session-end-logger (SessionEnd, priority 10)
+[Hooks] Registered: error-logger (OnError, priority 10)
+[DB] Initializing database...
+[DB] Connected to database
+🚀 Starting Ralph Loop (Agent SDK Mode)
+   Domains: perps (PARALLEL)
+   Mode: PAPER
+   Cycle interval: 120 minutes
+   Hooks: 10 registered
+   Data provider: PRISMA
+
+📡 Starting background monitors...
+[PositionMonitor] Starting position monitor...
+[PositionMonitor] Monitoring every 5 minutes
+[PerpsMonitor] Starting perps liquidation monitor...
+[PerpsMonitor] Checking every 120 seconds
+[Idempotency] Starting cleanup job (interval: 3600000ms)
+
+============================================================
+📍 New cycle started at 2026-12-20T19:26:35.447Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 13
+
+🎯 Portfolio Coordinator analyzing...
+[Cache] Using in-memory cache (no REDIS_URL configured)
+   Portfolio value: $199.07
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $49.07, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+[perps] API error: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked","error_type":"invalid_request"},"request_id":"gen-1797794797-rSD7m11X8XP5q54bPCRI","metadata":{"raw":"{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked\"}","provider_name":"Nvidia","is_byok":false}}
+    at Function.generate (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/core/error.ts:63:14)
+    at Anthropic.makeStatusError (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:443:28)
+    at Anthropic.makeRequest (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:678:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async executeSubagent (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:594:24)
+    at async <anonymous> (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:783:26)
+    at async Promise.all (index 0)
+    at async executeAllSubagentsParallel (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:773:19)
+    at async runRalphLoop (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:532:23)
+    at async main (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:796:5) {
+  status: 400,
+  headers: Headers {
+    date: 'Sun, 20 Dec 2026 19:26:37 GMT',
+    'content-type': 'application/json',
+    'transfer-encoding': 'chunked',
+    connection: 'keep-alive',
+    'access-control-allow-origin': '*',
+    'access-control-expose-headers': 'WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray,Accept-Ranges,Content-Range',
+    'x-generation-id': 'gen-1797794797-rSD7m11X8XP5q54bPCRI',
+    'request-id': 'gen-1797794797-rSD7m11X8XP5q54bPCRI',
+    'x-openrouter-error-origin': 'provider',
+    'x-openrouter-release': 'api;1b20af5a-b13f-4b0b-bb1d-20b80f386b03',
+    'set-cookie': '__cf_bm=xVgB96IiINUvLcuQIDVMTie_uE_N.BCNS5bzwqvach4-1797794797.4727483-1.0.1.1-1n4VTjICQGqf513vL4JyCC9nhv.Kz_vvEw2aSJNm1cgSj_Dy43nC0is8P.7SPSLuNhn1fpqpnEAWxC61nZfl87IFuoQbhU8V.l9kP9JKssU8yOecw_am8NiGx_5Vxt45; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Sun, 20 Dec 2026 19:56:37 GMT',
+    'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+    'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+    'x-content-type-options': 'nosniff',
+    'strict-transport-security': 'max-age=63072000; includeSubDomains',
+    server: 'cloudflare',
+    'cf-ray': 'a6d10a2c3cde4aba-LAX',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'gen-1797794797-rSD7m11X8XP5q54bPCRI',
+  error: {
+    type: 'error',
+    error: {
+      type: 'invalid_request_error',
+      message: "Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked",
+      error_type: 'invalid_request'
+    },
+    request_id: 'gen-1797794797-rSD7m11X8XP5q54bPCRI',
+    metadata: {
+      raw: `{"status":400,"title":"Bad Request","detail":"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked"}`,
+      provider_name: 'Nvidia',
+      is_byok: false
+    }
+  }
+}
+❌ [PERPS] Error: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked","error_type":"invalid_request"},"request_id":"gen-1797794797-rSD7m11X8XP5q54bPCRI","metadata":{"raw":"{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked\"}","provider_name":"Nvidia","is_byok":false}}
+✅ [PERPS] Agent session completed
+  [perps] no decision
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped 
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-20T21:26:37.654Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 13
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $199.07
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $49.07, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+[perps] API error: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked","error_type":"invalid_request"},"request_id":"gen-1797801999-X3gnvFMFga1LD8j9rpD6","metadata":{"raw":"{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked\"}","provider_name":"Nvidia","is_byok":false}}
+    at Function.generate (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/core/error.ts:63:14)
+    at Anthropic.makeStatusError (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:443:28)
+    at Anthropic.makeRequest (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:678:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async executeSubagent (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:594:24)
+    at async <anonymous> (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:783:26)
+    at async Promise.all (index 0)
+    at async executeAllSubagentsParallel (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:773:19)
+    at async runRalphLoop (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:532:23)
+    at async main (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:796:5) {
+  status: 400,
+  headers: Headers {
+    date: 'Sun, 20 Dec 2026 21:26:40 GMT',
+    'content-type': 'application/json',
+    'transfer-encoding': 'chunked',
+    connection: 'keep-alive',
+    'access-control-allow-origin': '*',
+    'access-control-expose-headers': 'WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray,Accept-Ranges,Content-Range',
+    'x-generation-id': 'gen-1797801999-X3gnvFMFga1LD8j9rpD6',
+    'request-id': 'gen-1797801999-X3gnvFMFga1LD8j9rpD6',
+    'x-openrouter-error-origin': 'provider',
+    'x-openrouter-release': 'api;1b20af5a-b13f-4b0b-bb1d-20b80f386b03',
+    'set-cookie': '__cf_bm=QRDkftA1zL7N7JACrgmqCVGheH8adO9aBpTFeCIslKw-1797801999.9089637-1.0.1.1-xSdk9AoHUgbn_LciRLRR2bFSBJVCu1T68FzFiRUB3al094yaeIKb9YZNb_Lv0GDE_TUViCjD_fnHAHW45JUqTrfM5plbHOCv2tJjjUYK0FpLuq9ZmG2onZZUurT3yJ5e; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Sun, 20 Dec 2026 21:56:40 GMT',
+    'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+    'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+    'x-content-type-options': 'nosniff',
+    'strict-transport-security': 'max-age=63072000; includeSubDomains',
+    server: 'cloudflare',
+    'cf-ray': 'a6d1ba036b264aba-LAX',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'gen-1797801999-X3gnvFMFga1LD8j9rpD6',
+  error: {
+    type: 'error',
+    error: {
+      type: 'invalid_request_error',
+      message: "Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked",
+      error_type: 'invalid_request'
+    },
+    request_id: 'gen-1797801999-X3gnvFMFga1LD8j9rpD6',
+    metadata: {
+      raw: `{"status":400,"title":"Bad Request","detail":"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked"}`,
+      provider_name: 'Nvidia',
+      is_byok: false
+    }
+  }
+}
+❌ [PERPS] Error: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked","error_type":"invalid_request"},"request_id":"gen-1797801999-X3gnvFMFga1LD8j9rpD6","metadata":{"raw":"{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked\"}","provider_name":"Nvidia","is_byok":false}}
+✅ [PERPS] Agent session completed
+  [perps] no decision
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped 
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-20T23:26:40.105Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 13
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $199.07
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $49.07, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+[perps] API error: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked","error_type":"invalid_request"},"request_id":"gen-1797809202-X6iuImj41d0sjdn6th3l","metadata":{"raw":"{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked\"}","provider_name":"Nvidia","is_byok":false}}
+    at Function.generate (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/core/error.ts:63:14)
+    at Anthropic.makeStatusError (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:443:28)
+    at Anthropic.makeRequest (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:678:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async executeSubagent (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:594:24)
+    at async <anonymous> (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:783:26)
+    at async Promise.all (index 0)
+    at async executeAllSubagentsParallel (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:773:19)
+    at async runRalphLoop (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:532:23)
+    at async main (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:796:5) {
+  status: 400,
+  headers: Headers {
+    date: 'Sun, 20 Dec 2026 23:26:42 GMT',
+    'content-type': 'application/json',
+    'transfer-encoding': 'chunked',
+    connection: 'keep-alive',
+    'access-control-allow-origin': '*',
+    'access-control-expose-headers': 'WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray,Accept-Ranges,Content-Range',
+    'x-generation-id': 'gen-1797809202-X6iuImj41d0sjdn6th3l',
+    'request-id': 'gen-1797809202-X6iuImj41d0sjdn6th3l',
+    'x-openrouter-error-origin': 'provider',
+    'x-openrouter-release': 'api;1b20af5a-b13f-4b0b-bb1d-20b80f386b03',
+    'set-cookie': '__cf_bm=8OSBVeaxVpjbhbYkAzCbdsADDzVxPMWaDa.xkm9ygVI-1797809202.1658335-1.0.1.1-_i4v.X9tuCL11btDfdJQoS9ee6oapCly_W6cXprGrayK0Gaj6AKUQJjADKBOv77V3G3BAZqBteelGE3yF5A9ysvs565mVRhCsNzOJceaEClgI_QI3M5s0aSzzQVz1DMQ; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Sun, 20 Dec 2026 23:56:42 GMT',
+    'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+    'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+    'x-content-type-options': 'nosniff',
+    'strict-transport-security': 'max-age=63072000; includeSubDomains',
+    server: 'cloudflare',
+    'cf-ray': 'a6d269d98f594311-LAX',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'gen-1797809202-X6iuImj41d0sjdn6th3l',
+  error: {
+    type: 'error',
+    error: {
+      type: 'invalid_request_error',
+      message: "Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked",
+      error_type: 'invalid_request'
+    },
+    request_id: 'gen-1797809202-X6iuImj41d0sjdn6th3l',
+    metadata: {
+      raw: `{"status":400,"title":"Bad Request","detail":"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked"}`,
+      provider_name: 'Nvidia',
+      is_byok: false
+    }
+  }
+}
+❌ [PERPS] Error: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked","error_type":"invalid_request"},"request_id":"gen-1797809202-X6iuImj41d0sjdn6th3l","metadata":{"raw":"{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked\"}","provider_name":"Nvidia","is_byok":false}}
+✅ [PERPS] Agent session completed
+  [perps] no decision
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped 
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+
+🛑 Shutting down...
+[PositionMonitor] Stopped
+[PerpsMonitor] Stopped
+[Idempotency] Stopped cleanup job
+[DB] Disconnected from database
