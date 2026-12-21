@@ -1,0 +1,52 @@
+2026-12-21 01:58:00 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 50.00 €
+2026-12-21 02:00:20 Decisión: régimen NEUTRAL (BTC 4h 46418.0 · EMA20 46282.1 · EMA50 46447.5)
+2026-12-21 02:00:20    BTC   tendencia range RSI  43.0
+2026-12-21 02:00:22    ETH   tendencia range RSI  39.7
+2026-12-21 02:00:23    SOL   tendencia range RSI  44.1
+2026-12-21 02:00:24    HYPE  tendencia up    RSI  51.7
+2026-12-21 02:00:25    XRP   tendencia down  RSI  39.0
+2026-12-21 02:00:26    DOGE  tendencia range RSI  38.7
+2026-12-21 02:00:28    AAVE  tendencia down  RSI  37.5
+2026-12-21 02:00:29    ENA   tendencia range RSI  42.2
+2026-12-21 02:00:30    SUI   tendencia down  RSI  39.1
+2026-12-21 02:00:31    LINK  tendencia range RSI  41.1
+2026-12-21 02:00:32    AVAX  tendencia down  RSI  39.1
+2026-12-21 02:00:34    BNB   tendencia range RSI  43.9
+2026-12-21 02:00:35 Capital 50.00 € · liquidez 50.00 € · posiciones 0
+2026-12-21 04:00:55 Decisión: régimen BEAR (BTC 4h 45558.0 · EMA20 46213.2 · EMA50 46403.7)
+2026-12-21 04:00:55    BTC   tendencia down  RSI  36.7
+2026-12-21 04:00:56    ETH   tendencia range RSI  36.6
+2026-12-21 04:00:57    SOL   tendencia range RSI  43.9
+2026-12-21 04:00:59    HYPE  tendencia up    RSI  55.8
+2026-12-21 04:01:00    XRP   tendencia down  RSI  35.4
+2026-12-21 04:01:01    DOGE  tendencia range RSI  38.1
+2026-12-21 04:01:02    AAVE  tendencia down  RSI  37.8
+2026-12-21 04:01:03    ENA   tendencia range RSI  45.7
+2026-12-21 04:01:04    SUI   tendencia down  RSI  40.1
+2026-12-21 04:01:06    LINK  tendencia range RSI  41.1
+2026-12-21 04:01:07    AVAX  tendencia down  RSI  39.4
+2026-12-21 04:01:08    BNB   tendencia range RSI  39.8
+2026-12-21 04:01:09    APERTURA SHORT BTC x3 @ 45629.5 (margen 5.0 €, stop 49432)
+2026-12-21 04:01:09    APERTURA SHORT XRP x3 @ 0.765995 (margen 5.0 €, stop 0.829828)
+2026-12-21 04:01:09    APERTURA SHORT AAVE x3 @ 93.2445 (margen 5.0 €, stop 101.015)
+2026-12-21 04:01:09    APERTURA SHORT SUI x3 @ 0.58285 (margen 5.0 €, stop 0.631421)
+2026-12-21 04:01:09    APERTURA SHORT AVAX x3 @ 5.921 (margen 5.0 €, stop 6.41442)
+2026-12-21 04:01:09 Capital 49.95 € · liquidez 24.95 € · posiciones 5
+2026-12-21 06:01:39 Decisión: régimen BEAR (BTC 4h 45558.0 · EMA20 46213.2 · EMA50 46403.7)
+2026-12-21 06:01:40    BTC   tendencia down  RSI  40.6  [posición]
+2026-12-21 06:01:41    ETH   tendencia down  RSI  41.4
+2026-12-21 06:01:42    SOL   tendencia range RSI  47.2
+2026-12-21 06:01:43    HYPE  tendencia up    RSI  55.1
+2026-12-21 06:01:44    XRP   tendencia down  RSI  39.0  [posición]
+2026-12-21 06:01:45    DOGE  tendencia down  RSI  42.3
+2026-12-21 06:01:46    AAVE  tendencia down  RSI  46.3  [posición]
+2026-12-21 06:01:48    ENA   tendencia range RSI  48.5
+2026-12-21 06:01:49    SUI   tendencia down  RSI  43.4  [posición]
+2026-12-21 06:01:50    LINK  tendencia range RSI  45.8
+2026-12-21 06:01:51    AVAX  tendencia down  RSI  43.5  [posición]
+2026-12-21 06:01:53    BNB   tendencia down  RSI  41.5
+2026-12-21 06:01:54    APERTURA SHORT ETH x3 @ 1513.25 (margen 5.0 €, stop 1639.35)
+2026-12-21 06:01:54    APERTURA SHORT DOGE x3 @ 0.048422 (margen 5.0 €, stop 0.0524572)
+2026-12-21 06:01:54    APERTURA SHORT BNB x3 @ 445.575 (margen 5.0 €, stop 482.706)
+2026-12-21 06:01:54 Capital 49.55 € · liquidez 9.92 € · posiciones 8
+2026-12-21 07:38:00 Fin del bloque
