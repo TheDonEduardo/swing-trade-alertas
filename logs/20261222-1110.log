@@ -1,0 +1,157 @@
+[DataProvider] Using local Prisma/SQLite (explicit DATA_PROVIDER=prisma)
+[Hooks] Registered: balance-check (PreDecision, priority 10)
+[Hooks] Registered: position-limit (PreDecision, priority 20)
+[Hooks] Registered: confidence-threshold (PreDecision, priority 30)
+[Hooks] Registered: global-drawdown-limit (PreDecision, priority 5)
+[Hooks] Registered: domain-drawdown-limit (PreDecision, priority 6)
+[Hooks] Registered: human-approval (PreDecision, priority 100)
+[Hooks] Registered: decision-logger (PostDecision, priority 10)
+[Hooks] Registered: session-start-logger (SessionStart, priority 10)
+[Hooks] Registered: session-end-logger (SessionEnd, priority 10)
+[Hooks] Registered: error-logger (OnError, priority 10)
+[DB] Initializing database...
+[DB] Connected to database
+🚀 Starting Ralph Loop (Agent SDK Mode)
+   Domains: perps (PARALLEL)
+   Mode: PAPER
+   Cycle interval: 120 minutes
+   Hooks: 10 registered
+   Data provider: PRISMA
+
+📡 Starting background monitors...
+[PositionMonitor] Starting position monitor...
+[PositionMonitor] Monitoring every 5 minutes
+[PerpsMonitor] Starting perps liquidation monitor...
+[PerpsMonitor] Checking every 120 seconds
+[Idempotency] Starting cleanup job (interval: 3600000ms)
+
+============================================================
+📍 New cycle started at 2026-12-22T05:30:38.931Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 12
+
+🎯 Portfolio Coordinator analyzing...
+[Cache] Using in-memory cache (no REDIS_URL configured)
+   Portfolio value: $199.55
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $31.41, Positions: 2
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"BTC","amountUsd":1,"reasoning":"HOLD: Both open positions (BTC SHORT, HYPE SHORT) remain aligned with the BEARISH regime and their symbol trends (both in confirmed downtrend: price < EMA20 < EMA50). BTC: $44,953 < EMA20 $45,276 < EMA50 $45,816, RSI 46.2. HYPE: $64.18 < EMA20 $65.31 < EMA50 $65.85, RSI 30.9. Per rules, only close when symbol trend flips against position -
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-22T07:30:53.508Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 12
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $199.79
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $31.41, Positions: 2
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"BTC","amountUsd":1,"reasoning":"HOLD - Managing 2 existing profitable SHORT positions (HYPE and BTC) in BEARISH regime. Both symbols remain in confirmed downtrend (price < EMA20 < EMA50), so per rules we let winners run. No new entries: budget nearly exhausted ($17.66/$19.46 margin used), and judge feedback warns against entries too close to EMA20 invalidation (BTC only 
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-22T09:31:14.844Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 12
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $198.64
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $31.41, Positions: 2
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"BTC","amountUsd":1,"reasoning":"Holding both positions per exit rules. BEARISH regime but both BTC and HYPE are now in RANGE (not uptrend), so shorts don't meet exit criteria (only close when symbol trend flips to uptrend). BTC short down ~3.7% on margin, HYPE short down ~1% - both small losses handled by automatic hard stop-loss. Budget nearly exhausted ($17.66/$19.35 u
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+
+🛑 Shutting down...
+[PositionMonitor] Stopped
+[PerpsMonitor] Stopped
+[Idempotency] Stopped cleanup job
+[DB] Disconnected from database
