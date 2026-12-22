@@ -1,0 +1,35 @@
+2026-12-22 06:19:37 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 4.91 €
+2026-12-22 08:02:13 Decisión: régimen BEAR (BTC 4h 44933.0 · EMA20 45724.1 · EMA50 46051.4)
+2026-12-22 08:02:13    BTC   tendencia down  RSI  43.4  [posición]
+2026-12-22 08:02:15    ETH   tendencia down  RSI  33.8  [posición]
+2026-12-22 08:02:16    SOL   tendencia down  RSI  39.3  [posición]
+2026-12-22 08:02:17    HYPE  tendencia down  RSI  38.5
+2026-12-22 08:02:19    XRP   tendencia down  RSI  34.7  [posición]
+2026-12-22 08:02:20    DOGE  tendencia down  RSI  37.8  [posición]
+2026-12-22 08:02:22    AAVE  tendencia down  RSI  38.9  [posición]
+2026-12-22 08:02:23    ENA   tendencia down  RSI  36.3
+2026-12-22 08:02:24    SUI   tendencia down  RSI  32.0  [posición]
+2026-12-22 08:02:26    LINK  tendencia down  RSI  32.0
+2026-12-22 08:02:27    AVAX  tendencia down  RSI  30.3  [posición]
+2026-12-22 08:02:28    BNB   tendencia down  RSI  44.3  [posición]
+2026-12-22 08:02:29    HYPE: señal SHORT sin liquidez suficiente
+2026-12-22 08:02:29    ENA: señal SHORT sin liquidez suficiente
+2026-12-22 08:02:29    LINK: señal SHORT sin liquidez suficiente
+2026-12-22 08:02:29 Capital 54.12 € · liquidez 4.91 € · posiciones 9
+2026-12-22 10:01:07 Decisión: régimen BEAR (BTC 4h 44933.0 · EMA20 45724.1 · EMA50 46051.4)
+2026-12-22 10:01:08    BTC   tendencia range RSI  50.9  [posición]
+2026-12-22 10:01:10    ETH   tendencia down  RSI  42.1  [posición]
+2026-12-22 10:01:11    SOL   tendencia down  RSI  44.2  [posición]
+2026-12-22 10:01:12    HYPE  tendencia range RSI  52.6
+2026-12-22 10:01:14    XRP   tendencia down  RSI  42.1  [posición]
+2026-12-22 10:01:15    DOGE  tendencia down  RSI  46.6  [posición]
+2026-12-22 10:01:16    AAVE  tendencia down  RSI  46.3  [posición]
+2026-12-22 10:01:17    ENA   tendencia down  RSI  36.5
+2026-12-22 10:01:19    SUI   tendencia down  RSI  40.9  [posición]
+2026-12-22 10:01:20    LINK  tendencia down  RSI  43.1
+2026-12-22 10:01:21    AVAX  tendencia down  RSI  38.3  [posición]
+2026-12-22 10:01:22    BNB   tendencia range RSI  51.9  [posición]
+2026-12-22 10:01:23    ENA: señal SHORT sin liquidez suficiente
+2026-12-22 10:01:23    LINK: señal SHORT sin liquidez suficiente
+2026-12-22 10:01:23 Capital 52.91 € · liquidez 4.91 € · posiciones 9
+2026-12-22 11:59:37 Fin del bloque
