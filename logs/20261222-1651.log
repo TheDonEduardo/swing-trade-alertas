@@ -1,0 +1,172 @@
+[DataProvider] Using local Prisma/SQLite (explicit DATA_PROVIDER=prisma)
+[Hooks] Registered: balance-check (PreDecision, priority 10)
+[Hooks] Registered: position-limit (PreDecision, priority 20)
+[Hooks] Registered: confidence-threshold (PreDecision, priority 30)
+[Hooks] Registered: global-drawdown-limit (PreDecision, priority 5)
+[Hooks] Registered: domain-drawdown-limit (PreDecision, priority 6)
+[Hooks] Registered: human-approval (PreDecision, priority 100)
+[Hooks] Registered: decision-logger (PostDecision, priority 10)
+[Hooks] Registered: session-start-logger (SessionStart, priority 10)
+[Hooks] Registered: session-end-logger (SessionEnd, priority 10)
+[Hooks] Registered: error-logger (OnError, priority 10)
+[DB] Initializing database...
+[DB] Connected to database
+🚀 Starting Ralph Loop (Agent SDK Mode)
+   Domains: perps (PARALLEL)
+   Mode: PAPER
+   Cycle interval: 120 minutes
+   Hooks: 10 registered
+   Data provider: PRISMA
+
+📡 Starting background monitors...
+[PositionMonitor] Starting position monitor...
+[PositionMonitor] Monitoring every 5 minutes
+[PerpsMonitor] Starting perps liquidation monitor...
+[PerpsMonitor] Checking every 120 seconds
+[Idempotency] Starting cleanup job (interval: 3600000ms)
+
+============================================================
+📍 New cycle started at 2026-12-22T11:11:25.993Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 12
+
+🎯 Portfolio Coordinator analyzing...
+[Cache] Using in-memory cache (no REDIS_URL configured)
+   Portfolio value: $198.43
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $31.41, Positions: 2
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"BTC","amountUsd":1,"reasoning":"HOLD decision. Market regime is BEARISH (BTC 4h downtrend). Current positions: HYPE SHORT and BTC SHORT both in \"range\" trend (not uptrend), so per rules we only exit when symbol trend flips to uptrend for shorts. Hard stop-loss is automatic. \n\nPotential new shorts in downtrend symbols (ETH, ONDO, NEAR, INIT, XRP, ENA, VVV, XMR, STRK, 
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-22T13:11:59.737Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 12
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $199.00
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $31.41, Positions: 2
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"hold","symbol":"BTC","amountUsd":1,"reasoning":"HOLD - No action per explicit rules. Market regime is BEARISH (BTC 4h downtrend). Current positions: 1) BTC SHORT - symbol trend still \"downtrend\", valid per rules (only close when trend flips to uptrend). Price 0.076% below EMA20 - tight but stop-loss is automatic. 2) HYPE SHORT - symbol trend \"range\" (not uptrend), so not required to
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-22T15:12:51.922Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 12
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $198.70
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $31.41, Positions: 2
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: nvidia/nemotron-3-ultra-550b-a55b:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"open_short","symbol":"ETH","amountUsd":2,"leverage":3,"reasoning":"BEARISH regime (BTC 4h downtrend) + ETH in confirmed downtrend (price $1471.65 < EMA20 $1476 < EMA50 $1498) + RSI 44.2 (above 25, in continuation zone). ETH shows clean trend structure with strong volume ($556.89M) and favorable funding (0.0007% longs pay shorts). Entry now per rules - no bounce needed in bearish regime 
+✅ [PERPS] Agent session completed
+  [perps] open_short
+📊 Executing perps decision: open_short
+   Target: ETH
+   Amount: $2
+   Confidence: 80%
+   Reasoning: BEARISH regime (BTC 4h downtrend) + ETH in confirmed downtrend (price $1471.65 < EMA20 $1476 < EMA50 $1498) + RSI 44.2 (above 25, in continuation zone). ETH shows clean trend structure with strong volume ($556.89M) and favorable funding (0.0007% longs pay shorts). Entry now per rules - no bounce needed in bearish regime with downtrend symbol. Invalidation: price closes above EMA20 ($1476). Position sizing: $6 notional at 3x = $2 margin, well within budget and 20% limit. This adds a 3rd position (max allowed) diversifying from BTC/HYPE shorts.
+[Idempotency] Recorded operation: perps:open_short:eth:0:499431
+   SHORT ETH x3 @ 1471.45 (margen $2, nocional $6.00)
+   Mode: PAPER
+   ✅ Decision executed
+📉 [PERPS] open_short
+   Target: ETH
+   Amount: $2.00
+   Confidence: 80%
+   Reasoning: BEARISH regime (BTC 4h downtrend) + ETH in confirmed downtrend (price $1471.65 < EMA20 $1476 < EMA50 $1498) + RSI 44.2 (above 25, in continuation zone). ETH shows clean trend structure with strong volume ($556.89M) and favorable funding (0.0007% longs pay shorts). Entry now per rules - no bounce needed in bearish regime with downtrend symbol. Invalidation: price closes above EMA20 ($1476). Position sizing: $6 notional at 3x = $2 margin, well within budget and 20% limit. This adds a 3rd position (max allowed) diversifying from BTC/HYPE shorts.
+
+📋 Cycle Summary:
+   ✅ PERPS: success open_short
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+📋 Judge evaluated decision perps-1797952389514: ✗ Poor (Entry 0.3% from invalidation guarantees near-certain stop-out on normal noise)
+
+
+🛑 Shutting down...
+[PositionMonitor] Stopped
+[PerpsMonitor] Stopped
+[Idempotency] Stopped cleanup job
+[DB] Disconnected from database
