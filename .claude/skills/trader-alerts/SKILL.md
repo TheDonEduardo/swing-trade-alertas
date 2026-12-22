@@ -76,7 +76,7 @@ close, so "flat by close" at 15:55 rings at 12:55 on those days.
   On a 429 it waits and tries once more; on a 429 or a 5xx after that it
   tries `query1`. It identifies itself as `day-trader-skill/2.0`.
 - `stooq`: `stooq.com/q/l/?s=tsla.us&f=sd2t2ohlcv&h&e=csv`, Stooq's free CSV.
-  It answered 404 on 2026-10-13; the parser stays for when it is back.
+  Use it only when Yahoo is down (`--source stooq`); it may answer 404.
 - Free quotes are unofficial, delayed and can lag. They are fine for alerts
   and for checking a size, not for timing an order. The broker's price is the
   one that fills. Each price in `trader/prices.json` keeps its quote time, and

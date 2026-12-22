@@ -83,9 +83,7 @@ least `--min-price` and last session's volume at least `--min-volume`. Run it
 before the open or after the close: during the session the volume is the
 day's so far, and today's daily bar is left out until 4:00 PM.
 
-The setups are computed from daily closes only (spark has no highs or lows),
-so they are close cousins of the reel's `refs/scan.py`, which used highs and
-lows:
+The setups are computed from daily closes only (spark has no highs or lows):
 
 | setup | the rule on closes |
 | --- | --- |
@@ -153,11 +151,11 @@ are in the calendar.
 
 ## Example: the reel
 
-Monday Oct 19 2026, scan at 10:15 AM over the reel's 234-ticker wall
-(`tests/fixtures/trader-scanner/wall5m-2026-10-19.json.gz`, real Yahoo charts):
+Monday Oct 19 2026, scan at 10:15 AM over a list of 234
+tickers (real Yahoo charts, saved to a file that is not in this repository):
 
 ```
-python3 scan.py orb --offline wall5m-2026-10-19.json.gz --now "2026-10-19 10:15" --min-price 0
+python3 "${CLAUDE_SKILL_DIR}/scan.py" orb --offline PATH --now "2026-10-19 10:15" --min-price 0
 Fetched 233 of 234 charts (1 failed or had no data); 231 usable; 95 candidates, 95 confirmed with real highs and lows.
 42 of 231 charts closed above their opening-range high by 10:15 AM:
    9:50 AM  AMC         $2.97  range 2.90 to 2.96  +0.50% over
