@@ -1,0 +1,53 @@
+2026-12-21 18:59:00 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 4.91 €
+2026-12-21 20:01:27 Decisión: régimen BEAR (BTC 4h 44792.0 · EMA20 45886.5 · EMA50 46186.6)
+2026-12-21 20:01:27    BTC   tendencia down  RSI  32.7  [posición]
+2026-12-21 20:01:28    ETH   tendencia down  RSI  36.9  [posición]
+2026-12-21 20:01:29    SOL   tendencia down  RSI  31.9  [posición]
+2026-12-21 20:01:31    HYPE  tendencia down  RSI  40.9
+2026-12-21 20:01:32    XRP   tendencia down  RSI  33.6  [posición]
+2026-12-21 20:01:33    DOGE  tendencia down  RSI  35.3  [posición]
+2026-12-21 20:01:34    AAVE  tendencia down  RSI  32.9  [posición]
+2026-12-21 20:01:35    ENA   tendencia down  RSI  36.8
+2026-12-21 20:01:37    SUI   tendencia down  RSI  27.5  [posición]
+2026-12-21 20:01:38    LINK  tendencia down  RSI  35.6
+2026-12-21 20:01:39    AVAX  tendencia down  RSI  27.5  [posición]
+2026-12-21 20:01:40    BNB   tendencia down  RSI  35.7  [posición]
+2026-12-21 20:01:41    HYPE: señal SHORT sin liquidez suficiente
+2026-12-21 20:01:41    ENA: señal SHORT sin liquidez suficiente
+2026-12-21 20:01:41    LINK: señal SHORT sin liquidez suficiente
+2026-12-21 20:01:41 Capital 53.01 € · liquidez 4.91 € · posiciones 9
+2026-12-21 22:02:14 Decisión: régimen BEAR (BTC 4h 44792.0 · EMA20 45886.5 · EMA50 46186.6)
+2026-12-21 22:02:14    BTC   tendencia down  RSI  37.7  [posición]
+2026-12-21 22:02:16    ETH   tendencia down  RSI  38.5  [posición]
+2026-12-21 22:02:17    SOL   tendencia down  RSI  41.0  [posición]
+2026-12-21 22:02:18    HYPE  tendencia down  RSI  46.1
+2026-12-21 22:02:19    XRP   tendencia down  RSI  38.1  [posición]
+2026-12-21 22:02:20    DOGE  tendencia down  RSI  42.0  [posición]
+2026-12-21 22:02:22    AAVE  tendencia down  RSI  33.2  [posición]
+2026-12-21 22:02:23    ENA   tendencia down  RSI  39.4
+2026-12-21 22:02:24    SUI   tendencia down  RSI  31.9  [posición]
+2026-12-21 22:02:26    LINK  tendencia down  RSI  37.6
+2026-12-21 22:02:27    AVAX  tendencia down  RSI  30.9  [posición]
+2026-12-21 22:02:28    BNB   tendencia down  RSI  41.4  [posición]
+2026-12-21 22:02:29    HYPE: señal SHORT sin liquidez suficiente
+2026-12-21 22:02:29    ENA: señal SHORT sin liquidez suficiente
+2026-12-21 22:02:29    LINK: señal SHORT sin liquidez suficiente
+2026-12-21 22:02:29 Capital 52.45 € · liquidez 4.91 € · posiciones 9
+2026-12-22 00:01:02 Decisión: régimen BEAR (BTC 4h 45024.0 · EMA20 45804.4 · EMA50 46130.6)
+2026-12-22 00:01:03    BTC   tendencia down  RSI  41.5  [posición]
+2026-12-22 00:01:04    ETH   tendencia down  RSI  44.3  [posición]
+2026-12-22 00:01:05    SOL   tendencia range RSI  47.6  [posición]
+2026-12-22 00:01:06    HYPE  tendencia down  RSI  44.1
+2026-12-22 00:01:07    XRP   tendencia down  RSI  41.7  [posición]
+2026-12-22 00:01:09    DOGE  tendencia down  RSI  43.5  [posición]
+2026-12-22 00:01:10    AAVE  tendencia down  RSI  39.5  [posición]
+2026-12-22 00:01:11    ENA   tendencia down  RSI  44.3
+2026-12-22 00:01:12    SUI   tendencia down  RSI  31.8  [posición]
+2026-12-22 00:01:14    LINK  tendencia down  RSI  44.2
+2026-12-22 00:01:15    AVAX  tendencia down  RSI  31.2  [posición]
+2026-12-22 00:01:16    BNB   tendencia down  RSI  46.3  [posición]
+2026-12-22 00:01:17    HYPE: señal SHORT sin liquidez suficiente
+2026-12-22 00:01:17    ENA: señal SHORT sin liquidez suficiente
+2026-12-22 00:01:17    LINK: señal SHORT sin liquidez suficiente
+2026-12-22 00:01:17 Capital 52.29 € · liquidez 4.91 € · posiciones 9
+2026-12-22 00:39:00 Fin del bloque
