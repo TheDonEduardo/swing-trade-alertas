@@ -1,14 +1,7 @@
 {
  "start": 50.0,
- "cash": 4.912250000000007,
+ "cash": 17.595965776344634,
  "positions": {
-  "BTC": {
-   "side": -1,
-   "entry": 45629.5,
-   "margin": 5.0,
-   "stop": 49431.95833333333,
-   "opened": 1797825669
-  },
   "XRP": {
    "side": -1,
    "entry": 0.765995,
@@ -44,20 +37,6 @@
    "stop": 1639.3541666666665,
    "opened": 1797832914
   },
-  "DOGE": {
-   "side": -1,
-   "entry": 0.048422,
-   "margin": 5.0,
-   "stop": 0.052457166666666666,
-   "opened": 1797832914
-  },
-  "BNB": {
-   "side": -1,
-   "entry": 445.575,
-   "margin": 5.0,
-   "stop": 482.70624999999995,
-   "opened": 1797832914
-  },
   "SOL": {
    "side": -1,
    "entry": 58.0815,
@@ -66,7 +45,41 @@
    "opened": 1797847303
   }
  },
- "closed": [],
+ "closed": [
+  {
+   "symbol": "BTC",
+   "side": "SHORT",
+   "entry": 45629.5,
+   "exit": 48027.5,
+   "margin": 5.0,
+   "pnl": -0.8078,
+   "reason": "cambio_tendencia",
+   "opened": 1797825669,
+   "closed": 1797976827
+  },
+  {
+   "symbol": "DOGE",
+   "side": "SHORT",
+   "entry": 0.048422,
+   "exit": 0.051417,
+   "margin": 5.0,
+   "pnl": -0.9473,
+   "reason": "cambio_tendencia",
+   "opened": 1797832914,
+   "closed": 1797976833
+  },
+  {
+   "symbol": "BNB",
+   "side": "SHORT",
+   "entry": 445.575,
+   "exit": 462.535,
+   "margin": 5.0,
+   "pnl": -0.5904,
+   "reason": "cambio_tendencia",
+   "opened": 1797832914,
+   "closed": 1797976840
+  }
+ ],
  "equity": [
   [
    1797716206,
@@ -207,7 +220,19 @@
   [
    1797955333,
    53.0991
+  ],
+  [
+   1797962456,
+   54.4819
+  ],
+  [
+   1797969709,
+   52.8265
+  ],
+  [
+   1797976841,
+   46.1285
   ]
  ],
- "slot": 249716
+ "slot": 249719
 }
