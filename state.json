@@ -1,14 +1,7 @@
 {
  "start": 50.0,
- "cash": 17.595965776344634,
+ "cash": 31.57080309423108,
  "positions": {
-  "XRP": {
-   "side": -1,
-   "entry": 0.765995,
-   "margin": 5.0,
-   "stop": 0.8298279166666666,
-   "opened": 1797825669
-  },
   "AAVE": {
    "side": -1,
    "entry": 93.2445,
@@ -29,20 +22,6 @@
    "margin": 5.0,
    "stop": 6.414416666666667,
    "opened": 1797825669
-  },
-  "ETH": {
-   "side": -1,
-   "entry": 1513.25,
-   "margin": 5.0,
-   "stop": 1639.3541666666665,
-   "opened": 1797832914
-  },
-  "SOL": {
-   "side": -1,
-   "entry": 58.0815,
-   "margin": 5.0,
-   "stop": 62.92162499999999,
-   "opened": 1797847303
   }
  },
  "closed": [
@@ -78,6 +57,39 @@
    "reason": "cambio_tendencia",
    "opened": 1797832914,
    "closed": 1797976840
+  },
+  {
+   "symbol": "ETH",
+   "side": "SHORT",
+   "entry": 1513.25,
+   "exit": 1547.95,
+   "margin": 5.0,
+   "pnl": -0.3635,
+   "reason": "cambio_tendencia",
+   "opened": 1797832914,
+   "closed": 1797984061
+  },
+  {
+   "symbol": "SOL",
+   "side": "SHORT",
+   "entry": 58.0815,
+   "exit": 60.4065,
+   "margin": 5.0,
+   "pnl": -0.6199,
+   "reason": "cambio_tendencia",
+   "opened": 1797847303,
+   "closed": 1797984063
+  },
+  {
+   "symbol": "XRP",
+   "side": "SHORT",
+   "entry": 0.765995,
+   "exit": 0.768625,
+   "margin": 5.0,
+   "pnl": -0.071,
+   "reason": "cambio_tendencia",
+   "opened": 1797825669,
+   "closed": 1797991319
   }
  ],
  "equity": [
@@ -232,7 +244,19 @@
   [
    1797976841,
    46.1285
+  ],
+  [
+   1797984075,
+   46.8853
+  ],
+  [
+   1797991329,
+   47.925
+  ],
+  [
+   1797998461,
+   48.47
   ]
  ],
- "slot": 249719
+ "slot": 249722
 }

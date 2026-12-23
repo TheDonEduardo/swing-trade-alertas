@@ -1,0 +1,47 @@
+2026-12-22 23:20:33 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 17.60 €
+2026-12-23 00:00:59 Decisión: régimen NEUTRAL (BTC 4h 48031.0 · EMA20 45871.9 · EMA50 46018.4)
+2026-12-23 00:01:00    BTC   tendencia up    RSI  68.9
+2026-12-23 00:01:01    CIERRE ETH SHORT @ 1547.95 (cambio_tendencia) P&L -0.36 €
+2026-12-23 00:01:01    ETH   tendencia up    RSI  65.4
+2026-12-23 00:01:03    CIERRE SOL SHORT @ 60.4065 (cambio_tendencia) P&L -0.62 €
+2026-12-23 00:01:03    SOL   tendencia up    RSI  63.2
+2026-12-23 00:01:04    HYPE  tendencia up    RSI  65.5
+2026-12-23 00:01:05    XRP   tendencia range RSI  65.1  [posición]
+2026-12-23 00:01:07    DOGE  tendencia up    RSI  72.8
+2026-12-23 00:01:08    AAVE  tendencia range RSI  54.8  [posición]
+2026-12-23 00:01:09    ENA   tendencia range RSI  56.4
+2026-12-23 00:01:10    SUI   tendencia range RSI  60.9  [posición]
+2026-12-23 00:01:11    LINK  tendencia range RSI  60.8
+2026-12-23 00:01:13    AVAX  tendencia range RSI  58.8  [posición]
+2026-12-23 00:01:14    BNB   tendencia up    RSI  67.3
+2026-12-23 00:01:15 Capital 46.89 € · liquidez 26.63 € · posiciones 4
+2026-12-23 02:01:53 Decisión: régimen NEUTRAL (BTC 4h 48031.0 · EMA20 45871.9 · EMA50 46018.4)
+2026-12-23 02:01:53    BTC   tendencia up    RSI  59.7
+2026-12-23 02:01:55    ETH   tendencia up    RSI  57.4
+2026-12-23 02:01:56    SOL   tendencia up    RSI  52.6
+2026-12-23 02:01:57    HYPE  tendencia up    RSI  54.3
+2026-12-23 02:01:59    CIERRE XRP SHORT @ 0.768625 (cambio_tendencia) P&L -0.07 €
+2026-12-23 02:01:59    XRP   tendencia up    RSI  56.6
+2026-12-23 02:02:00    DOGE  tendencia up    RSI  59.1
+2026-12-23 02:02:01    AAVE  tendencia down  RSI  45.3  [posición]
+2026-12-23 02:02:02    ENA   tendencia down  RSI  47.3
+2026-12-23 02:02:04    SUI   tendencia range RSI  50.2  [posición]
+2026-12-23 02:02:05    LINK  tendencia up    RSI  50.7
+2026-12-23 02:02:06    AVAX  tendencia range RSI  50.9  [posición]
+2026-12-23 02:02:08    BNB   tendencia up    RSI  56.4
+2026-12-23 02:02:09 Capital 47.93 € · liquidez 31.57 € · posiciones 3
+2026-12-23 04:00:45 Decisión: régimen NEUTRAL (BTC 4h 47034.0 · EMA20 45982.6 · EMA50 46045.9)
+2026-12-23 04:00:46    BTC   tendencia up    RSI  56.7
+2026-12-23 04:00:47    ETH   tendencia up    RSI  54.7
+2026-12-23 04:00:48    SOL   tendencia range RSI  48.6
+2026-12-23 04:00:50    HYPE  tendencia range RSI  49.8
+2026-12-23 04:00:51    XRP   tendencia up    RSI  52.3
+2026-12-23 04:00:52    DOGE  tendencia up    RSI  53.7
+2026-12-23 04:00:54    AAVE  tendencia down  RSI  39.7  [posición]
+2026-12-23 04:00:55    ENA   tendencia down  RSI  45.9
+2026-12-23 04:00:56    SUI   tendencia down  RSI  45.2  [posición]
+2026-12-23 04:00:57    LINK  tendencia down  RSI  47.0
+2026-12-23 04:00:58    AVAX  tendencia down  RSI  45.8  [posición]
+2026-12-23 04:01:00    BNB   tendencia range RSI  49.4
+2026-12-23 04:01:01 Capital 48.47 € · liquidez 31.57 € · posiciones 3
+2026-12-23 05:00:33 Fin del bloque
