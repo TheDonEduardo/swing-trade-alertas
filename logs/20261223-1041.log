@@ -1,0 +1,52 @@
+2026-12-23 05:01:02 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 31.57 €
+2026-12-23 06:01:27 Decisión: régimen NEUTRAL (BTC 4h 47034.0 · EMA20 45982.6 · EMA50 46045.9)
+2026-12-23 06:01:27    BTC   tendencia up    RSI  56.9
+2026-12-23 06:01:28    ETH   tendencia up    RSI  55.7
+2026-12-23 06:01:30    SOL   tendencia range RSI  48.8
+2026-12-23 06:01:31    HYPE  tendencia range RSI  49.1
+2026-12-23 06:01:32    XRP   tendencia up    RSI  53.3
+2026-12-23 06:01:33    DOGE  tendencia up    RSI  53.6
+2026-12-23 06:01:34    AAVE  tendencia down  RSI  44.1  [posición]
+2026-12-23 06:01:35    ENA   tendencia range RSI  51.4
+2026-12-23 06:01:36    SUI   tendencia down  RSI  47.5  [posición]
+2026-12-23 06:01:38    LINK  tendencia down  RSI  48.1
+2026-12-23 06:01:39    AVAX  tendencia down  RSI  47.7  [posición]
+2026-12-23 06:01:40    BNB   tendencia range RSI  50.2
+2026-12-23 06:01:41 Capital 48.16 € · liquidez 31.57 € · posiciones 3
+2026-12-23 08:02:10 Decisión: régimen BULL (BTC 4h 47436.0 · EMA20 46121.0 · EMA50 46091.6)
+2026-12-23 08:02:10    BTC   tendencia up    RSI  59.8
+2026-12-23 08:02:11    ETH   tendencia up    RSI  57.8
+2026-12-23 08:02:12    SOL   tendencia up    RSI  54.7
+2026-12-23 08:02:13    HYPE  tendencia up    RSI  54.0
+2026-12-23 08:02:15    XRP   tendencia up    RSI  60.0
+2026-12-23 08:02:16    DOGE  tendencia up    RSI  55.8
+2026-12-23 08:02:17    AAVE  tendencia down  RSI  46.9  [posición]
+2026-12-23 08:02:18    ENA   tendencia range RSI  55.6
+2026-12-23 08:02:20    SUI   tendencia down  RSI  49.8  [posición]
+2026-12-23 08:02:21    LINK  tendencia range RSI  51.7
+2026-12-23 08:02:22    AVAX  tendencia range RSI  51.1  [posición]
+2026-12-23 08:02:23    BNB   tendencia up    RSI  53.3
+2026-12-23 08:02:24    APERTURA LONG BTC x3 @ 47410.5 (margen 5.0 €, stop 43459.6)
+2026-12-23 08:02:24    APERTURA LONG ETH x3 @ 1527.05 (margen 5.0 €, stop 1399.8)
+2026-12-23 08:02:24    APERTURA LONG SOL x3 @ 59.1785 (margen 5.0 €, stop 54.247)
+2026-12-23 08:02:24    APERTURA LONG HYPE x3 @ 66.8355 (margen 5.0 €, stop 61.2659)
+2026-12-23 08:02:24    APERTURA LONG XRP x3 @ 0.774835 (margen 5.0 €, stop 0.710265)
+2026-12-23 08:02:24    APERTURA LONG DOGE x3 @ 0.049625 (margen 5.0 €, stop 0.0454896)
+2026-12-23 08:02:24    BNB: señal LONG sin liquidez suficiente
+2026-12-23 08:02:24 Capital 47.93 € · liquidez 1.51 € · posiciones 9
+2026-12-23 10:00:53 Decisión: régimen BULL (BTC 4h 47436.0 · EMA20 46121.0 · EMA50 46091.6)
+2026-12-23 10:00:54    BTC   tendencia up    RSI  56.1  [posición]
+2026-12-23 10:00:55    ETH   tendencia up    RSI  54.2  [posición]
+2026-12-23 10:00:56    SOL   tendencia up    RSI  52.8  [posición]
+2026-12-23 10:00:57    HYPE  tendencia range RSI  50.0  [posición]
+2026-12-23 10:00:58    XRP   tendencia up    RSI  55.9  [posición]
+2026-12-23 10:01:00    DOGE  tendencia up    RSI  57.0  [posición]
+2026-12-23 10:01:01    AAVE  tendencia range RSI  49.8  [posición]
+2026-12-23 10:01:02    ENA   tendencia range RSI  52.4
+2026-12-23 10:01:03    SUI   tendencia range RSI  53.7  [posición]
+2026-12-23 10:01:04    LINK  tendencia range RSI  52.5
+2026-12-23 10:01:05    AVAX  tendencia down  RSI  49.1  [posición]
+2026-12-23 10:01:07    BNB   tendencia up    RSI  51.6
+2026-12-23 10:01:08    BNB: señal LONG sin liquidez suficiente
+2026-12-23 10:01:08 Capital 47.37 € · liquidez 1.51 € · posiciones 9
+2026-12-23 10:41:02 Fin del bloque
