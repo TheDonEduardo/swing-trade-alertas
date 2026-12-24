@@ -4,8 +4,8 @@
   python rules_bot/bot.py report --state state.json [--log bot.log] # informe (Telegram + resumen del job)
 
 - Cada 2 minutos revisa los stop-loss con el precio medio de Hyperliquid.
-- Al empezar cada franja de 2 horas (UTC) decide con las velas cerradas: primero cierres por cambio de
-  tendencia y luego entradas nuevas, si hay liquidez para el margen.
+- Al cerrar cada vela de 4 horas (UTC) decide: primero cierres por cambio de tendencia o de régimen
+  y luego entradas nuevas, si hay liquidez para el margen.
 - El estado (liquidez, posiciones, operaciones cerradas, curva de capital) se guarda en un JSON.
 """
 
@@ -100,13 +100,13 @@ def close(state: dict, sym: str, price: float, reason: str) -> None:
             "reason": reason,
             "opened": p["opened"],
             "closed": int(time.time()),
+            "v": p.get("v", 1),
         }
     )
     log(f"   CIERRE {sym} {'LONG' if p['side'] == 1 else 'SHORT'} @ {price} ({reason}) P&L {pnl:+.2f} €")
 
 
-def open_pos(state: dict, sym: str, side: int, price: float) -> None:
-    margin = round(state["start"] * S.MARGIN_FRACTION, 2)
+def open_pos(state: dict, sym: str, side: int, price: float, margin: float) -> None:
     notional = margin * S.LEVERAGE
     state["cash"] -= margin + notional * S.FEE
     state["positions"][sym] = {
@@ -115,6 +115,7 @@ def open_pos(state: dict, sym: str, side: int, price: float) -> None:
         "margin": margin,
         "stop": S.stop_price(side, price),
         "opened": int(time.time()),
+        "v": S.VERSION,
     }
     log(f"   APERTURA {'LONG' if side == 1 else 'SHORT'} {sym} x{S.LEVERAGE} @ {price} (margen {margin} €, stop {S.stop_price(side, price):.6g})")
 
@@ -134,7 +135,7 @@ def check_stops(state: dict) -> bool:
 
 
 def decide(state: dict) -> None:
-    btc4 = closed_candles("BTC", "4h", 120)
+    btc4 = closed_candles("BTC", "4h", 300)
     e20, e50 = S.ema_series(btc4, 20)[-1], S.ema_series(btc4, 50)[-1]
     regime = S.regime_label(S.classify(btc4[-1], e20, e50))
     log(f"Decisión: régimen {regime.upper()} (BTC 4h {btc4[-1]} · EMA20 {e20:.1f} · EMA50 {e50:.1f})")
@@ -142,30 +143,32 @@ def decide(state: dict) -> None:
     signals = []
     for sym in S.SYMBOLS:
         try:
-            cl = closed_candles(sym, "1h", 300)
+            c4 = btc4 if sym == "BTC" else closed_candles(sym, "4h", 300)
+            c1 = closed_candles(sym, "1h", 300)
         except Exception as e:  # noqa: BLE001
             log(f"   {sym}: sin velas ({e})")
             continue
-        if len(cl) < 60:
+        vol = S.daily_vol(c1)
+        if len(c4) < 60 or vol is None:
             continue
-        tr = S.classify(cl[-1], S.ema_series(cl, 20)[-1], S.ema_series(cl, 50)[-1])
-        rsi = S.rsi_series(cl)[-1]
-        price = prices.get(sym, cl[-1])
+        tr = S.classify(c4[-1], S.ema_series(c4, 20)[-1], S.ema_series(c4, 50)[-1])
+        rsi = S.rsi_series(c1)[-1]
+        price = prices.get(sym, c1[-1])
         p = state["positions"].get(sym)
-        if p and S.exit_on_flip(p["side"], tr):
-            close(state, sym, price, "cambio_tendencia")
-        elif not p:
+        reason = S.exit_reason(p["side"], tr, regime) if p else None
+        if reason:
+            close(state, sym, price, reason)
+        if sym not in state["positions"]:
             sig = S.entry_signal(regime, tr, rsi)
             if sig:
-                signals.append((sym, sig, price))
+                signals.append((sym, sig, price, S.margin_for(state["start"], vol)))
         log(f"   {sym:5s} tendencia {tr:5s} RSI {rsi:5.1f}{'  [posición]' if sym in state['positions'] else ''}")
         time.sleep(1)
-    margin = state["start"] * S.MARGIN_FRACTION
-    for sym, sig, price in signals:
+    for sym, sig, price, margin in signals:
         if state["cash"] < margin * (1 + S.LEVERAGE * S.FEE):
             log(f"   {sym}: señal {'LONG' if sig == 1 else 'SHORT'} sin liquidez suficiente")
             continue
-        open_pos(state, sym, sig, price)
+        open_pos(state, sym, sig, price, margin)
     eq = equity(state, prices)
     state["equity"].append([int(time.time()), round(eq, 4)])
     state["equity"] = state["equity"][-5000:]
@@ -227,10 +230,17 @@ def report(path: str, log_path: str | None) -> str:
         lines += [
             f"Lado: {longs} long · {len(closed) - longs} short",
             f"Aciertos: {len(wins) / len(closed):.0%} · Profit factor: {pf:.2f} · Esperanza: {fmt(sum(pnls) / len(closed))} €",
-            f"Backtest de referencia: aciertos 34 %, profit factor 1,34",
         ]
-        if len(closed) < 30:
-            lines.append(f"_Con {len(closed)} operaciones aún no es significativo (mínimo ~30)._")
+        new = [c["pnl"] for c in closed if c.get("v", 1) == S.VERSION]
+        if new:
+            gain, loss = sum(x for x in new if x > 0), -sum(x for x in new if x <= 0)
+            lines.append(
+                f"Reglas nuevas (v{S.VERSION}): {len(new)} cerradas · P&L {fmt(sum(new))} € · "
+                f"Profit factor: {f'{gain / loss:.2f}' if loss else 'n/d'}"
+            )
+        lines.append("Backtest de las reglas nuevas (2022-2026): aciertos 35 %, profit factor 1,60")
+        if len(new) < 30:
+            lines.append(f"_Con {len(new)} operaciones de las reglas nuevas aún no es significativo (mínimo ~30)._")
     if state["positions"]:
         lines.append("\n*Posiciones abiertas*")
         for sym, p in state["positions"].items():
@@ -244,7 +254,7 @@ def report(path: str, log_path: str | None) -> str:
         lines.append("\n*Últimas cerradas*")
         for c in closed[-5:]:
             when = datetime.fromtimestamp(c["closed"], timezone.utc).strftime("%d/%m %H:%M")
-            why = {"stop_loss": "stop", "cambio_tendencia": "cambio de tendencia"}.get(c["reason"], c["reason"])
+            why = {"stop_loss": "stop", "cambio_tendencia": "cambio de tendencia", "cambio_regimen": "giro de BTC"}.get(c["reason"], c["reason"])
             lines.append(f"• {when} {c['symbol']} {c['side']} {fmt(c['pnl'])} € ({why})")
     if log_path and os.path.exists(log_path):
         with open(log_path, errors="replace") as f:
