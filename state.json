@@ -1,26 +1,12 @@
 {
  "start": 50.0,
- "cash": 1.5123030942310791,
+ "cash": 1.8847435556888268,
  "positions": {
   "AAVE": {
    "side": -1,
    "entry": 93.2445,
    "margin": 5.0,
    "stop": 101.01487499999999,
-   "opened": 1797825669
-  },
-  "SUI": {
-   "side": -1,
-   "entry": 0.58285,
-   "margin": 5.0,
-   "stop": 0.6314208333333333,
-   "opened": 1797825669
-  },
-  "AVAX": {
-   "side": -1,
-   "entry": 5.921,
-   "margin": 5.0,
-   "stop": 6.414416666666667,
    "opened": 1797825669
   },
   "BTC": {
@@ -64,6 +50,20 @@
    "margin": 5.0,
    "stop": 0.04548958333333333,
    "opened": 1798012944
+  },
+  "ENA": {
+   "side": 1,
+   "entry": 0.126285,
+   "margin": 5.0,
+   "stop": 0.11576125,
+   "opened": 1798070479
+  },
+  "SUI": {
+   "side": 1,
+   "entry": 0.57083,
+   "margin": 5.0,
+   "stop": 0.5232608333333333,
+   "opened": 1798077729
   }
  },
  "closed": [
@@ -132,6 +132,28 @@
    "reason": "cambio_tendencia",
    "opened": 1797825669,
    "closed": 1797991319
+  },
+  {
+   "symbol": "SUI",
+   "side": "SHORT",
+   "entry": 0.58285,
+   "exit": 0.57334,
+   "margin": 5.0,
+   "pnl": 0.2252,
+   "reason": "cambio_tendencia",
+   "opened": 1797825669,
+   "closed": 1798070474
+  },
+  {
+   "symbol": "AVAX",
+   "side": "SHORT",
+   "entry": 5.921,
+   "exit": 5.8552,
+   "margin": 5.0,
+   "pnl": 0.1472,
+   "reason": "cambio_tendencia",
+   "opened": 1797825669,
+   "closed": 1798077727
   }
  ],
  "equity": [
@@ -334,7 +356,15 @@
   [
    1798063329,
    47.3823
+  ],
+  [
+   1798070479,
+   47.2826
+  ],
+  [
+   1798077729,
+   47.2512
   ]
  ],
- "slot": 249731
+ "slot": 249733
 }
