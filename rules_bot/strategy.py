@@ -1,22 +1,29 @@
-"""Reglas del bot sin IA: las mismas que la variante H del backtest (claudefi_paper/backtest.py).
+"""Reglas del bot sin IA, versión 2 (backtest de 2022 a 2026 en replay.py; motivos en README.md).
 
 - Régimen: última vela de 4h cerrada de BTC. Bajista si precio < EMA20 < EMA50, alcista si precio > EMA20 > EMA50,
   neutral en otro caso.
-- Tendencia de cada símbolo con velas de 1h cerradas: uptrend / downtrend / range (misma regla).
-- Entrada larga: régimen alcista + uptrend + RSI < 75. Entrada corta: régimen bajista + downtrend + RSI > 25.
-  En régimen neutral no se abre nada.
-- Salida: cuando la tendencia del símbolo se da la vuelta (largo en downtrend, corto en uptrend), o stop-loss
-  automático al perder el 25 % del margen. Sin take-profit.
+- Tendencia de cada símbolo: la misma regla, también con velas de 4h cerradas.
+- Entrada larga: régimen alcista + tendencia alcista + RSI de 1h < 75. Entrada corta: régimen bajista + tendencia
+  bajista + RSI de 1h > 25. En régimen neutral no se abre nada.
+- Salida: cuando la tendencia del símbolo o el régimen de BTC se ponen en contra, o stop-loss al perder el 40 %
+  del margen. Sin take-profit.
+- Margen: 5 % del capital inicial, más pequeño en las monedas que más se mueven y mayor en las tranquilas.
 """
 
 from __future__ import annotations
 
+import math
+
 SYMBOLS = ["BTC", "ETH", "SOL", "HYPE", "XRP", "DOGE", "AAVE", "ENA", "SUI", "LINK", "AVAX", "BNB"]
 LEVERAGE = 3
-STOP_LOSS_PCT = 25.0  # % del margen
-MARGIN_FRACTION = 0.10  # margen por operación, como fracción del capital inicial
+STOP_LOSS_PCT = 40.0  # % del margen
+MARGIN_FRACTION = 0.05  # margen base por operación, como fracción del capital inicial
+TARGET_VOL = 0.04  # volatilidad diaria con la que se usa justo el margen base
+MARGIN_SCALE = (0.4, 1.6)  # límites del ajuste por volatilidad
+VOL_HOURS = 168  # la volatilidad se mide con 7 días de velas de 1h
 FEE = 0.00065  # por lado sobre el nocional: comisión taker 0,045 % + 0,02 % de deslizamiento
-DECISION_HOURS = 2  # se decide cada 2 horas, como en el backtest
+DECISION_HOURS = 4  # se decide al cerrar cada vela de 4h
+VERSION = 2  # se guarda en cada operación para separar resultados
 
 
 def ema_series(xs: list[float], p: int) -> list[float | None]:
@@ -76,8 +83,26 @@ def entry_signal(regime: str, trend: str, rsi: float | None) -> int:
     return 0
 
 
-def exit_on_flip(side: int, trend: str) -> bool:
-    return (side == 1 and trend == "down") or (side == -1 and trend == "up")
+def exit_reason(side: int, trend: str, regime: str) -> str | None:
+    against = {1: ("down", "bear"), -1: ("up", "bull")}[side]
+    if trend == against[0]:
+        return "cambio_tendencia"
+    if regime == against[1]:
+        return "cambio_regimen"
+    return None
+
+
+def daily_vol(closes: list[float]) -> float | None:
+    """Volatilidad diaria a partir de los cierres de 1h de los últimos 7 días."""
+    xs = closes[-VOL_HOURS - 1 :]
+    if len(xs) <= VOL_HOURS:
+        return None
+    return math.sqrt(sum(math.log(b / a) ** 2 for a, b in zip(xs, xs[1:])) / VOL_HOURS * 24)
+
+
+def margin_for(start: float, vol: float) -> float:
+    lo, hi = MARGIN_SCALE
+    return round(start * MARGIN_FRACTION * min(hi, max(lo, TARGET_VOL / vol if vol else hi)), 2)
 
 
 def stop_price(side: int, entry: float) -> float:

@@ -50,7 +50,7 @@ python3 "${CLAUDE_SKILL_DIR}/ptr.py" --help
   earlier than her PTRs). The PTR wins.
 - **Amounts are ranges.** "$1,000,001 - $5,000,000", never "$3 million".
 - **Owner matters.** SP is the spouse, JT joint, DC a dependent child, blank
-  the member. Pelosi's 2026 trades are all SP: Paul Pelosi.
+  the member. Read it from each row; never assume it.
 - **Say the delay.** Each row shows how many days passed between the trade
   and the filing; over 45 is flagged as late.
 - **Options are options.** A call bought with a strike and an expiry is not
