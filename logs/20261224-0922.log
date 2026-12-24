@@ -1,0 +1,59 @@
+2026-12-24 03:42:47 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 1.88 €
+2026-12-24 04:01:09 Decisión: régimen BULL (BTC 4h 47154.0 · EMA20 46483.9 · EMA50 46234.7)
+2026-12-24 04:01:09    BTC   tendencia up    RSI  55.7  [posición]
+2026-12-24 04:01:11    ETH   tendencia up    RSI  58.1  [posición]
+2026-12-24 04:01:12    SOL   tendencia up    RSI  52.5  [posición]
+2026-12-24 04:01:13    HYPE  tendencia up    RSI  58.5  [posición]
+2026-12-24 04:01:14    XRP   tendencia up    RSI  63.0  [posición]
+2026-12-24 04:01:16    DOGE  tendencia up    RSI  59.8  [posición]
+2026-12-24 04:01:17    AAVE  tendencia range RSI  53.9  [posición]
+2026-12-24 04:01:18    ENA   tendencia up    RSI  58.6  [posición]
+2026-12-24 04:01:19    SUI   tendencia up    RSI  54.5  [posición]
+2026-12-24 04:01:21    LINK  tendencia up    RSI  54.4
+2026-12-24 04:01:22    AVAX  tendencia up    RSI  61.9
+2026-12-24 04:01:23    BNB   tendencia up    RSI  54.3
+2026-12-24 04:01:24    LINK: señal LONG sin liquidez suficiente
+2026-12-24 04:01:24    AVAX: señal LONG sin liquidez suficiente
+2026-12-24 04:01:24    BNB: señal LONG sin liquidez suficiente
+2026-12-24 04:01:24 Capital 47.40 € · liquidez 1.88 € · posiciones 9
+2026-12-24 06:01:57 Decisión: régimen BULL (BTC 4h 47154.0 · EMA20 46483.9 · EMA50 46234.7)
+2026-12-24 06:01:58    BTC   tendencia up    RSI  66.2  [posición]
+2026-12-24 06:01:59    ETH   tendencia up    RSI  65.4  [posición]
+2026-12-24 06:02:00    SOL   tendencia up    RSI  59.3  [posición]
+2026-12-24 06:02:01    HYPE  tendencia up    RSI  66.4  [posición]
+2026-12-24 06:02:02    XRP   tendencia up    RSI  68.2  [posición]
+2026-12-24 06:02:04    DOGE  tendencia up    RSI  62.4  [posición]
+2026-12-24 06:02:05    CIERRE AAVE SHORT @ 92.5395 (cambio_tendencia) P&L +0.09 €
+2026-12-24 06:02:05    AAVE  tendencia up    RSI  58.7
+2026-12-24 06:02:06    ENA   tendencia up    RSI  62.8  [posición]
+2026-12-24 06:02:08    SUI   tendencia up    RSI  57.5  [posición]
+2026-12-24 06:02:09    LINK  tendencia up    RSI  57.0
+2026-12-24 06:02:10    AVAX  tendencia up    RSI  65.5
+2026-12-24 06:02:11    BNB   tendencia up    RSI  63.2
+2026-12-24 06:02:12    APERTURA LONG LINK x3 @ 7.75925 (margen 5.0 €, stop 7.11265)
+2026-12-24 06:02:12    AVAX: señal LONG sin liquidez suficiente
+2026-12-24 06:02:12    BNB: señal LONG sin liquidez suficiente
+2026-12-24 06:02:12 Capital 48.34 € · liquidez 1.98 € · posiciones 9
+2026-12-24 07:54:24    reintento Hyperliquid (502 Server Error: Bad Gateway for url: https://api.hyperliquid.xyz/info)
+2026-12-24 07:54:29    reintento Hyperliquid (502 Server Error: Bad Gateway for url: https://api.hyperliquid.xyz/info)
+2026-12-24 07:54:40    reintento Hyperliquid (502 Server Error: Bad Gateway for url: https://api.hyperliquid.xyz/info)
+2026-12-24 07:54:55    reintento Hyperliquid (502 Server Error: Bad Gateway for url: https://api.hyperliquid.xyz/info)
+2026-12-24 07:55:15 Error (se reintenta en el siguiente paso): 502 Server Error: Bad Gateway for url: https://api.hyperliquid.xyz/info
+2026-12-24 08:01:36 Decisión: régimen BULL (BTC 4h 47819.0 · EMA20 46611.1 · EMA50 46291.4)
+2026-12-24 08:01:36    BTC   tendencia up    RSI  66.1  [posición]
+2026-12-24 08:01:37    ETH   tendencia up    RSI  67.8  [posición]
+2026-12-24 08:01:39    SOL   tendencia up    RSI  61.1  [posición]
+2026-12-24 08:01:40    HYPE  tendencia up    RSI  63.6  [posición]
+2026-12-24 08:01:41    XRP   tendencia up    RSI  71.5  [posición]
+2026-12-24 08:01:42    DOGE  tendencia up    RSI  61.6  [posición]
+2026-12-24 08:01:44    AAVE  tendencia up    RSI  60.8
+2026-12-24 08:01:45    ENA   tendencia up    RSI  60.7  [posición]
+2026-12-24 08:01:46    SUI   tendencia up    RSI  58.7  [posición]
+2026-12-24 08:01:47    LINK  tendencia up    RSI  60.9  [posición]
+2026-12-24 08:01:48    AVAX  tendencia up    RSI  69.0
+2026-12-24 08:01:50    BNB   tendencia up    RSI  66.3
+2026-12-24 08:01:51    AAVE: señal LONG sin liquidez suficiente
+2026-12-24 08:01:51    AVAX: señal LONG sin liquidez suficiente
+2026-12-24 08:01:51    BNB: señal LONG sin liquidez suficiente
+2026-12-24 08:01:51 Capital 48.92 € · liquidez 1.98 € · posiciones 9
+2026-12-24 09:22:47 Fin del bloque
