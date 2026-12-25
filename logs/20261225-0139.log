@@ -1,0 +1,290 @@
+[DataProvider] Using local Prisma/SQLite (explicit DATA_PROVIDER=prisma)
+[Hooks] Registered: balance-check (PreDecision, priority 10)
+[Hooks] Registered: position-limit (PreDecision, priority 20)
+[Hooks] Registered: confidence-threshold (PreDecision, priority 30)
+[Hooks] Registered: global-drawdown-limit (PreDecision, priority 5)
+[Hooks] Registered: domain-drawdown-limit (PreDecision, priority 6)
+[Hooks] Registered: human-approval (PreDecision, priority 100)
+[Hooks] Registered: decision-logger (PostDecision, priority 10)
+[Hooks] Registered: session-start-logger (SessionStart, priority 10)
+[Hooks] Registered: session-end-logger (SessionEnd, priority 10)
+[Hooks] Registered: error-logger (OnError, priority 10)
+[DB] Initializing database...
+[DB] Connected to database
+🚀 Starting Ralph Loop (Agent SDK Mode)
+   Domains: perps (PARALLEL)
+   Mode: PAPER
+   Cycle interval: 120 minutes
+   Hooks: 10 registered
+   Data provider: PRISMA
+
+📡 Starting background monitors...
+[PositionMonitor] Starting position monitor...
+[PositionMonitor] Monitoring every 5 minutes
+[PerpsMonitor] Starting perps liquidation monitor...
+[PerpsMonitor] Checking every 120 seconds
+[Idempotency] Starting cleanup job (interval: 3600000ms)
+
+============================================================
+📍 New cycle started at 2026-12-24T19:59:01.857Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 13
+
+🎯 Portfolio Coordinator analyzing...
+[Cache] Using in-memory cache (no REDIS_URL configured)
+   Portfolio value: $195.01
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $45.01, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: z-ai/glm-5.3:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+[perps] API error: RateLimitError: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Provider returned error","error_type":"rate_limit_exceeded"},"request_id":"gen-1798142354-ut9H4i3r1fpGNRSVYXJL","metadata":{"raw":"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Decart","is_byok":false,"provider_error_code":"overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","retry_after_seconds":5,"retry_after_seconds_raw":5,"headers":{"Retry-After":"5"}}}
+    at Function.generate (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/core/error.ts:87:14)
+    at Anthropic.makeStatusError (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:443:28)
+    at Anthropic.makeRequest (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:678:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async executeSubagent (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:594:24)
+    at async <anonymous> (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:783:26)
+    at async Promise.all (index 0)
+    at async executeAllSubagentsParallel (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:773:19)
+    at async runRalphLoop (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:532:23)
+    at async main (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:796:5) {
+  status: 429,
+  headers: Headers {
+    date: 'Thu, 24 Dec 2026 19:59:14 GMT',
+    'content-type': 'application/json',
+    'transfer-encoding': 'chunked',
+    connection: 'keep-alive',
+    'access-control-allow-origin': '*',
+    'retry-after': '5',
+    'access-control-expose-headers': 'WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range',
+    'x-generation-id': 'gen-1798142354-ut9H4i3r1fpGNRSVYXJL',
+    'request-id': 'gen-1798142354-ut9H4i3r1fpGNRSVYXJL',
+    'x-openrouter-error-origin': 'provider',
+    'x-openrouter-release': 'api;bb34bbba-4f5e-42b5-81b7-360588bbc4ab',
+    'set-cookie': '__cf_bm=1jKboNyeEgNYn4uflvTuLZ9HWvJuky6FhK9InUEP9rE-1798142354.0797102-1.0.1.1-NP0mjPxFt30u5NEuMGYzKqIUNsthcG4xS9Xy5k7WrBBVNF28B.rZexn5Hp_0sdVLnki.ZRIdD8sOo0..YYhfCsUy4KXkq2jBDeMMRlgE2R8nm3qhufA2e7rqZrYWnQAx; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Thu, 24 Dec 2026 20:29:14 GMT',
+    'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+    'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+    'x-content-type-options': 'nosniff',
+    'strict-transport-security': 'max-age=63072000; includeSubDomains',
+    server: 'cloudflare',
+    'cf-ray': 'a6f22f70fc44ceb5-SJC',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'gen-1798142354-ut9H4i3r1fpGNRSVYXJL',
+  error: {
+    type: 'error',
+    error: {
+      type: 'rate_limit_error',
+      message: 'Provider returned error',
+      error_type: 'rate_limit_exceeded'
+    },
+    request_id: 'gen-1798142354-ut9H4i3r1fpGNRSVYXJL',
+    metadata: {
+      raw: 'z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok',
+      provider_name: 'Decart',
+      is_byok: false,
+      provider_error_code: 'overloaded',
+      limit_source: 'upstream_provider_shared_pool',
+      remedy_hint: 'Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.',
+      retry_after_seconds: 5,
+      retry_after_seconds_raw: 5,
+      headers: [Object]
+    }
+  }
+}
+❌ [PERPS] Error: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Provider returned error","error_type":"rate_limit_exceeded"},"request_id":"gen-1798142354-ut9H4i3r1fpGNRSVYXJL","metadata":{"raw":"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Decart","is_byok":false,"provider_error_code":"overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","retry_after_seconds":5,"retry_after_seconds_raw":5,"headers":{"Retry-After":"5"}}}
+✅ [PERPS] Agent session completed
+  [perps] no decision
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped 
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-24T21:59:14.459Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 13
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $195.01
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $45.01, Positions: 0
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: z-ai/glm-5.3:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, text, tool_use:submit_decision] texto="**Analysis:** **Regime:** BULLISH — BTC on a 4h uptrend, +3.25% in 24h, price above EMA20 (48,373) > EMA50 (47,582). Only longs allowed, on symbols in uptrend with RSI below 75. **Screening candidates (regime-aligned longs):** - **BTC**: uptrend, RSI 60.3, but price only ~0.42% above EMA20 — too tig"
+  [perps] submit_decision: {"action":"open_long","amountUsd":6.33,"reasoning":"BULLISH regime (BTC 4h uptrend, +3.25%) permits longs only. ZEC is a top-tier setup: confirmed uptrend (price $766.2 > EMA20 $749 > EMA50 $722.5), RSI 64.3 in continuation zone below 75, +6.89% momentum on massive $370M volume. Entry sits 2.3% above the EMA20 invalidation level, addressing prior judge feedback about tight 0.3% buffers that caused
+✅ [PERPS] Agent session completed
+  [perps] open_long
+📊 Executing perps decision: open_long
+   Target: ZEC
+   Amount: $6.33
+   Confidence: 72%
+   Reasoning: BULLISH regime (BTC 4h uptrend, +3.25%) permits longs only. ZEC is a top-tier setup: confirmed uptrend (price $766.2 > EMA20 $749 > EMA50 $722.5), RSI 64.3 in continuation zone below 75, +6.89% momentum on massive $370M volume. Entry sits 2.3% above the EMA20 invalidation level, addressing prior judge feedback about tight 0.3% buffers that caused repeated stop-outs. Funding (0.0013%) negligible. Invalidation: 4h close below EMA20 ~$749 or trend flip to downtrend — hard stop handles the rest; winners allowed to run. Sizing $18.99 notional at 3x = $6.33 margin (~14% of balance), within conservative risk limits.
+[Idempotency] Recorded operation: perps:open_long:zec:0:499485
+   LONG ZEC x3 @ 766.315 (margen $6.33, nocional $18.99)
+   Mode: PAPER
+   ✅ Decision executed
+📈 [PERPS] open_long
+   Target: ZEC
+   Amount: $6.33
+   Confidence: 72%
+   Reasoning: BULLISH regime (BTC 4h uptrend, +3.25%) permits longs only. ZEC is a top-tier setup: confirmed uptrend (price $766.2 > EMA20 $749 > EMA50 $722.5), RSI 64.3 in continuation zone below 75, +6.89% momentum on massive $370M volume. Entry sits 2.3% above the EMA20 invalidation level, addressing prior judge feedback about tight 0.3% buffers that caused repeated stop-outs. Funding (0.0013%) negligible. Invalidation: 4h close below EMA20 ~$749 or trend flip to downtrend — hard stop handles the rest; winners allowed to run. Sizing $18.99 notional at 3x = $6.33 margin (~14% of balance), within conservative risk limits.
+
+📋 Cycle Summary:
+   ✅ PERPS: success open_long
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+📋 Judge evaluated decision perps-1798149581686: ✓ Good (Scale stop buffers to asset volatility (ATR), not fixed % — high-vol alts like ZEC need wider zones)
+
+============================================================
+📍 New cycle started at 2026-12-24T23:59:41.886Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 13
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $196.09
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $38.68, Positions: 1
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: z-ai/glm-5.3:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, text, tool_use:submit_decision] texto="## Analysis **Regime:** BULLISH (BTC 4h uptrend, +4.56%) — longs only permitted. **Existing position:** ZEC long is a healthy winner (+17% on margin, price $809.7 vs entry $766.3). ZEC still in confirmed uptrend (RSI 66, stacked EMAs) — thesis intact, winner runs. No exit action. **Scanning for a se"
+  [perps] submit_decision: {"action":"open_long","amountUsd":6,"reasoning":"BULLISH regime (BTC 4h uptrend +4.56%) permits longs only. LIT in confirmed uptrend with stacked EMAs (EMA20 $2.4347 > EMA50 $2.3504), RSI 68.2 in continuation zone below the 75 ceiling, +11.65% 24h momentum on $15.5M volume. Entry $2.585 sits 6.2% above EMA20 — buffer scaled to LIT's high volatility per judge feedback, so normal noise won't trigger
+✅ [PERPS] Agent session completed
+  [perps] open_long
+📊 Executing perps decision: open_long
+   Target: LIT
+   Amount: $6
+   Confidence: 65%
+   Reasoning: BULLISH regime (BTC 4h uptrend +4.56%) permits longs only. LIT in confirmed uptrend with stacked EMAs (EMA20 $2.4347 > EMA50 $2.3504), RSI 68.2 in continuation zone below the 75 ceiling, +11.65% 24h momentum on $15.5M volume. Entry $2.585 sits 6.2% above EMA20 — buffer scaled to LIT's high volatility per judge feedback, so normal noise won't trigger the stop. Invalidation: 4h close below EMA20 ~$2.435. Funding 0.0013% negligible. ZEC long stays open (still uptrend, winner running). $18 notional at 3x = $6 margin (~15.5% of balance), within conservative budget; 2/3 positions after this, no duplicate symbols.
+[Idempotency] Recorded operation: perps:open_long:lit:0:499488
+   LONG LIT x3 @ 2.5826 (margen $6, nocional $18.00)
+   Mode: PAPER
+   ✅ Decision executed
+📈 [PERPS] open_long
+   Target: LIT
+   Amount: $6.00
+   Confidence: 65%
+   Reasoning: BULLISH regime (BTC 4h uptrend +4.56%) permits longs only. LIT in confirmed uptrend with stacked EMAs (EMA20 $2.4347 > EMA50 $2.3504), RSI 68.2 in continuation zone below the 75 ceiling, +11.65% 24h momentum on $15.5M volume. Entry $2.585 sits 6.2% above EMA20 — buffer scaled to LIT's high volatility per judge feedback, so normal noise won't trigger the stop. Invalidation: 4h close below EMA20 ~$2.435. Funding 0.0013% negligible. ZEC long stays open (still uptrend, winner running). $18 notional at 3x = $6 margin (~15.5% of balance), within conservative budget; 2/3 positions after this, no duplicate symbols.
+
+📋 Cycle Summary:
+   ✅ PERPS: success open_long
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+Failed to evaluate decision: RateLimitError: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Provider returned error","error_type":"rate_limit_exceeded"},"request_id":"gen-1798156845-taF1BLwPChM1gcbFoX1I","metadata":{"raw":"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Decart","is_byok":false,"provider_error_code":"overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","retry_after_seconds":5,"retry_after_seconds_raw":5,"headers":{"Retry-After":"5"}}}
+    at Function.generate (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/core/error.ts:87:14)
+    at Anthropic.makeStatusError (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:443:28)
+    at Anthropic.makeRequest (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:678:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async evaluateDecision (/home/runner/work/_temp/claudefi/src/learning/judge-feedback.ts:378:22) {
+  status: 429,
+  headers: Headers {
+    date: 'Fri, 25 Dec 2026 00:00:45 GMT',
+    'content-type': 'application/json',
+    'transfer-encoding': 'chunked',
+    connection: 'keep-alive',
+    'access-control-allow-origin': '*',
+    'retry-after': '5',
+    'access-control-expose-headers': 'WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range',
+    'x-generation-id': 'gen-1798156845-taF1BLwPChM1gcbFoX1I',
+    'request-id': 'gen-1798156845-taF1BLwPChM1gcbFoX1I',
+    'x-openrouter-error-origin': 'provider',
+    'x-openrouter-release': 'api;78a40376-02a8-45ef-88f0-2003cac16f08',
+    'set-cookie': '__cf_bm=5CeymaUZqWKglrKIFVUBk_tz9quOz9PKcW4ctmWlvrM-1798156845.1341176-1.0.1.1-zc2y9fGAjAtE_1VKmmkglkSalmQDo6EdIwlVEQllJisnFy0cu0SCZSX7KiltiZWTTusBextSSj8E15OpFTeNwph1kF5RoNhxN6bGcsrtR6iAJqQFUQ0z5h9160wnVY76; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Fri, 25 Dec 2026 00:30:45 GMT',
+    'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+    'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+    'x-content-type-options': 'nosniff',
+    'strict-transport-security': 'max-age=63072000; includeSubDomains',
+    server: 'cloudflare',
+    'cf-ray': 'a6f3913a1f83ceb5-SJC',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'gen-1798156845-taF1BLwPChM1gcbFoX1I',
+  error: {
+    type: 'error',
+    error: {
+      type: 'rate_limit_error',
+      message: 'Provider returned error',
+      error_type: 'rate_limit_exceeded'
+    },
+    request_id: 'gen-1798156845-taF1BLwPChM1gcbFoX1I',
+    metadata: {
+      raw: 'z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok',
+      provider_name: 'Decart',
+      is_byok: false,
+      provider_error_code: 'overloaded',
+      limit_source: 'upstream_provider_shared_pool',
+      remedy_hint: 'Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.',
+      retry_after_seconds: 5,
+      retry_after_seconds_raw: 5,
+      headers: [Object]
+    }
+  }
+}
+
+
+🛑 Shutting down...
+[PositionMonitor] Stopped
+[PerpsMonitor] Stopped
+[Idempotency] Stopped cleanup job
+[DB] Disconnected from database
