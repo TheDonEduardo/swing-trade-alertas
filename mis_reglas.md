@@ -6,6 +6,6 @@ Swing trading con dinero ficticio. Solo se cambian con el permiso expreso del us
 | --- | --- |
 | Lista de valores (21) | NVDA, MSFT, ASML, ITX.MC, AMD, META, AMZN, GOOGL, TSM, PLTR, AVGO, ORCL, OKLO, RKLB, CRDO, UBER, BKNG, NFLX, INTC, VST, GE |
 | Tamaño de la cuenta | 20.000 € (ficticios) |
-| Riesgo por operación | pendiente |
+| Riesgo por operación | 1 % de la cuenta (200 €) |
 | Tope por valor | pendiente |
 | Pérdida máxima diaria | pendiente |
