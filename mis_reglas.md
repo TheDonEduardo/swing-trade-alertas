@@ -10,3 +10,4 @@ Swing trading con dinero ficticio. Solo se cambian con el permiso expreso del us
 | Tope por valor | 20 % de la cuenta (4.000 €) |
 | Pérdida máxima diaria | 2 % de la cuenta (400 €); al alcanzarla, ese día no se abren más operaciones |
 | Resultados | No abrir operaciones si la empresa presenta resultados en 2 días o menos |
+| Sector | Máximo 2 posiciones abiertas en el mismo sector |
