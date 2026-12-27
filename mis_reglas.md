@@ -4,7 +4,7 @@ Swing trading con dinero ficticio. Solo se cambian con el permiso expreso del us
 
 | Regla | Valor |
 | --- | --- |
-| Lista de valores | pendiente |
+| Lista de valores (21) | NVDA, MSFT, ASML, ITX.MC, AMD, META, AMZN, GOOGL, TSM, PLTR, AVGO, ORCL, OKLO, RKLB, CRDO, UBER, BKNG, NFLX, INTC, VST, GE |
 | Tamaño de la cuenta | pendiente |
 | Riesgo por operación | pendiente |
 | Tope por valor | pendiente |
