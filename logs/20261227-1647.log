@@ -1,0 +1,33 @@
+2026-12-27 11:07:26 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 3.91 €
+2026-12-27 12:01:53 Decisión: régimen BULL (BTC 4h 49995.0 · EMA20 49028.0 · EMA50 48000.3)
+2026-12-27 12:01:53    BTC   tendencia up    RSI  65.7  [posición]
+2026-12-27 12:01:55    ETH   tendencia up    RSI  64.5  [posición]
+2026-12-27 12:01:56    SOL   tendencia up    RSI  58.3  [posición]
+2026-12-27 12:01:57    HYPE  tendencia up    RSI  46.0  [posición]
+2026-12-27 12:01:59    XRP   tendencia up    RSI  56.1  [posición]
+2026-12-27 12:02:01    DOGE  tendencia range RSI  50.4  [posición]
+2026-12-27 12:02:02    AAVE  tendencia up    RSI  57.3  [posición]
+2026-12-27 12:02:04    ENA   tendencia up    RSI  56.4  [posición]
+2026-12-27 12:02:05    SUI   tendencia up    RSI  59.0
+2026-12-27 12:02:06    LINK  tendencia up    RSI  60.3  [posición]
+2026-12-27 12:02:08    AVAX  tendencia down  RSI  55.1
+2026-12-27 12:02:10    BNB   tendencia up    RSI  66.0
+2026-12-27 12:02:11    APERTURA LONG SUI x3 @ 0.5769 (margen 3.0 €, stop 0.49998)
+2026-12-27 12:02:11    BNB: señal LONG sin liquidez suficiente
+2026-12-27 12:02:11 Capital 50.51 € · liquidez 0.90 € · posiciones 10
+2026-12-27 16:01:01 Decisión: régimen BULL (BTC 4h 49914.0 · EMA20 49112.4 · EMA50 48075.3)
+2026-12-27 16:01:02    BTC   tendencia up    RSI  59.9  [posición]
+2026-12-27 16:01:03    ETH   tendencia up    RSI  61.1  [posición]
+2026-12-27 16:01:05    SOL   tendencia up    RSI  59.7  [posición]
+2026-12-27 16:01:06    HYPE  tendencia up    RSI  56.3  [posición]
+2026-12-27 16:01:08    XRP   tendencia up    RSI  49.1  [posición]
+2026-12-27 16:01:09    DOGE  tendencia range RSI  44.8  [posición]
+2026-12-27 16:01:11    AAVE  tendencia up    RSI  55.2  [posición]
+2026-12-27 16:01:12    ENA   tendencia up    RSI  52.5  [posición]
+2026-12-27 16:01:14    SUI   tendencia range RSI  52.2  [posición]
+2026-12-27 16:01:16    LINK  tendencia up    RSI  56.2  [posición]
+2026-12-27 16:01:17    AVAX  tendencia down  RSI  54.2
+2026-12-27 16:01:19    BNB   tendencia up    RSI  57.3
+2026-12-27 16:01:20    BNB: señal LONG sin liquidez suficiente
+2026-12-27 16:01:20 Capital 50.36 € · liquidez 0.90 € · posiciones 10
+2026-12-27 16:47:26 Fin del bloque
