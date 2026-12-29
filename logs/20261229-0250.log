@@ -1,0 +1,19 @@
+2026-12-28 21:10:18 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 12.30 €
+2026-12-29 00:01:01 Decisión: régimen BULL (BTC 4h 49009.0 · EMA20 48896.9 · EMA50 48261.2)
+2026-12-29 00:01:01    BTC   tendencia up    RSI  57.7  [posición]
+2026-12-29 00:01:03    ETH   tendencia up    RSI  62.2  [posición]
+2026-12-29 00:01:04    SOL   tendencia up    RSI  64.2  [posición]
+2026-12-29 00:01:06    HYPE  tendencia up    RSI  55.9  [posición]
+2026-12-29 00:01:07    CIERRE XRP LONG @ 0.772675 (cambio_tendencia) P&L -0.06 €
+2026-12-29 00:01:07    XRP   tendencia down  RSI  48.9
+2026-12-29 00:01:08    DOGE  tendencia down  RSI  51.5
+2026-12-29 00:01:10    AAVE  tendencia up    RSI  75.1  [posición]
+2026-12-29 00:01:12    ENA   tendencia range RSI  54.1  [posición]
+2026-12-29 00:01:13    SUI   tendencia down  RSI  54.5
+2026-12-29 00:01:15    LINK  tendencia down  RSI  54.7
+2026-12-29 00:01:16    AVAX  tendencia down  RSI  55.7
+2026-12-29 00:01:18    BNB   tendencia up    RSI  58.9
+2026-12-29 00:01:19    APERTURA LONG BNB x3 @ 463.055 (margen 4.0 €, stop 401.314)
+2026-12-29 00:01:19 Capital 46.97 € · liquidez 13.24 € · posiciones 7
+2026-12-29 00:25:24    reintento Hyperliquid (HTTPSConnectionPool(host='api.hyperliquid.xyz', port=443): Max retries exceeded with url: /info (Caused by NameResolutionError("HTTPSConnection(host='api.hyperliquid.xyz', port=443): Failed to resolve 'api.hyperliquid.xyz' ([Errno -5] No address associated with hostname)")))
+2026-12-29 02:50:18 Fin del bloque
