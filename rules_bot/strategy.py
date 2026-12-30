@@ -1,4 +1,4 @@
-"""Reglas del bot sin IA, versión 2 (backtest de 2022 a 2026 en replay.py; motivos en README.md).
+"""Reglas del bot sin IA, versión 3 (backtest de 2022 a 2026 en replay.py; motivos en README.md).
 
 - Régimen: última vela de 4h cerrada de BTC. Bajista si precio < EMA20 < EMA50, alcista si precio > EMA20 > EMA50,
   neutral en otro caso.
@@ -6,7 +6,9 @@
 - Entrada larga: régimen alcista + tendencia alcista + RSI de 1h < 75. Entrada corta: régimen bajista + tendencia
   bajista + RSI de 1h > 25. En régimen neutral no se abre nada.
 - Salida: cuando la tendencia del símbolo o el régimen de BTC se ponen en contra, o stop-loss al perder el 40 %
-  del margen. Sin take-profit.
+  del margen.
+- Cobro parcial: al ir ganando un 3 % en el precio (9 % del margen) se cierra media posición, una sola vez.
+  El resto sigue la tendencia sin take-profit.
 - Margen: 5 % del capital inicial, más pequeño en las monedas que más se mueven y mayor en las tranquilas.
 """
 
@@ -17,13 +19,15 @@ import math
 SYMBOLS = ["BTC", "ETH", "SOL", "HYPE", "XRP", "DOGE", "AAVE", "ENA", "SUI", "LINK", "AVAX", "BNB"]
 LEVERAGE = 3
 STOP_LOSS_PCT = 40.0  # % del margen
+PARTIAL_TP_PCT = 3.0  # % de movimiento del precio a favor con el que se cobra una parte
+PARTIAL_SIZE = 0.5  # parte de la posición que se cobra
 MARGIN_FRACTION = 0.05  # margen base por operación, como fracción del capital inicial
 TARGET_VOL = 0.04  # volatilidad diaria con la que se usa justo el margen base
 MARGIN_SCALE = (0.4, 1.6)  # límites del ajuste por volatilidad
 VOL_HOURS = 168  # la volatilidad se mide con 7 días de velas de 1h
 FEE = 0.00065  # por lado sobre el nocional: comisión taker 0,045 % + 0,02 % de deslizamiento
 DECISION_HOURS = 4  # se decide al cerrar cada vela de 4h
-VERSION = 2  # se guarda en cada operación para separar resultados
+VERSION = 3  # se guarda en cada operación para separar resultados
 
 
 def ema_series(xs: list[float], p: int) -> list[float | None]:
@@ -107,6 +111,10 @@ def margin_for(start: float, vol: float) -> float:
 
 def stop_price(side: int, entry: float) -> float:
     return entry * (1 - side * STOP_LOSS_PCT / 100 / LEVERAGE)
+
+
+def partial_price(side: int, entry: float) -> float:
+    return entry * (1 + side * PARTIAL_TP_PCT / 100)
 
 
 def position_value(side: int, entry: float, margin: float, price: float) -> float:

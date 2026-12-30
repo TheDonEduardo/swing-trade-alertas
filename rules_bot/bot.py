@@ -3,7 +3,7 @@
   python rules_bot/bot.py loop   --state state.json --minutes 340   # opera durante N minutos
   python rules_bot/bot.py report --state state.json [--log bot.log] # informe (Telegram + resumen del job)
 
-- Cada 2 minutos revisa los stop-loss con el precio medio de Hyperliquid.
+- Cada 2 minutos revisa los stop-loss y los cobros parciales con el precio medio de Hyperliquid.
 - Al cerrar cada vela de 4 horas (UTC) decide: primero cierres por cambio de tendencia o de régimen
   y luego entradas nuevas, si hay liquidez para el margen.
 - El estado (liquidez, posiciones, operaciones cerradas, curva de capital) se guarda en un JSON.
@@ -87,7 +87,7 @@ def close(state: dict, sym: str, price: float, reason: str) -> None:
     p = state["positions"].pop(sym)
     notional = p["margin"] * S.LEVERAGE
     value = S.position_value(p["side"], p["entry"], p["margin"], price) - notional * S.FEE
-    pnl = value - p["margin"] - notional * S.FEE  # incluye la comisión de entrada
+    pnl = value - p["margin"] - notional * S.FEE + p.get("banked", 0)  # con comisión de entrada y cobro parcial
     state["cash"] += value
     state["closed"].append(
         {
@@ -95,7 +95,7 @@ def close(state: dict, sym: str, price: float, reason: str) -> None:
             "side": "LONG" if p["side"] == 1 else "SHORT",
             "entry": p["entry"],
             "exit": price,
-            "margin": p["margin"],
+            "margin": p.get("margin0", p["margin"]),
             "pnl": round(pnl, 4),
             "reason": reason,
             "opened": p["opened"],
@@ -120,6 +120,19 @@ def open_pos(state: dict, sym: str, side: int, price: float, margin: float) -> N
     log(f"   APERTURA {'LONG' if side == 1 else 'SHORT'} {sym} x{S.LEVERAGE} @ {price} (margen {margin} €, stop {S.stop_price(side, price):.6g})")
 
 
+def take_partial(state: dict, sym: str, price: float) -> None:
+    """Cobra PARTIAL_SIZE de la posición. El resultado se suma a la operación cuando se cierra del todo."""
+    p = state["positions"][sym]
+    part = p["margin"] * S.PARTIAL_SIZE
+    fee = part * S.LEVERAGE * S.FEE
+    value = S.position_value(p["side"], p["entry"], part, price) - fee
+    state["cash"] += value
+    p["margin0"] = p["margin"]
+    p["margin"] -= part
+    p["banked"] = round(value - part - fee, 4)
+    log(f"   COBRO PARCIAL {sym} {'LONG' if p['side'] == 1 else 'SHORT'} @ {price} P&L {p['banked']:+.2f} €")
+
+
 def check_stops(state: dict) -> bool:
     if not state["positions"]:
         return False
@@ -130,6 +143,9 @@ def check_stops(state: dict) -> bool:
         price = prices.get(sym)
         if price and ((p["side"] == 1 and price <= p["stop"]) or (p["side"] == -1 and price >= p["stop"])):
             close(state, sym, price, "stop_loss")
+            changed = True
+        elif price and "banked" not in p and p["side"] * (price - S.partial_price(p["side"], p["entry"])) >= 0:
+            take_partial(state, sym, price)
             changed = True
     return changed
 
@@ -238,7 +254,7 @@ def report(path: str, log_path: str | None) -> str:
                 f"Reglas nuevas (v{S.VERSION}): {len(new)} cerradas · P&L {fmt(sum(new))} € · "
                 f"Profit factor: {f'{gain / loss:.2f}' if loss else 'n/d'}"
             )
-        lines.append("Backtest de las reglas nuevas (2022-2026): aciertos 35 %, profit factor 1,60")
+        lines.append("Backtest de las reglas nuevas (2022-2026): aciertos 48 %, profit factor 1,59")
         if len(new) < 30:
             lines.append(f"_Con {len(new)} operaciones de las reglas nuevas aún no es significativo (mínimo ~30)._")
     if state["positions"]:
@@ -248,7 +264,8 @@ def report(path: str, log_path: str | None) -> str:
             v = S.position_value(p["side"], p["entry"], p["margin"], price)
             lines.append(
                 f"• {sym} {'LONG' if p['side'] == 1 else 'SHORT'} {p['entry']:.6g} → {price:.6g} "
-                f"({fmt(v - p['margin'])} €, stop {p['stop']:.6g})"
+                f"({fmt(v - p['margin'])} €, stop {p['stop']:.6g}"
+                + (f", ya cobrados {fmt(p['banked'])} €)" if "banked" in p else ")")
             )
     if closed:
         lines.append("\n*Últimas cerradas*")

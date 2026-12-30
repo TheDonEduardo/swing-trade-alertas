@@ -99,16 +99,24 @@ def simulate(table: dict, first: int, last: int):
             price[s] = c
             if s not in pos:
                 continue
-            side, entry, margin, stop = pos[s]
+            side, entry, margin, stop, banked = pos[s]
             cash -= side * fund * margin * S.LEVERAGE * c / entry
             out = stop if (side == 1 and lo <= stop) or (side == -1 and hi >= stop) else None
+            target = S.partial_price(side, entry)
+            if out is None and banked is None and (hi >= target if side == 1 else lo <= target):
+                part = margin * S.PARTIAL_SIZE
+                fee = part * S.LEVERAGE * S.FEE
+                value = S.position_value(side, entry, part, target) - fee
+                cash += value
+                margin, banked = margin - part, value - part - fee
+                pos[s] = (side, entry, margin, stop, banked)
             if out is None and decide and S.exit_reason(side, tr, regime):
                 out = c
             if out is not None:
                 fee = margin * S.LEVERAGE * S.FEE
                 value = S.position_value(side, entry, margin, out) - fee
                 cash += value
-                closed.append((t, value - margin - fee))
+                closed.append((t, value - margin - fee + (banked or 0)))
                 del pos[s]
         if decide:
             for s in S.SYMBOLS:
@@ -120,8 +128,8 @@ def simulate(table: dict, first: int, last: int):
                 cost = margin * (1 + S.LEVERAGE * S.FEE)
                 if side and cash >= cost:
                     cash -= cost
-                    pos[s] = (side, c, margin, S.stop_price(side, c))
-        curve.append(cash + sum(S.position_value(sd, e, m, price[s]) for s, (sd, e, m, _) in pos.items()))
+                    pos[s] = (side, c, margin, S.stop_price(side, c), None)
+        curve.append(cash + sum(S.position_value(sd, e, m, price[s]) for s, (sd, e, m, _, _) in pos.items()))
     return closed, curve
 
 

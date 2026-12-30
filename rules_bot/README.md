@@ -12,7 +12,9 @@ para comparar los dos con el mismo capital inicial.
   - corto si el régimen es bajista, la moneda está en bajada y su RSI de 1h está por encima de 25;
   - con régimen neutral no abre nada.
 - **Salidas:** cuando la tendencia de la moneda o el régimen de BTC se ponen en contra, o con el stop-loss automático
-  al perder el 40 % del margen (con 3x, un movimiento del precio de ~13 %). Sin take-profit.
+  al perder el 40 % del margen (con 3x, un movimiento del precio de ~13 %).
+- **Cobro parcial:** cuando el precio va un 3 % a favor (9 % del margen) se cierra media posición, una sola vez. El
+  resto sigue la tendencia sin take-profit.
 - **Tamaño:** margen base de 2,5 € (5 % del capital inicial) con apalancamiento 3x, ajustado entre 1 y 4 € según la
   volatilidad de la última semana. 12 monedas (BTC, ETH, SOL, HYPE, XRP, DOGE, AAVE, ENA, SUI, LINK, AVAX, BNB).
 - **Costes:** 0,065 % por lado sobre el nocional (comisión más deslizamiento). El bot no cuenta el funding; el
@@ -33,6 +35,20 @@ liquidez real de 50 €, sale esto (48 arranques de 12 meses, que se solapan ent
 
 Límites: la v2 se eligió entre unas 35 variantes mirando estos mismos datos, y las 12 monedas son las que hoy siguen
 siendo grandes, así que en vivo hay que esperar menos.
+
+## Cobro parcial (v3, 30/12/2026)
+
+En vivo, 16 de 22 operaciones llegaron a ir un 3 % a favor y casi todas lo devolvieron. Variantes probadas, con los
+mismos datos y arranques:
+
+| | Capital final mediano | Peor | Ganan | Caída mediana |
+| --- | --- | --- | --- | --- |
+| v2, sin take-profit | 96 € | 19 € | 92 % | 38 % |
+| Cerrar todo al +3 % | 74 € | 50 € | 98 % | 36 % |
+| Cerrar todo al +3 %, costes dobles | 57 € | 27 € | 73 % | 44 % |
+| **v3, cerrar la mitad al +3 %** | 87 € | 40 € | 98 % | 25 % |
+
+El apalancamiento 10x con el mismo margen y take-profit del 1 al 5 % pierde dinero (profit factor 0,85-0,94).
 
 `replay.py` repite el backtest con el mismo código del bot (`fetch` descarga los datos de Binance y `run` lo calcula).
 
