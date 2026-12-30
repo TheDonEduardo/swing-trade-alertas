@@ -167,10 +167,12 @@ def decide(state: dict) -> None:
         if reason:
             close(state, sym, price, reason)
         if sym not in state["positions"]:
-            sig = S.entry_signal(regime, tr, rsi)
+            sig = S.entry_signal(regime, tr, rsi, vol)
             if sig:
                 signals.append((sym, sig, price, S.margin_for(state["start"], vol)))
-        log(f"   {sym:5s} tendencia {tr:5s} RSI {rsi:5.1f}{'  [posición]' if sym in state['positions'] else ''}")
+        held = sym in state["positions"]
+        note = "  [posición]" if held else f"  [descartada: vol > {S.MAX_VOL * 100:.0f} %]" if vol > S.MAX_VOL else ""
+        log(f"   {sym:5s} tendencia {tr:5s} RSI {rsi:5.1f} vol {vol * 100:.1f} %{note}")
         time.sleep(1)
     for sym, sig, price, margin in signals:
         if state["cash"] < margin * (1 + S.LEVERAGE * S.FEE):
@@ -246,7 +248,7 @@ def report(path: str, log_path: str | None) -> str:
                 f"Reglas nuevas (v{S.VERSION}): {len(new)} cerradas · P&L {fmt(sum(new))} € · "
                 f"Profit factor: {f'{gain / loss:.2f}' if loss else 'n/d'}"
             )
-        lines.append("Backtest de las reglas nuevas (2022-2026): aciertos 75 %, profit factor 1,12")
+        lines.append("Backtest de las reglas nuevas (2022-2026): aciertos 73 %, profit factor 1,21")
         if len(new) < 30:
             lines.append(f"_Con {len(new)} operaciones de las reglas nuevas aún no es significativo (mínimo ~30)._")
     if state["positions"]:

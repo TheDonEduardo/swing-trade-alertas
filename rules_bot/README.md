@@ -10,7 +10,8 @@ para comparar los dos con el mismo capital inicial.
 - **Entradas** (cada 4 horas, al cerrar la vela de 4h):
   - largo si el régimen es alcista, la moneda está en subida (velas de 4h) y su RSI de 1h está por debajo de 75;
   - corto si el régimen es bajista, la moneda está en bajada y su RSI de 1h está por encima de 25;
-  - con régimen neutral no abre nada.
+  - con régimen neutral no abre nada;
+  - no abre en monedas con volatilidad diaria (7 días) superior al 5 %. Las posiciones ya abiertas no se tocan.
 - **Salidas:** cuando la tendencia de la moneda o el régimen de BTC se ponen en contra, o con el stop-loss automático
   al perder el 67 % del margen (con 5x, un movimiento del precio de 13,3 %).
 - **Take-profit:** cuando el precio va un 3 % a favor (15 % del margen) se cierra la posición entera. La moneda se
@@ -53,6 +54,20 @@ probadas, con los mismos datos y arranques:
 Las posiciones abiertas antes de la v4 siguen calculándose a 3x, con el take-profit de la v4.
 
 El apalancamiento 10x con el mismo margen y take-profit del 1 al 5 % pierde dinero (profit factor 0,85-0,94).
+
+## Filtro de volatilidad (v5, 30/12/2026)
+
+Con el take-profit fijo del 3 %, las monedas muy movidas llegan al stop demasiado a menudo. La v5 no abre posiciones
+en monedas cuya volatilidad diaria supera el 5 %. Con los mismos datos y arranques:
+
+| | Operaciones | Aciertos | Profit factor | Capital final mediano | Peor | Ganan | Caída mediana |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v4, sin filtro | 8788 | 75 % | 1,12 | 90 € | 27 € | 94 % | 51 % |
+| **v5, máximo 5 %** | 5786 | 73 % | 1,21 | 106 € | 51 € | 100 % | 41 % |
+| v5 con costes dobles | 5786 | 73 % | 1,13 | 82 € | 12 € | 90 % | 45 % |
+
+Se probaron límites del 4, 5 y 6 % (profit factor 1,23, 1,21 y 1,16, frente a 1,12 sin filtro). El límite se eligió
+mirando estos mismos datos, así que en vivo hay que esperar menos.
 
 `replay.py` repite el backtest con el mismo código del bot (`fetch` descarga los datos de Binance y `run` lo calcula).
 

@@ -118,7 +118,7 @@ def simulate(table: dict, first: int, last: int):
                 if s in pos or s not in row or row[s][6] is None:
                     continue
                 c, _, _, _, tr, rsi, vol = row[s]
-                side = S.entry_signal(regime, tr, rsi)
+                side = S.entry_signal(regime, tr, rsi, vol)
                 margin = S.margin_for(START, vol)
                 cost = margin * (1 + S.LEVERAGE * S.FEE)
                 if side and cash >= cost:
