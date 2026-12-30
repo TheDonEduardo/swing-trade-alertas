@@ -1,10 +1,12 @@
-"""Reglas del bot sin IA, versión 4 (backtest de 2022 a 2026 en replay.py; motivos en README.md).
+"""Reglas del bot sin IA, versión 5 (backtest de 2022 a 2026 en replay.py; motivos en README.md).
 
 - Régimen: última vela de 4h cerrada de BTC. Bajista si precio < EMA20 < EMA50, alcista si precio > EMA20 > EMA50,
   neutral en otro caso.
 - Tendencia de cada símbolo: la misma regla, también con velas de 4h cerradas.
 - Entrada larga: régimen alcista + tendencia alcista + RSI de 1h < 75. Entrada corta: régimen bajista + tendencia
   bajista + RSI de 1h > 25. En régimen neutral no se abre nada.
+- Filtro de volatilidad: no se abre en monedas con volatilidad diaria (7 días) superior al 5 %. Las posiciones ya
+  abiertas no se tocan.
 - Salida: cuando la tendencia del símbolo o el régimen de BTC se ponen en contra, o stop-loss al perder el 66,7 %
   del margen (13,33 % del precio con 5x).
 - Take-profit: al ir ganando un 3 % en el precio (15 % del margen con 5x) se cierra la posición entera. Solo se
@@ -24,9 +26,10 @@ MARGIN_FRACTION = 0.05  # margen base por operación, como fracción del capital
 TARGET_VOL = 0.04  # volatilidad diaria con la que se usa justo el margen base
 MARGIN_SCALE = (0.4, 1.6)  # límites del ajuste por volatilidad
 VOL_HOURS = 168  # la volatilidad se mide con 7 días de velas de 1h
+MAX_VOL = 0.05  # volatilidad diaria por encima de la cual no se abren posiciones nuevas
 FEE = 0.00065  # por lado sobre el nocional: comisión taker 0,045 % + 0,02 % de deslizamiento
 DECISION_HOURS = 4  # se decide al cerrar cada vela de 4h
-VERSION = 4  # se guarda en cada operación para separar resultados
+VERSION = 5  # se guarda en cada operación para separar resultados
 
 
 def ema_series(xs: list[float], p: int) -> list[float | None]:
@@ -75,9 +78,9 @@ def regime_label(trend: str) -> str:
     return {"up": "bull", "down": "bear"}.get(trend, "neutral")
 
 
-def entry_signal(regime: str, trend: str, rsi: float | None) -> int:
+def entry_signal(regime: str, trend: str, rsi: float | None, vol: float | None) -> int:
     """+1 largo, -1 corto, 0 nada."""
-    if rsi is None:
+    if rsi is None or vol is None or vol > MAX_VOL:
         return 0
     if regime == "bull" and trend == "up" and rsi < 75:
         return 1
