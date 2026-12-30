@@ -102,6 +102,9 @@ def simulate(table: dict, first: int, last: int):
             side, entry, margin, stop = pos[s]
             cash -= side * fund * margin * S.LEVERAGE * c / entry
             out = stop if (side == 1 and lo <= stop) or (side == -1 and hi >= stop) else None
+            target = S.take_profit_price(side, entry)
+            if out is None and (hi >= target if side == 1 else lo <= target):
+                out = target
             if out is None and decide and S.exit_reason(side, tr, regime):
                 out = c
             if out is not None:

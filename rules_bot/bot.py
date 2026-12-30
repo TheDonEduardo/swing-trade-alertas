@@ -3,9 +3,10 @@
   python rules_bot/bot.py loop   --state state.json --minutes 340   # opera durante N minutos
   python rules_bot/bot.py report --state state.json [--log bot.log] # informe (Telegram + resumen del job)
 
-- Cada 2 minutos revisa los stop-loss con el precio medio de Hyperliquid.
+- Cada 2 minutos revisa los stop-loss y los take-profit con el precio medio de Hyperliquid.
 - Al cerrar cada vela de 4 horas (UTC) decide: primero cierres por cambio de tendencia o de régimen
   y luego entradas nuevas, si hay liquidez para el margen.
+- Cada posición guarda su apalancamiento ("lev"); las que no lo tienen se abrieron con 3x.
 - El estado (liquidez, posiciones, operaciones cerradas, curva de capital) se guarda en un JSON.
 """
 
@@ -26,6 +27,7 @@ import strategy as S  # noqa: E402
 API = "https://api.hyperliquid.xyz/info"
 START_BALANCE = float(os.environ.get("START_BALANCE", "50"))
 HOUR_MS = 3_600_000
+LEGACY_LEVERAGE = 3  # las posiciones sin "lev" se abrieron con las reglas anteriores, a 3x
 
 
 def log(msg: str) -> None:
@@ -79,15 +81,16 @@ def equity(state: dict, prices: dict[str, float]) -> float:
     total = state["cash"]
     for sym, p in state["positions"].items():
         price = prices.get(sym, p["entry"])
-        total += S.position_value(p["side"], p["entry"], p["margin"], price)
+        total += S.position_value(p["side"], p["entry"], p["margin"], price, p.get("lev", LEGACY_LEVERAGE))
     return total
 
 
 def close(state: dict, sym: str, price: float, reason: str) -> None:
     p = state["positions"].pop(sym)
-    notional = p["margin"] * S.LEVERAGE
-    value = S.position_value(p["side"], p["entry"], p["margin"], price) - notional * S.FEE
-    pnl = value - p["margin"] - notional * S.FEE  # incluye la comisión de entrada
+    lev = p.get("lev", LEGACY_LEVERAGE)
+    notional = p["margin"] * lev
+    value = S.position_value(p["side"], p["entry"], p["margin"], price, lev) - notional * S.FEE
+    pnl = value - p["margin"] - notional * S.FEE  # con la comisión de entrada
     state["cash"] += value
     state["closed"].append(
         {
@@ -96,6 +99,7 @@ def close(state: dict, sym: str, price: float, reason: str) -> None:
             "entry": p["entry"],
             "exit": price,
             "margin": p["margin"],
+            "lev": lev,
             "pnl": round(pnl, 4),
             "reason": reason,
             "opened": p["opened"],
@@ -113,6 +117,7 @@ def open_pos(state: dict, sym: str, side: int, price: float, margin: float) -> N
         "side": side,
         "entry": price,
         "margin": margin,
+        "lev": S.LEVERAGE,
         "stop": S.stop_price(side, price),
         "opened": int(time.time()),
         "v": S.VERSION,
@@ -130,6 +135,9 @@ def check_stops(state: dict) -> bool:
         price = prices.get(sym)
         if price and ((p["side"] == 1 and price <= p["stop"]) or (p["side"] == -1 and price >= p["stop"])):
             close(state, sym, price, "stop_loss")
+            changed = True
+        elif price and p["side"] * (price - S.take_profit_price(p["side"], p["entry"])) >= 0:
+            close(state, sym, price, "take_profit")
             changed = True
     return changed
 
@@ -238,23 +246,24 @@ def report(path: str, log_path: str | None) -> str:
                 f"Reglas nuevas (v{S.VERSION}): {len(new)} cerradas · P&L {fmt(sum(new))} € · "
                 f"Profit factor: {f'{gain / loss:.2f}' if loss else 'n/d'}"
             )
-        lines.append("Backtest de las reglas nuevas (2022-2026): aciertos 35 %, profit factor 1,60")
+        lines.append("Backtest de las reglas nuevas (2022-2026): aciertos 75 %, profit factor 1,12")
         if len(new) < 30:
             lines.append(f"_Con {len(new)} operaciones de las reglas nuevas aún no es significativo (mínimo ~30)._")
     if state["positions"]:
         lines.append("\n*Posiciones abiertas*")
         for sym, p in state["positions"].items():
             price = prices.get(sym, p["entry"])
-            v = S.position_value(p["side"], p["entry"], p["margin"], price)
+            lev = p.get("lev", LEGACY_LEVERAGE)
+            v = S.position_value(p["side"], p["entry"], p["margin"], price, lev)
             lines.append(
-                f"• {sym} {'LONG' if p['side'] == 1 else 'SHORT'} {p['entry']:.6g} → {price:.6g} "
+                f"• {sym} {'LONG' if p['side'] == 1 else 'SHORT'} x{lev} {p['entry']:.6g} → {price:.6g} "
                 f"({fmt(v - p['margin'])} €, stop {p['stop']:.6g})"
             )
     if closed:
         lines.append("\n*Últimas cerradas*")
         for c in closed[-5:]:
             when = datetime.fromtimestamp(c["closed"], timezone.utc).strftime("%d/%m %H:%M")
-            why = {"stop_loss": "stop", "cambio_tendencia": "cambio de tendencia", "cambio_regimen": "giro de BTC"}.get(c["reason"], c["reason"])
+            why = {"stop_loss": "stop", "cambio_tendencia": "cambio de tendencia", "cambio_regimen": "giro de BTC", "take_profit": "take-profit"}.get(c["reason"], c["reason"])
             lines.append(f"• {when} {c['symbol']} {c['side']} {fmt(c['pnl'])} € ({why})")
     if log_path and os.path.exists(log_path):
         with open(log_path, errors="replace") as f:

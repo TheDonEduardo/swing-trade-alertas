@@ -1,12 +1,14 @@
-"""Reglas del bot sin IA, versión 2 (backtest de 2022 a 2026 en replay.py; motivos en README.md).
+"""Reglas del bot sin IA, versión 4 (backtest de 2022 a 2026 en replay.py; motivos en README.md).
 
 - Régimen: última vela de 4h cerrada de BTC. Bajista si precio < EMA20 < EMA50, alcista si precio > EMA20 > EMA50,
   neutral en otro caso.
 - Tendencia de cada símbolo: la misma regla, también con velas de 4h cerradas.
 - Entrada larga: régimen alcista + tendencia alcista + RSI de 1h < 75. Entrada corta: régimen bajista + tendencia
   bajista + RSI de 1h > 25. En régimen neutral no se abre nada.
-- Salida: cuando la tendencia del símbolo o el régimen de BTC se ponen en contra, o stop-loss al perder el 40 %
-  del margen. Sin take-profit.
+- Salida: cuando la tendencia del símbolo o el régimen de BTC se ponen en contra, o stop-loss al perder el 66,7 %
+  del margen (13,33 % del precio con 5x).
+- Take-profit: al ir ganando un 3 % en el precio (15 % del margen con 5x) se cierra la posición entera. Solo se
+  vuelve a entrar en la siguiente decisión de 4h.
 - Margen: 5 % del capital inicial, más pequeño en las monedas que más se mueven y mayor en las tranquilas.
 """
 
@@ -15,15 +17,16 @@ from __future__ import annotations
 import math
 
 SYMBOLS = ["BTC", "ETH", "SOL", "HYPE", "XRP", "DOGE", "AAVE", "ENA", "SUI", "LINK", "AVAX", "BNB"]
-LEVERAGE = 3
-STOP_LOSS_PCT = 40.0  # % del margen
+LEVERAGE = 5
+STOP_LOSS_PCT = 200 / 3  # % del margen
+TAKE_PROFIT_PCT = 3.0  # % de movimiento del precio a favor con el que se cierra la posición entera
 MARGIN_FRACTION = 0.05  # margen base por operación, como fracción del capital inicial
 TARGET_VOL = 0.04  # volatilidad diaria con la que se usa justo el margen base
 MARGIN_SCALE = (0.4, 1.6)  # límites del ajuste por volatilidad
 VOL_HOURS = 168  # la volatilidad se mide con 7 días de velas de 1h
 FEE = 0.00065  # por lado sobre el nocional: comisión taker 0,045 % + 0,02 % de deslizamiento
 DECISION_HOURS = 4  # se decide al cerrar cada vela de 4h
-VERSION = 2  # se guarda en cada operación para separar resultados
+VERSION = 4  # se guarda en cada operación para separar resultados
 
 
 def ema_series(xs: list[float], p: int) -> list[float | None]:
@@ -109,6 +112,10 @@ def stop_price(side: int, entry: float) -> float:
     return entry * (1 - side * STOP_LOSS_PCT / 100 / LEVERAGE)
 
 
-def position_value(side: int, entry: float, margin: float, price: float) -> float:
+def take_profit_price(side: int, entry: float) -> float:
+    return entry * (1 + side * TAKE_PROFIT_PCT / 100)
+
+
+def position_value(side: int, entry: float, margin: float, price: float, lev: float = LEVERAGE) -> float:
     """Valor de la posición (margen + P&L), sin comisión de salida."""
-    return max(0.0, margin + side * margin * LEVERAGE * (price - entry) / entry)
+    return max(0.0, margin + side * margin * lev * (price - entry) / entry)

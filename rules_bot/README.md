@@ -12,8 +12,10 @@ para comparar los dos con el mismo capital inicial.
   - corto si el régimen es bajista, la moneda está en bajada y su RSI de 1h está por encima de 25;
   - con régimen neutral no abre nada.
 - **Salidas:** cuando la tendencia de la moneda o el régimen de BTC se ponen en contra, o con el stop-loss automático
-  al perder el 40 % del margen (con 3x, un movimiento del precio de ~13 %). Sin take-profit.
-- **Tamaño:** margen base de 2,5 € (5 % del capital inicial) con apalancamiento 3x, ajustado entre 1 y 4 € según la
+  al perder el 67 % del margen (con 5x, un movimiento del precio de 13,3 %).
+- **Take-profit:** cuando el precio va un 3 % a favor (15 % del margen) se cierra la posición entera. La moneda se
+  vuelve a analizar en la siguiente vela de 4h.
+- **Tamaño:** margen base de 2,5 € (5 % del capital inicial) con apalancamiento 5x, ajustado entre 1 y 4 € según la
   volatilidad de la última semana. 12 monedas (BTC, ETH, SOL, HYPE, XRP, DOGE, AAVE, ENA, SUI, LINK, AVAX, BNB).
 - **Costes:** 0,065 % por lado sobre el nocional (comisión más deslizamiento). El bot no cuenta el funding; el
   backtest sí.
@@ -34,6 +36,24 @@ liquidez real de 50 €, sale esto (48 arranques de 12 meses, que se solapan ent
 Límites: la v2 se eligió entre unas 35 variantes mirando estos mismos datos, y las 12 monedas son las que hoy siguen
 siendo grandes, así que en vivo hay que esperar menos.
 
+## Take-profit y 5x (v4, 30/12/2026)
+
+En vivo, 16 de 22 operaciones llegaron a ir un 3 % a favor y casi todas lo devolvieron. Por decisión del usuario, la
+v4 cierra la posición entera al +3 % y sube el apalancamiento a 5x, con el stop al mismo nivel de precio. Variantes
+probadas, con los mismos datos y arranques:
+
+| | Capital final mediano | Peor | Ganan | Caída mediana |
+| --- | --- | --- | --- | --- |
+| v2, 3x sin take-profit | 96 € | 19 € | 92 % | 38 % |
+| 3x, cerrar la mitad al +3 % | 87 € | 40 € | 98 % | 25 % |
+| 3x, cerrar todo al +3 % | 74 € | 50 € | 98 % | 36 % |
+| **v4, 5x, cerrar todo al +3 %** | 90 € | 27 € | 94 % | 51 % |
+| v4 con costes dobles | 59 € | 1 € | 67 % | 63 % |
+
+Las posiciones abiertas antes de la v4 siguen calculándose a 3x, con el take-profit de la v4.
+
+El apalancamiento 10x con el mismo margen y take-profit del 1 al 5 % pierde dinero (profit factor 0,85-0,94).
+
 `replay.py` repite el backtest con el mismo código del bot (`fetch` descarga los datos de Binance y `run` lo calcula).
 
 ## Funcionamiento
@@ -45,4 +65,4 @@ siendo grandes, así que en vivo hay que esperar menos.
 - Para pararlo: variable de repositorio `RULES_BOT_ENABLED` = `false`, o desactiva el workflow. Para empezar de cero,
   borra la rama `rules-bot-state`.
 
-Cada operación cerrada guarda la versión de reglas con la que se abrió (`v`); el informe separa las nuevas.
+Cada operación cerrada guarda la versión de reglas con la que se abrió (`v`) y su apalancamiento (`lev`); el informe separa las nuevas.
