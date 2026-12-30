@@ -1,0 +1,319 @@
+[DataProvider] Using local Prisma/SQLite (explicit DATA_PROVIDER=prisma)
+[Hooks] Registered: balance-check (PreDecision, priority 10)
+[Hooks] Registered: position-limit (PreDecision, priority 20)
+[Hooks] Registered: confidence-threshold (PreDecision, priority 30)
+[Hooks] Registered: global-drawdown-limit (PreDecision, priority 5)
+[Hooks] Registered: domain-drawdown-limit (PreDecision, priority 6)
+[Hooks] Registered: human-approval (PreDecision, priority 100)
+[Hooks] Registered: decision-logger (PostDecision, priority 10)
+[Hooks] Registered: session-start-logger (SessionStart, priority 10)
+[Hooks] Registered: session-end-logger (SessionEnd, priority 10)
+[Hooks] Registered: error-logger (OnError, priority 10)
+[DB] Initializing database...
+[DB] Connected to database
+🚀 Starting Ralph Loop (Agent SDK Mode)
+   Domains: perps (PARALLEL)
+   Mode: PAPER
+   Cycle interval: 120 minutes
+   Hooks: 10 registered
+   Data provider: PRISMA
+
+📡 Starting background monitors...
+[PositionMonitor] Starting position monitor...
+[PositionMonitor] Monitoring every 5 minutes
+[PerpsMonitor] Starting perps liquidation monitor...
+[PerpsMonitor] Checking every 120 seconds
+[Idempotency] Starting cleanup job (interval: 3600000ms)
+
+============================================================
+📍 New cycle started at 2026-12-30T12:16:41.560Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 10
+
+🎯 Portfolio Coordinator analyzing...
+[Cache] Using in-memory cache (no REDIS_URL configured)
+   Portfolio value: $197.83
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $37.04, Positions: 1
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: z-ai/glm-5.3:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+[perps] API error: RateLimitError: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Provider returned error","error_type":"rate_limit_exceeded"},"request_id":"gen-1798633015-ZtEVxImKTqTBF7tpvKBA","metadata":{"raw":"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Decart","is_byok":false,"provider_error_code":"overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","retry_after_seconds":5,"retry_after_seconds_raw":5,"headers":{"Retry-After":"5"}}}
+    at Function.generate (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/core/error.ts:87:14)
+    at Anthropic.makeStatusError (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:443:28)
+    at Anthropic.makeRequest (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:678:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async executeSubagent (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:594:24)
+    at async <anonymous> (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:783:26)
+    at async Promise.all (index 0)
+    at async executeAllSubagentsParallel (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:773:19)
+    at async runRalphLoop (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:532:23)
+    at async main (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:796:5) {
+  status: 429,
+  headers: Headers {
+    date: 'Wed, 30 Dec 2026 12:16:56 GMT',
+    'content-type': 'application/json',
+    'transfer-encoding': 'chunked',
+    connection: 'keep-alive',
+    'access-control-allow-origin': '*',
+    'retry-after': '5',
+    'access-control-expose-headers': 'WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range',
+    'x-generation-id': 'gen-1798633015-ZtEVxImKTqTBF7tpvKBA',
+    'request-id': 'gen-1798633015-ZtEVxImKTqTBF7tpvKBA',
+    'x-openrouter-error-origin': 'provider',
+    'x-openrouter-release': 'api;158ebd30-c0a5-4860-beba-11ea18c2650d',
+    'set-cookie': '__cf_bm=tJSkaB.fHuJazqNKddA3u7IhdHORRVYQZPGU1IZaEZw-1798633015.7622166-1.0.1.1-CHVCGhPTB9Cjnz.ykpflhyDF_j8QyTcJxWsKjXfP_czkIoZqWK7Z0pSoTOFuJjE8umBWWzcKBpIMQ48mFBytxekeDTwwQIkCDIX6Oqy8vUGPC7lFSgi0l.LwpdMzwPXg; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Wed, 30 Dec 2026 12:46:56 GMT',
+    'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+    'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+    'x-content-type-options': 'nosniff',
+    'strict-transport-security': 'max-age=63072000; includeSubDomains',
+    server: 'cloudflare',
+    'cf-ray': 'a720fa7c8af09116-IAD',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'gen-1798633015-ZtEVxImKTqTBF7tpvKBA',
+  error: {
+    type: 'error',
+    error: {
+      type: 'rate_limit_error',
+      message: 'Provider returned error',
+      error_type: 'rate_limit_exceeded'
+    },
+    request_id: 'gen-1798633015-ZtEVxImKTqTBF7tpvKBA',
+    metadata: {
+      raw: 'z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok',
+      provider_name: 'Decart',
+      is_byok: false,
+      provider_error_code: 'overloaded',
+      limit_source: 'upstream_provider_shared_pool',
+      remedy_hint: 'Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.',
+      retry_after_seconds: 5,
+      retry_after_seconds_raw: 5,
+      headers: [Object]
+    }
+  }
+}
+❌ [PERPS] Error: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Provider returned error","error_type":"rate_limit_exceeded"},"request_id":"gen-1798633015-ZtEVxImKTqTBF7tpvKBA","metadata":{"raw":"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Decart","is_byok":false,"provider_error_code":"overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","retry_after_seconds":5,"retry_after_seconds_raw":5,"headers":{"Retry-After":"5"}}}
+✅ [PERPS] Agent session completed
+  [perps] no decision
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped 
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-30T14:16:56.220Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 10
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $198.56
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $37.04, Positions: 1
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: z-ai/glm-5.3:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+[perps] API error: RateLimitError: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Provider returned error","error_type":"rate_limit_exceeded"},"request_id":"gen-1798640229-d3QmM8eKPXcAL0MSJVhM","metadata":{"raw":"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Decart","is_byok":false,"provider_error_code":"overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","retry_after_seconds":5,"retry_after_seconds_raw":5,"headers":{"Retry-After":"5"}}}
+    at Function.generate (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/core/error.ts:87:14)
+    at Anthropic.makeStatusError (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:443:28)
+    at Anthropic.makeRequest (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:678:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async executeSubagent (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:594:24)
+    at async <anonymous> (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:783:26)
+    at async Promise.all (index 0)
+    at async executeAllSubagentsParallel (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:773:19)
+    at async runRalphLoop (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:532:23)
+    at async main (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:796:5) {
+  status: 429,
+  headers: Headers {
+    date: 'Wed, 30 Dec 2026 14:17:10 GMT',
+    'content-type': 'application/json',
+    'transfer-encoding': 'chunked',
+    connection: 'keep-alive',
+    'access-control-allow-origin': '*',
+    'retry-after': '5',
+    'access-control-expose-headers': 'WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range',
+    'x-generation-id': 'gen-1798640229-d3QmM8eKPXcAL0MSJVhM',
+    'request-id': 'gen-1798640229-d3QmM8eKPXcAL0MSJVhM',
+    'x-openrouter-error-origin': 'provider',
+    'x-openrouter-release': 'api;d13c74ae-8711-47b5-a626-116e9fa75ed8',
+    'set-cookie': '__cf_bm=j4uM9TvN6F5A30OXEe46b7BmJg._NmEEtimnBcxW524-1798640229.6918616-1.0.1.1-md.xym21.bEUxn4TSwx7dzJ4jtzSVd9eKR2kxQjpthsmXfO819xAkYQChRobNBOIiKUCtiqx74q9te01iVgEmgujKBfvnor_IEOQ3Oe.jj9YRFi8jGPRYiwYti.3.YBJ; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Wed, 30 Dec 2026 14:47:10 GMT',
+    'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+    'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+    'x-content-type-options': 'nosniff',
+    'strict-transport-security': 'max-age=63072000; includeSubDomains',
+    server: 'cloudflare',
+    'cf-ray': 'a721aa9b89fbe3c6-IAD',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'gen-1798640229-d3QmM8eKPXcAL0MSJVhM',
+  error: {
+    type: 'error',
+    error: {
+      type: 'rate_limit_error',
+      message: 'Provider returned error',
+      error_type: 'rate_limit_exceeded'
+    },
+    request_id: 'gen-1798640229-d3QmM8eKPXcAL0MSJVhM',
+    metadata: {
+      raw: 'z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok',
+      provider_name: 'Decart',
+      is_byok: false,
+      provider_error_code: 'overloaded',
+      limit_source: 'upstream_provider_shared_pool',
+      remedy_hint: 'Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.',
+      retry_after_seconds: 5,
+      retry_after_seconds_raw: 5,
+      headers: [Object]
+    }
+  }
+}
+❌ [PERPS] Error: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Provider returned error","error_type":"rate_limit_exceeded"},"request_id":"gen-1798640229-d3QmM8eKPXcAL0MSJVhM","metadata":{"raw":"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Decart","is_byok":false,"provider_error_code":"overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","retry_after_seconds":5,"retry_after_seconds_raw":5,"headers":{"Retry-After":"5"}}}
+✅ [PERPS] Agent session completed
+  [perps] no decision
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped 
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2026-12-30T16:17:10.134Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 10
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $197.77
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $37.04, Positions: 1
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: z-ai/glm-5.3:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+[perps] API error: RateLimitError: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Provider returned error","error_type":"rate_limit_exceeded"},"request_id":"gen-1798647444-FTcteLiSzsMOCgzfVQvr","metadata":{"raw":"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Decart","is_byok":false,"provider_error_code":"overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","retry_after_seconds":5,"retry_after_seconds_raw":5,"headers":{"Retry-After":"5"}}}
+    at Function.generate (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/core/error.ts:87:14)
+    at Anthropic.makeStatusError (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:443:28)
+    at Anthropic.makeRequest (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:678:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async executeSubagent (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:594:24)
+    at async <anonymous> (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:783:26)
+    at async Promise.all (index 0)
+    at async executeAllSubagentsParallel (/home/runner/work/_temp/claudefi/src/subagents/executor.ts:773:19)
+    at async runRalphLoop (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:532:23)
+    at async main (/home/runner/work/_temp/claudefi/src/orchestrator/ralph-loop.ts:796:5) {
+  status: 429,
+  headers: Headers {
+    date: 'Wed, 30 Dec 2026 16:17:24 GMT',
+    'content-type': 'application/json',
+    'transfer-encoding': 'chunked',
+    connection: 'keep-alive',
+    'access-control-allow-origin': '*',
+    'retry-after': '5',
+    'access-control-expose-headers': 'WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range',
+    'x-generation-id': 'gen-1798647444-FTcteLiSzsMOCgzfVQvr',
+    'request-id': 'gen-1798647444-FTcteLiSzsMOCgzfVQvr',
+    'x-openrouter-error-origin': 'provider',
+    'x-openrouter-release': 'api;4b5243f4-b615-4eea-8f76-d4297ca72af8',
+    'set-cookie': '__cf_bm=Mgrv0fpIXR6Prbi5KTdpPTcZaXT52G2MyiKOQq5eneU-1798647444.4977417-1.0.1.1-uThWKu_8uA94Ah6C1iqrvgYGN1l80vEZ4Iwi7Ue7acH7lXme2.E7L0KZcYNxwKgN9bhWqL2lEUBEkPLMvtFU50pXaPchNbp9RxeRXuexK8GKWFmhkpIeriKntar1u1VY; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Wed, 30 Dec 2026 16:47:24 GMT',
+    'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+    'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+    'x-content-type-options': 'nosniff',
+    'strict-transport-security': 'max-age=63072000; includeSubDomains',
+    server: 'cloudflare',
+    'cf-ray': 'a7225ac01d69e3c6-IAD',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'gen-1798647444-FTcteLiSzsMOCgzfVQvr',
+  error: {
+    type: 'error',
+    error: {
+      type: 'rate_limit_error',
+      message: 'Provider returned error',
+      error_type: 'rate_limit_exceeded'
+    },
+    request_id: 'gen-1798647444-FTcteLiSzsMOCgzfVQvr',
+    metadata: {
+      raw: 'z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok',
+      provider_name: 'Decart',
+      is_byok: false,
+      provider_error_code: 'overloaded',
+      limit_source: 'upstream_provider_shared_pool',
+      remedy_hint: 'Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.',
+      retry_after_seconds: 5,
+      retry_after_seconds_raw: 5,
+      headers: [Object]
+    }
+  }
+}
+❌ [PERPS] Error: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Provider returned error","error_type":"rate_limit_exceeded"},"request_id":"gen-1798647444-FTcteLiSzsMOCgzfVQvr","metadata":{"raw":"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Decart","is_byok":false,"provider_error_code":"overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","retry_after_seconds":5,"retry_after_seconds_raw":5,"headers":{"Retry-After":"5"}}}
+✅ [PERPS] Agent session completed
+  [perps] no decision
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped 
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+
+🛑 Shutting down...
+[PositionMonitor] Stopped
+[PerpsMonitor] Stopped
+[Idempotency] Stopped cleanup job
+[DB] Disconnected from database
