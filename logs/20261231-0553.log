@@ -1,0 +1,23 @@
+2026-12-31 00:13:09 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 22.04 €
+2026-12-31 00:23:11    CIERRE BTC LONG @ 50471.0 (take_profit) P&L +0.64 €
+2026-12-31 00:29:13    CIERRE SOL LONG @ 61.0165 (take_profit) P&L +0.45 €
+2026-12-31 00:37:14    CIERRE ETH LONG @ 1630.65 (take_profit) P&L +0.66 €
+2026-12-31 01:03:18    CIERRE AAVE LONG @ 99.959 (take_profit) P&L +0.38 €
+2026-12-31 03:51:45    CIERRE BNB LONG @ 477.415 (take_profit) P&L +0.36 €
+2026-12-31 04:02:07 Decisión: régimen BULL (BTC 4h 51120.0 · EMA20 48941.7 · EMA50 48487.5)
+2026-12-31 04:02:08    BTC   tendencia up    RSI  76.3 vol 2.4 %
+2026-12-31 04:02:10    ETH   tendencia up    RSI  77.3 vol 2.5 %
+2026-12-31 04:02:11    SOL   tendencia up    RSI  61.8 vol 2.5 %
+2026-12-31 04:02:13    HYPE  tendencia range RSI  76.4 vol 3.2 %
+2026-12-31 04:02:15    XRP   tendencia range RSI  67.0 vol 2.4 %
+2026-12-31 04:02:16    DOGE  tendencia range RSI  69.0 vol 2.5 %
+2026-12-31 04:02:18    AAVE  tendencia up    RSI  67.1 vol 3.9 %
+2026-12-31 04:02:19    ENA   tendencia up    RSI  70.4 vol 4.4 %  [posición]
+2026-12-31 04:02:21    SUI   tendencia range RSI  66.4 vol 3.0 %
+2026-12-31 04:02:22    LINK  tendencia range RSI  70.8 vol 2.9 %
+2026-12-31 04:02:24    AVAX  tendencia range RSI  64.6 vol 2.5 %
+2026-12-31 04:02:25    BNB   tendencia up    RSI  76.8 vol 1.8 %
+2026-12-31 04:02:26    APERTURA LONG SOL x5 @ 61.3805 (margen 3.99 €, stop 53.1964)
+2026-12-31 04:02:26    APERTURA LONG AAVE x5 @ 98.235 (margen 2.56 €, stop 85.137)
+2026-12-31 04:02:26 Capital 46.64 € · liquidez 37.65 € · posiciones 3
+2026-12-31 05:53:09 Fin del bloque
