@@ -1,0 +1,33 @@
+2026-12-30 18:32:49 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 24.63 €
+2026-12-30 20:01:18 Decisión: régimen NEUTRAL (BTC 4h 48414.0 · EMA20 48577.7 · EMA50 48314.2)
+2026-12-30 20:01:18    BTC   tendencia range RSI  47.4 vol 2.2 %  [posición]
+2026-12-30 20:01:20    ETH   tendencia up    RSI  47.9 vol 2.3 %  [posición]
+2026-12-30 20:01:21    SOL   tendencia range RSI  37.6 vol 2.3 %  [posición]
+2026-12-30 20:01:22    HYPE  tendencia down  RSI  42.4 vol 3.0 %
+2026-12-30 20:01:24    XRP   tendencia down  RSI  36.5 vol 2.3 %
+2026-12-30 20:01:26    DOGE  tendencia down  RSI  36.2 vol 2.3 %
+2026-12-30 20:01:27    CIERRE AAVE LONG @ 92.235 (cambio_tendencia) P&L -0.38 €
+2026-12-30 20:01:27    AAVE  tendencia down  RSI  45.5 vol 3.7 %
+2026-12-30 20:01:28    ENA   tendencia down  RSI  49.1 vol 4.2 %
+2026-12-30 20:01:30    SUI   tendencia down  RSI  32.3 vol 2.7 %
+2026-12-30 20:01:31    LINK  tendencia down  RSI  40.0 vol 2.6 %
+2026-12-30 20:01:33    AVAX  tendencia down  RSI  40.8 vol 2.2 %
+2026-12-30 20:01:34    BNB   tendencia range RSI  40.2 vol 1.7 %  [posición]
+2026-12-30 20:01:35 Capital 43.33 € · liquidez 27.01 € · posiciones 4
+2026-12-31 00:02:19 Decisión: régimen BULL (BTC 4h 49992.0 · EMA20 48712.4 · EMA50 48380.0)
+2026-12-31 00:02:20    BTC   tendencia up    RSI  70.7 vol 2.3 %  [posición]
+2026-12-31 00:02:21    ETH   tendencia up    RSI  67.3 vol 2.4 %  [posición]
+2026-12-31 00:02:22    SOL   tendencia up    RSI  59.5 vol 2.4 %  [posición]
+2026-12-31 00:02:24    HYPE  tendencia down  RSI  57.7 vol 3.0 %
+2026-12-31 00:02:25    XRP   tendencia down  RSI  56.8 vol 2.4 %
+2026-12-31 00:02:27    DOGE  tendencia range RSI  59.7 vol 2.4 %
+2026-12-31 00:02:28    AAVE  tendencia up    RSI  68.4 vol 3.8 %
+2026-12-31 00:02:30    ENA   tendencia up    RSI  70.5 vol 4.4 %
+2026-12-31 00:02:31    SUI   tendencia range RSI  55.0 vol 2.8 %
+2026-12-31 00:02:32    LINK  tendencia range RSI  63.6 vol 2.7 %
+2026-12-31 00:02:34    AVAX  tendencia range RSI  59.0 vol 2.2 %
+2026-12-31 00:02:35    BNB   tendencia up    RSI  62.3 vol 1.7 %  [posición]
+2026-12-31 00:02:36    APERTURA LONG AAVE x5 @ 97.0375 (margen 2.65 €, stop 84.0992)
+2026-12-31 00:02:36    APERTURA LONG ENA x5 @ 0.129545 (margen 2.3 €, stop 0.112272)
+2026-12-31 00:02:36 Capital 45.11 € · liquidez 22.04 € · posiciones 6
+2026-12-31 00:12:49 Fin del bloque
