@@ -1,0 +1,19 @@
+2026-12-31 05:53:25 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 37.65 €
+2026-12-31 08:01:58 Decisión: régimen BULL (BTC 4h 51260.0 · EMA20 49162.4 · EMA50 48596.2)
+2026-12-31 08:01:59    BTC   tendencia up    RSI  71.2 vol 2.4 %
+2026-12-31 08:02:00    ETH   tendencia up    RSI  71.8 vol 2.5 %
+2026-12-31 08:02:02    SOL   tendencia up    RSI  58.2 vol 2.5 %  [posición]
+2026-12-31 08:02:03    HYPE  tendencia range RSI  75.0 vol 3.2 %
+2026-12-31 08:02:04    XRP   tendencia range RSI  61.1 vol 2.4 %
+2026-12-31 08:02:06    DOGE  tendencia range RSI  67.5 vol 2.5 %
+2026-12-31 08:02:07    AAVE  tendencia up    RSI  63.0 vol 3.9 %  [posición]
+2026-12-31 08:02:08    ENA   tendencia up    RSI  54.6 vol 4.4 %  [posición]
+2026-12-31 08:02:10    SUI   tendencia range RSI  61.7 vol 3.0 %
+2026-12-31 08:02:11    LINK  tendencia range RSI  62.9 vol 2.9 %
+2026-12-31 08:02:13    AVAX  tendencia range RSI  62.5 vol 2.4 %
+2026-12-31 08:02:14    BNB   tendencia up    RSI  69.3 vol 1.8 %
+2026-12-31 08:02:15    APERTURA LONG BTC x5 @ 51261.5 (margen 4.0 €, stop 44426.6)
+2026-12-31 08:02:15    APERTURA LONG ETH x5 @ 1646.25 (margen 3.97 €, stop 1426.75)
+2026-12-31 08:02:15    APERTURA LONG BNB x5 @ 476.325 (margen 4.0 €, stop 412.815)
+2026-12-31 08:02:15 Capital 46.05 € · liquidez 25.64 € · posiciones 6
+2026-12-31 11:33:25 Fin del bloque
