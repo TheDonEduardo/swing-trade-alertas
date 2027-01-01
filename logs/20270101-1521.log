@@ -1,0 +1,157 @@
+[DataProvider] Using local Prisma/SQLite (explicit DATA_PROVIDER=prisma)
+[Hooks] Registered: balance-check (PreDecision, priority 10)
+[Hooks] Registered: position-limit (PreDecision, priority 20)
+[Hooks] Registered: confidence-threshold (PreDecision, priority 30)
+[Hooks] Registered: global-drawdown-limit (PreDecision, priority 5)
+[Hooks] Registered: domain-drawdown-limit (PreDecision, priority 6)
+[Hooks] Registered: human-approval (PreDecision, priority 100)
+[Hooks] Registered: decision-logger (PostDecision, priority 10)
+[Hooks] Registered: session-start-logger (SessionStart, priority 10)
+[Hooks] Registered: session-end-logger (SessionEnd, priority 10)
+[Hooks] Registered: error-logger (OnError, priority 10)
+[DB] Initializing database...
+[DB] Connected to database
+🚀 Starting Ralph Loop (Agent SDK Mode)
+   Domains: perps (PARALLEL)
+   Mode: PAPER
+   Cycle interval: 120 minutes
+   Hooks: 10 registered
+   Data provider: PRISMA
+
+📡 Starting background monitors...
+[PositionMonitor] Starting position monitor...
+[PositionMonitor] Monitoring every 5 minutes
+[PerpsMonitor] Starting perps liquidation monitor...
+[PerpsMonitor] Checking every 120 seconds
+[Idempotency] Starting cleanup job (interval: 3600000ms)
+
+============================================================
+📍 New cycle started at 2027-01-01T09:41:56.312Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 19
+
+🎯 Portfolio Coordinator analyzing...
+[Cache] Using in-memory cache (no REDIS_URL configured)
+   Portfolio value: $202.11
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $24.60, Positions: 3
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: z-ai/glm-5.3:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, text, tool_use:submit_decision] texto="# Analysis **Regime:** BULLISH (BTC 4h uptrend, BTC holding above EMA20 49365 / EMA50 48954). Only longs permitted on symbols in uptrend; no shorts. **Position check (all 3 slots used — at max):** | Symbol | Side | Entry → Current | P&L on margin | Symbol trend | Action | |--------|------|----------"
+  [perps] submit_decision: {"action":"hold","amountUsd":1,"reasoning":"BULLISH regime (BTC 4h uptrend) with portfolio already at the 3-position max. All three longs (ETH, STRK, ZEC) remain in confirmed uptrends with price above EMA20/EMA50 — no exit signals triggered per the trend-flip rule. ZEC is +100% on margin and STRK +34%; closing them early would violate the \"let winners run\" discipline while their trends are still
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2027-01-01T11:42:16.610Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 19
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $203.05
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $24.60, Positions: 3
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: z-ai/glm-5.3:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, text, tool_use:submit_decision] texto="# Portfolio & Market Analysis **Regime:** BULLISH (BTC 4h uptrend) — longs permitted only on uptrend symbols with RSI < 75. **Position Review (all 3 slots occupied):** | Symbol | Side | Entry | Current | P&L | Trend | RSI | Verdict | |--------|------|-------|---------|-----|-------|-----|---------| "
+  [perps] submit_decision: {"action":"hold","amountUsd":1,"reasoning":"BULLISH regime with all 3 position slots occupied by trend-aligned longs. Exit rule check: ETH (+1.6%), STRK (+15.6%), and ZEC (+33.7%) all remain in confirmed uptrends above their EMA20/EMA50 stacks — no symbol trend has flipped against any position, so no closes are warranted. ZEC is the portfolio star at +33.7% with RSI cooled to 46.6 (healthy continu
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+============================================================
+📍 New cycle started at 2027-01-01T13:42:46.440Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 19
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $202.77
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $24.60, Positions: 3
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: z-ai/glm-5.3:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, text, tool_use:submit_decision] texto="# Portfolio Analysis ## Regime Check **Regime: BULLISH** (BTC 4h uptrend) → Longs permitted, shorts forbidden. ## Position Review (3/3 slots used — at max) | Position | Entry | Current | P&L | Symbol Trend | Action | |----------|-------|---------|-----|--------------|--------| | ETH LONG | $1588.55 "
+  [perps] submit_decision: {"action":"hold","amountUsd":1,"reasoning":"BULLISH regime (BTC 4h uptrend) with all 3 open longs aligned: ETH (+6.7%, uptrend, RSI 66.6, price above EMA20 $1606), STRK (+12.8%, uptrend, RSI 57.4, above EMA20 $0.0792), ZEC (+34%, uptrend, RSI 58.2, above EMA20 $1020 with wide 2.3% invalidation buffer). No symbol trend has flipped against any position, so no exits are warranted — winners run, autom
+✅ [PERPS] Agent session completed
+  [perps] hold
+
+📋 Cycle Summary:
+   ⏸️ PERPS: skipped hold
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+
+
+🛑 Shutting down...
+[PositionMonitor] Stopped
+[PerpsMonitor] Stopped
+[Idempotency] Stopped cleanup job
+[DB] Disconnected from database
