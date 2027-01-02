@@ -1,25 +1,7 @@
 {
  "start": 50.0,
- "cash": 26.554199659242272,
+ "cash": 32.640805200219035,
  "positions": {
-  "ENA": {
-   "side": 1,
-   "entry": 0.129545,
-   "margin": 2.3,
-   "lev": 5,
-   "stop": 0.11227233333333334,
-   "opened": 1798675356,
-   "v": 5
-  },
-  "SOL": {
-   "side": 1,
-   "entry": 61.3805,
-   "margin": 3.99,
-   "lev": 5,
-   "stop": 53.19643333333333,
-   "opened": 1798689746,
-   "v": 5
-  },
   "AAVE": {
    "side": 1,
    "entry": 98.235,
@@ -44,15 +26,6 @@
    "margin": 3.97,
    "lev": 5,
    "stop": 1426.75,
-   "opened": 1798704135,
-   "v": 5
-  },
-  "BNB": {
-   "side": 1,
-   "entry": 476.325,
-   "margin": 4.0,
-   "lev": 5,
-   "stop": 412.815,
    "opened": 1798704135,
    "v": 5
   }
@@ -393,6 +366,45 @@
    "reason": "take_profit",
    "opened": 1798804889,
    "closed": 1798823744,
+   "v": 5
+  },
+  {
+   "symbol": "SOL",
+   "side": "LONG",
+   "entry": 61.3805,
+   "exit": 57.1685,
+   "margin": 3.99,
+   "lev": 5,
+   "pnl": -1.3949,
+   "reason": "cambio_tendencia",
+   "opened": 1798689746,
+   "closed": 1798876866,
+   "v": 5
+  },
+  {
+   "symbol": "ENA",
+   "side": "LONG",
+   "entry": 0.129545,
+   "exit": 0.112925,
+   "margin": 2.3,
+   "lev": 5,
+   "pnl": -1.4903,
+   "reason": "cambio_tendencia",
+   "opened": 1798675356,
+   "closed": 1798876874,
+   "v": 5
+  },
+  {
+   "symbol": "BNB",
+   "side": "LONG",
+   "entry": 476.325,
+   "exit": 444.755,
+   "margin": 4.0,
+   "lev": 5,
+   "pnl": -1.3516,
+   "reason": "cambio_tendencia",
+   "opened": 1798704135,
+   "closed": 1798876880,
    "v": 5
   }
  ],
@@ -840,7 +852,15 @@
   [
    1798848129,
    41.1181
+  ],
+  [
+   1798862531,
+   40.2517
+  ],
+  [
+   1798876881,
+   38.8322
   ]
  ],
- "slot": 124920
+ "slot": 124922
 }

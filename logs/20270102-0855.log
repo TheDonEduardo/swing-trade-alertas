@@ -1,0 +1,33 @@
+2027-01-02 03:15:26 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 26.55 €
+2027-01-02 04:01:53 Decisión: régimen NEUTRAL (BTC 4h 47268.0 · EMA20 48950.8 · EMA50 48742.3)
+2027-01-02 04:01:53    BTC   tendencia range RSI  29.0 vol 2.5 %  [posición]
+2027-01-02 04:01:55    ETH   tendencia range RSI  31.3 vol 2.6 %  [posición]
+2027-01-02 04:01:56    SOL   tendencia range RSI  34.1 vol 3.0 %  [posición]
+2027-01-02 04:01:58    HYPE  tendencia range RSI  38.0 vol 3.5 %
+2027-01-02 04:02:00    XRP   tendencia down  RSI  32.3 vol 2.3 %
+2027-01-02 04:02:01    DOGE  tendencia down  RSI  28.6 vol 2.9 %
+2027-01-02 04:02:03    AAVE  tendencia range RSI  33.2 vol 3.9 %  [posición]
+2027-01-02 04:02:04    ENA   tendencia range RSI  34.0 vol 4.9 %  [posición]
+2027-01-02 04:02:06    SUI   tendencia down  RSI  28.5 vol 3.4 %
+2027-01-02 04:02:07    LINK  tendencia down  RSI  32.0 vol 3.2 %
+2027-01-02 04:02:09    AVAX  tendencia down  RSI  28.2 vol 2.8 %
+2027-01-02 04:02:10    BNB   tendencia range RSI  31.5 vol 1.9 %  [posición]
+2027-01-02 04:02:11 Capital 40.25 € · liquidez 26.55 € · posiciones 6
+2027-01-02 08:01:02 Decisión: régimen NEUTRAL (BTC 4h 46773.0 · EMA20 48743.3 · EMA50 48665.1)
+2027-01-02 08:01:03    BTC   tendencia range RSI  25.6 vol 2.5 %  [posición]
+2027-01-02 08:01:04    ETH   tendencia range RSI  25.8 vol 2.6 %  [posición]
+2027-01-02 08:01:06    CIERRE SOL LONG @ 57.1685 (cambio_tendencia) P&L -1.39 €
+2027-01-02 08:01:06    SOL   tendencia down  RSI  29.3 vol 3.0 %
+2027-01-02 08:01:08    HYPE  tendencia range RSI  33.4 vol 3.5 %
+2027-01-02 08:01:09    XRP   tendencia down  RSI  26.8 vol 2.3 %
+2027-01-02 08:01:11    DOGE  tendencia down  RSI  25.9 vol 2.9 %
+2027-01-02 08:01:13    AAVE  tendencia range RSI  30.6 vol 3.9 %  [posición]
+2027-01-02 08:01:14    CIERRE ENA LONG @ 0.112925 (cambio_tendencia) P&L -1.49 €
+2027-01-02 08:01:14    ENA   tendencia down  RSI  25.3 vol 5.0 %  [descartada: vol > 5 %]
+2027-01-02 08:01:16    SUI   tendencia down  RSI  22.6 vol 3.4 %
+2027-01-02 08:01:17    LINK  tendencia down  RSI  26.3 vol 3.2 %
+2027-01-02 08:01:19    AVAX  tendencia down  RSI  28.0 vol 2.8 %
+2027-01-02 08:01:20    CIERRE BNB LONG @ 444.755 (cambio_tendencia) P&L -1.35 €
+2027-01-02 08:01:20    BNB   tendencia down  RSI  28.2 vol 1.9 %
+2027-01-02 08:01:21 Capital 38.83 € · liquidez 32.64 € · posiciones 3
+2027-01-02 08:55:26 Fin del bloque
