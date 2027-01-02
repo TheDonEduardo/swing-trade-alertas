@@ -1,0 +1,241 @@
+[DataProvider] Using local Prisma/SQLite (explicit DATA_PROVIDER=prisma)
+[Hooks] Registered: balance-check (PreDecision, priority 10)
+[Hooks] Registered: position-limit (PreDecision, priority 20)
+[Hooks] Registered: confidence-threshold (PreDecision, priority 30)
+[Hooks] Registered: global-drawdown-limit (PreDecision, priority 5)
+[Hooks] Registered: domain-drawdown-limit (PreDecision, priority 6)
+[Hooks] Registered: human-approval (PreDecision, priority 100)
+[Hooks] Registered: decision-logger (PostDecision, priority 10)
+[Hooks] Registered: session-start-logger (SessionStart, priority 10)
+[Hooks] Registered: session-end-logger (SessionEnd, priority 10)
+[Hooks] Registered: error-logger (OnError, priority 10)
+[DB] Initializing database...
+[DB] Connected to database
+🚀 Starting Ralph Loop (Agent SDK Mode)
+   Domains: perps (PARALLEL)
+   Mode: PAPER
+   Cycle interval: 120 minutes
+   Hooks: 10 registered
+   Data provider: PRISMA
+
+📡 Starting background monitors...
+[PositionMonitor] Starting position monitor...
+[PositionMonitor] Monitoring every 5 minutes
+[PerpsMonitor] Starting perps liquidation monitor...
+[PerpsMonitor] Checking every 120 seconds
+[Idempotency] Starting cleanup job (interval: 3600000ms)
+
+============================================================
+📍 New cycle started at 2027-01-02T08:24:09.474Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 12
+
+🎯 Portfolio Coordinator analyzing...
+[Cache] Using in-memory cache (no REDIS_URL configured)
+   Portfolio value: $198.17
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $40.29, Positions: 1
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: z-ai/glm-5.3:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, text, tool_use:submit_decision] texto="**Analysis:** **Regime check:** BEARISH (BTC -5.14%, below EMA20/50 on 4h) — shorts permitted on downtrend symbols with RSI > 25. No longs allowed. **Existing position:** LIT SHORT (entry $2.2832, now $2.294, ~-1.4% on margin). LIT trend is still "downtrend" (RSI 21.9, price below EMA20/50) — trend "
+  [perps] submit_decision: {"action":"open_short","amountUsd":8,"reasoning":"BEARISH regime (BTC -5.14% 24h, 4h below EMA20 $48568/EMA50 $48728) permits shorts. TAO qualifies under entry rules: trend \"downtrend\", price $144.56 below EMA20 $148.54 and EMA50 $151.86, RSI 26.3 above the 25 threshold. Chosen over PUMP (-2.08% strong relative strength) and STRK (only ~0.9% buffer to EMA20) because TAO has BOTH the weakest rela
+✅ [PERPS] Agent session completed
+  [perps] open_short
+📊 Executing perps decision: open_short
+   Target: TAO
+   Amount: $8
+   Confidence: 60%
+   Reasoning: BEARISH regime (BTC -5.14% 24h, 4h below EMA20 $48568/EMA50 $48728) permits shorts. TAO qualifies under entry rules: trend "downtrend", price $144.56 below EMA20 $148.54 and EMA50 $151.86, RSI 26.3 above the 25 threshold. Chosen over PUMP (-2.08% strong relative strength) and STRK (only ~0.9% buffer to EMA20) because TAO has BOTH the weakest relative strength (-6.73% vs BTC -5.14% — least bouncy in a correlated snapback, addressing the BTC RSI-20.8 oversold warning) and the widest invalidation buffer (2.76% to EMA20, avoiding the tight-buffer stop-outs flagged in past losses). Funding 0.0013% longs_pay gives shorts a small positive carry. Invalidation: 4h close above EMA20 ~$148.5 or trend flip to uptrend → immediate close; hard stop is automatic otherwise. Sizing: $24 notional / 3x = $8 margin ≈ 19.9% of $40.29 balance, within 20% cap and conservative $24.97 budget; brings book to 2 of 3 positions (LIT short held — its trend still downtrend, no exit trigger).
+[Idempotency] Recorded operation: perps:open_short:tao:0:499688
+   SHORT TAO x3 @ 144.415 (margen $8, nocional $24.00)
+   Mode: PAPER
+   ✅ Decision executed
+📉 [PERPS] open_short
+   Target: TAO
+   Amount: $8.00
+   Confidence: 60%
+   Reasoning: BEARISH regime (BTC -5.14% 24h, 4h below EMA20 $48568/EMA50 $48728) permits shorts. TAO qualifies under entry rules: trend "downtrend", price $144.56 below EMA20 $148.54 and EMA50 $151.86, RSI 26.3 above the 25 threshold. Chosen over PUMP (-2.08% strong relative strength) and STRK (only ~0.9% buffer to EMA20) because TAO has BOTH the weakest relative strength (-6.73% vs BTC -5.14% — least bouncy in a correlated snapback, addressing the BTC RSI-20.8 oversold warning) and the widest invalidation buffer (2.76% to EMA20, avoiding the tight-buffer stop-outs flagged in past losses). Funding 0.0013% longs_pay gives shorts a small positive carry. Invalidation: 4h close above EMA20 ~$148.5 or trend flip to uptrend → immediate close; hard stop is automatic otherwise. Sizing: $24 notional / 3x = $8 margin ≈ 19.9% of $40.29 balance, within 20% cap and conservative $24.97 budget; brings book to 2 of 3 positions (LIT short held — its trend still downtrend, no exit trigger).
+
+📋 Cycle Summary:
+   ✅ PERPS: success open_short
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+Failed to evaluate decision: RateLimitError: 429 {"type":"error","error":{"type":"rate_limit_error","message":"Provider returned error","error_type":"rate_limit_exceeded"},"request_id":"gen-1798878353-htq2ySdVGJCKwPBIrRZj","metadata":{"raw":"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Decart","is_byok":false,"provider_error_code":"overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","retry_after_seconds":5,"retry_after_seconds_raw":5,"headers":{"Retry-After":"5"}}}
+    at Function.generate (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/core/error.ts:87:14)
+    at Anthropic.makeStatusError (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:443:28)
+    at Anthropic.makeRequest (/home/runner/work/_temp/claudefi/node_modules/@anthropic-ai/sdk/src/client.ts:678:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async evaluateDecision (/home/runner/work/_temp/claudefi/src/learning/judge-feedback.ts:378:22) {
+  status: 429,
+  headers: Headers {
+    date: 'Sat, 02 Jan 2027 08:25:53 GMT',
+    'content-type': 'application/json',
+    'transfer-encoding': 'chunked',
+    connection: 'keep-alive',
+    'access-control-allow-origin': '*',
+    'retry-after': '5',
+    'access-control-expose-headers': 'WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range',
+    'x-generation-id': 'gen-1798878353-htq2ySdVGJCKwPBIrRZj',
+    'request-id': 'gen-1798878353-htq2ySdVGJCKwPBIrRZj',
+    'x-openrouter-error-origin': 'provider',
+    'x-openrouter-release': 'api;fe91a7a9-6b0a-46f8-a78e-d0a0e3b56edf',
+    'set-cookie': '__cf_bm=itpm_l504KX9VgANovlCGQq5jR8WbjWQkJ5O_l3rINw-1798878353.5711937-1.0.1.1-SasZlYUk0T3eoDeZqH_16QvgzvXdJswWMjMG89SxKbT__GMu0O1UUBdood6QOyCq9iVIe6BNFhoUdvAAkdKeaDZTt3HG06HyaHGwbjHWoTMuVumpBWbX0_Vja1Ns0jH3; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Sat, 02 Jan 2027 08:55:53 GMT',
+    'permissions-policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")',
+    'referrer-policy': 'no-referrer, strict-origin-when-cross-origin',
+    'x-content-type-options': 'nosniff',
+    'strict-transport-security': 'max-age=63072000; includeSubDomains',
+    server: 'cloudflare',
+    'cf-ray': 'a738602dc81503c2-SJC',
+    'alt-svc': 'h3=":443"; ma=86400'
+  },
+  requestID: 'gen-1798878353-htq2ySdVGJCKwPBIrRZj',
+  error: {
+    type: 'error',
+    error: {
+      type: 'rate_limit_error',
+      message: 'Provider returned error',
+      error_type: 'rate_limit_exceeded'
+    },
+    request_id: 'gen-1798878353-htq2ySdVGJCKwPBIrRZj',
+    metadata: {
+      raw: 'z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok',
+      provider_name: 'Decart',
+      is_byok: false,
+      provider_error_code: 'overloaded',
+      limit_source: 'upstream_provider_shared_pool',
+      remedy_hint: 'Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.',
+      retry_after_seconds: 5,
+      retry_after_seconds_raw: 5,
+      headers: [Object]
+    }
+  }
+}
+
+============================================================
+📍 New cycle started at 2027-01-02T10:25:42.968Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 12
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $198.38
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $32.29, Positions: 2
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: z-ai/glm-5.3:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=max_tokens bloques=[thinking, text] texto="# Analysis **Regime:** BEARISH (BTC -4.55% 24h, price below EMA20 $47,605 and EMA50 $48,749). Shorts permitted on symbols in downtrend with RSI > 25. **Position check (exit rule: close only on trend flip against me):** - **TAO SHORT** (entry $144.42, now $145.20, -1.6%): TAO still "downtrend" (RSI 2"
+  [perps] sin decisión: se pide al modelo que llame a submit_decision
+  [perps] turno 2: stop=tool_use bloques=[thinking, tool_use:submit_decision]
+  [perps] submit_decision: {"action":"open_short","amountUsd":6.33,"reasoning":"ENTRY SHORT rules met literally: regime BEARISH (BTC $47,193, -4.55% 24h, below EMA20 $47,605 and EMA50 $48,749), BTC 1h trend \"downtrend\", RSI 27.0 above the 25 floor — \"enter now, no bounce needed\". BTC is the only qualifying symbol: every other downtrend alt (ETH 17.1, SOL 23.8, ZEC 20.7, HYPE 19.9, NEAR 20.5, XRP 21.3, ENA 7.7, LIT 19.3)
+✅ [PERPS] Agent session completed
+  [perps] open_short
+[Hooks] confidence-threshold BLOCKED: Confidence 58% below threshold 60%
+❌ [perps] Blocked by hooks: Confidence 58% below threshold 60%
+
+📋 Cycle Summary:
+   🚫 PERPS: blocked open_short
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+Judge response not valid JSON: 
+
+============================================================
+📍 New cycle started at 2027-01-02T12:29:33.757Z
+============================================================
+📊 Fetching market summary from live APIs...
+   ⚠️ Failed to fetch Binance prices, using defaults
+   Fear & Greed: 12
+
+🎯 Portfolio Coordinator analyzing...
+   Portfolio value: $197.81
+   Domain performance analyzed
+   Risk level: CONSERVATIVE
+   Budgets allocated
+   Market sentiment: neutral
+   ✅ Portfolio directive generated
+
+   Risk level: conservative
+   Market sentiment: neutral
+
+📥 Building contexts for all domains...
+   [perps] Balance: $32.29, Positions: 2
+
+🤖 Executing subagents...
+
+🚀 Executing 1 subagents in parallel...
+  [perps] Starting...
+🚀 [PERPS] Agent session started
+  📊 Model: z-ai/glm-5.3:free, Thinking: high
+  🎯 Skills: 0 recommended (0 low-eff, 0 low-rel excluded)
+  [perps] turno 1: stop=tool_use bloques=[thinking, text, tool_use:submit_decision] texto="**Analysis:** **Regime check:** BEARISH — BTC $47,057, -4.13% 24h, below both EMA20 ($48,446) and EMA50 ($48,689). Shorts only; no longs. **Position review (exit rule = trend flip only):** - **TAO SHORT** (entry $144.42, now $145.10, slight loss): TAO trend still "downtrend", RSI 55.5 → hold, no exi"
+  [perps] submit_decision: {"action":"open_short","amountUsd":6,"reasoning":"BEARISH regime (BTC -4.13% 24h, below EMA20/50) permits shorts. NEAR is in a confirmed downtrend: price $2.469 below EMA20 $2.5166 and EMA50 $2.5551, RSI 32.6 above the 25 floor (not extreme oversold, so no snapback rule violation). Selected NEAR over ZEC/ENA (RSI <25, excluded), STRK/WLD (buffers 0.05-0.13% from EMA20 — prior stop-out pattern), an
+✅ [PERPS] Agent session completed
+  [perps] open_short
+📊 Executing perps decision: open_short
+   Target: NEAR
+   Amount: $6
+   Confidence: 60%
+   Reasoning: BEARISH regime (BTC -4.13% 24h, below EMA20/50) permits shorts. NEAR is in a confirmed downtrend: price $2.469 below EMA20 $2.5166 and EMA50 $2.5551, RSI 32.6 above the 25 floor (not extreme oversold, so no snapback rule violation). Selected NEAR over ZEC/ENA (RSI <25, excluded), STRK/WLD (buffers 0.05-0.13% from EMA20 — prior stop-out pattern), and XRP/ETH (thinner buffers): NEAR has the weakest 24h relative strength among valid candidates (-8.41%) with the widest invalidation buffer (1.93% to EMA20). Funding +0.0005% longs-pay slightly favors shorts. Entry now per rules (no bounce needed in downtrend). Invalidation: 4h close above EMA20 ~$2.52 (trend flip) — then exit immediately per rule; hard stop-loss is automatic beyond that. Sizing: $18 notional at 3x = $6 margin, within the 20%-of-balance ($6.46) cap. Third and final position slot; all three positions are regime-aligned shorts, no duplicate symbols.
+[Idempotency] Recorded operation: perps:open_short:near:0:499692
+   SHORT NEAR x3 @ 2.46465 (margen $6, nocional $18.00)
+   Mode: PAPER
+   ✅ Decision executed
+📉 [PERPS] open_short
+   Target: NEAR
+   Amount: $6.00
+   Confidence: 60%
+   Reasoning: BEARISH regime (BTC -4.13% 24h, below EMA20/50) permits shorts. NEAR is in a confirmed downtrend: price $2.469 below EMA20 $2.5166 and EMA50 $2.5551, RSI 32.6 above the 25 floor (not extreme oversold, so no snapback rule violation). Selected NEAR over ZEC/ENA (RSI <25, excluded), STRK/WLD (buffers 0.05-0.13% from EMA20 — prior stop-out pattern), and XRP/ETH (thinner buffers): NEAR has the weakest 24h relative strength among valid candidates (-8.41%) with the widest invalidation buffer (1.93% to EMA20). Funding +0.0005% longs-pay slightly favors shorts. Entry now per rules (no bounce needed in downtrend). Invalidation: 4h close above EMA20 ~$2.52 (trend flip) — then exit immediately per rule; hard stop-loss is automatic beyond that. Sizing: $18 notional at 3x = $6 margin, within the 20%-of-balance ($6.46) cap. Third and final position slot; all three positions are regime-aligned shorts, no duplicate symbols.
+
+📋 Cycle Summary:
+   ✅ PERPS: success open_short
+
+📈 Taking performance snapshots...
+   ✅ Snapshots taken for all domains + total portfolio
+
+⏰ Next cycle in 120 minutes...
+Judge response not valid JSON: 
+
+
+🛑 Shutting down...
+[PositionMonitor] Stopped
+[PerpsMonitor] Stopped
+[Idempotency] Stopped cleanup job
+[DB] Disconnected from database
