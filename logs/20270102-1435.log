@@ -1,0 +1,28 @@
+2027-01-02 08:55:39 Bot de reglas: 340 min · capital inicial 50.0 € · liquidez 32.64 €
+2027-01-02 12:00:28 Decisión: régimen BEAR (BTC 4h 47154.0 · EMA20 48592.0 · EMA50 48605.8)
+2027-01-02 12:00:29    CIERRE BTC LONG @ 47142.5 (cambio_tendencia) P&L -1.63 €
+2027-01-02 12:00:29    BTC   tendencia down  RSI  35.8 vol 2.5 %
+2027-01-02 12:00:31    CIERRE ETH LONG @ 1531.15 (cambio_regimen) P&L -1.41 €
+2027-01-02 12:00:31    ETH   tendencia range RSI  34.1 vol 2.6 %
+2027-01-02 12:00:32    SOL   tendencia down  RSI  36.6 vol 3.0 %
+2027-01-02 12:00:34    HYPE  tendencia range RSI  41.7 vol 3.5 %
+2027-01-02 12:00:36    XRP   tendencia down  RSI  36.9 vol 2.3 %
+2027-01-02 12:00:38    DOGE  tendencia down  RSI  33.8 vol 2.8 %
+2027-01-02 12:00:39    CIERRE AAVE LONG @ 90.96 (cambio_tendencia) P&L -0.96 €
+2027-01-02 12:00:39    AAVE  tendencia down  RSI  37.7 vol 3.9 %
+2027-01-02 12:00:41    ENA   tendencia down  RSI  33.9 vol 5.0 %  [descartada: vol > 5 %]
+2027-01-02 12:00:42    SUI   tendencia down  RSI  31.2 vol 3.4 %
+2027-01-02 12:00:44    LINK  tendencia down  RSI  33.1 vol 3.2 %
+2027-01-02 12:00:46    AVAX  tendencia down  RSI  29.5 vol 2.8 %
+2027-01-02 12:00:47    BNB   tendencia down  RSI  41.9 vol 1.9 %
+2027-01-02 12:00:48    APERTURA SHORT BTC x5 @ 47142.5 (margen 4.0 €, stop 53428.2)
+2027-01-02 12:00:48    APERTURA SHORT SOL x5 @ 57.6395 (margen 3.38 €, stop 65.3248)
+2027-01-02 12:00:48    APERTURA SHORT XRP x5 @ 0.720825 (margen 4.0 €, stop 0.816935)
+2027-01-02 12:00:48    APERTURA SHORT DOGE x5 @ 0.04384 (margen 3.51 €, stop 0.0496853)
+2027-01-02 12:00:48    APERTURA SHORT AAVE x5 @ 90.96 (margen 2.55 €, stop 103.088)
+2027-01-02 12:00:48    APERTURA SHORT SUI x5 @ 0.52156 (margen 2.93 €, stop 0.591101)
+2027-01-02 12:00:48    APERTURA SHORT LINK x5 @ 7.09555 (margen 3.1 €, stop 8.04162)
+2027-01-02 12:00:48    APERTURA SHORT AVAX x5 @ 5.2979 (margen 3.64 €, stop 6.00429)
+2027-01-02 12:00:48    APERTURA SHORT BNB x5 @ 449.855 (margen 4.0 €, stop 509.836)
+2027-01-02 12:00:48 Capital 39.09 € · liquidez 7.98 € · posiciones 9
+2027-01-02 14:35:39 Fin del bloque
